@@ -18,8 +18,8 @@
   → [results/metrics.json](results/metrics.json) ; protocole dev / test et analyse des erreurs dans le README (section 4).
 - [x] limites, cout, latence et risques ;
   → README section 4 (latence 0,74 s, p95 0,97 s, 0 € par dossier) et section 8 (limites) ; rapport section 8.
-- [ ] presentation de 5 a 8 minutes ;
-  → rapport écrit : [docs/rapport/VeriClaim_Rapport.pdf](docs/rapport/VeriClaim_Rapport.pdf) ; présentation orale en préparation.
+- [x] presentation de 5 a 8 minutes ;
+  → [docs/presentation/VeriClaim_Presentation.pdf](docs/presentation/VeriClaim_Presentation.pdf) (11 diapositives, environ 7 minutes, démo comprise) ; rapport écrit : [docs/rapport/VeriClaim_Rapport.pdf](docs/rapport/VeriClaim_Rapport.pdf).
 - [x] aucune donnee personnelle ni secret dans le depot.
   → données synthétiques ou fictives ; aucune clé, aucun fichier `.env`, aucune image VehiDE ou Kaggle dans le dépôt ni dans son historique (vérifié).
 
