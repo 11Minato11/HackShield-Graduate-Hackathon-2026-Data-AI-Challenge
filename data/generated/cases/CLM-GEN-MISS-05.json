@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-GEN-MISS-05",
+  "policy_id": "POL-SYN-AUTO-001",
+  "incident": {
+    "date": "2026-10-14",
+    "type": "collision",
+    "description": "While leaving a parking space I scraped the left rear door against a concrete pillar."
+  },
+  "estimated_amount_eur": 2020.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "undetermined",
+    "route": "human_review",
+    "citations": [
+      "C-03"
+    ],
+    "fraud_label": null,
+    "category": "missing_piece",
+    "split": "test"
+  }
+}

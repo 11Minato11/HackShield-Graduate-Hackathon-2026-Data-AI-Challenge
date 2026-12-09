@@ -1,0 +1,88 @@
+# event_type=glass — format: lang|zone|severity|vague(0/1)|text
+# front = windshield, rear = rear window, left/right = side windows, roof = sunroof.
+fr|front|minor|0|Un gravillon a fait un impact sur le pare-brise sur l'autoroute.
+fr|front|minor|0|Petit éclat sur le pare-brise côté passager après avoir suivi un camion.
+fr|front|minor|1|Je crois qu'un caillou a touché le pare-brise, il y a peut-être un petit impact.
+fr|front|moderate|0|Le pare-brise s'est fissuré sur toute la largeur après un impact de pierre.
+fr|front|moderate|0|Pare-brise fendu suite au gel, la fissure traverse le champ de vision.
+fr|front|moderate|1|Il me semble que la fissure du pare-brise s'est agrandie pendant la nuit, je ne sais pas pourquoi.
+fr|front|minor|0|impact de gravillon sur le parebrise, gros comme une pièce
+fr|front|moderate|0|Pare-brise éclaté par un morceau tombé d'un camion devant moi.
+fr|front|minor|1|Apparemment il y a une étoile sur le pare-brise, je ne l'avais pas remarquée avant.
+fr|front|moderate|0|Le pare-brise est fissuré et doit être remplacé, la vision est gênée.
+fr|front|moderate|1|Je pense qu'une pierre a fendu le pare-brise sur la nationale.
+fr|front|minor|0|Rayure profonde sur le pare-brise causée par un essuie-glace cassé.
+fr|front|minor|0|Le phare avant est fêlé après la projection d'un gravillon.
+fr|front|moderate|0|Les deux phares avant ont éclaté sous l'effet d'un gravillon et du froid.
+fr|rear|minor|0|Petit impact sur la lunette arrière après un orage de grêle léger.
+fr|rear|moderate|0|La lunette arrière a explosé sans raison apparente en roulant.
+fr|rear|moderate|0|En chargeant le coffre, un objet a brisé la lunette arrière.
+fr|rear|minor|1|Je crois que la lunette arrière a une petite fissure, peut-être à cause du froid.
+fr|rear|moderate|1|Il me semble que la lunette arrière a été cassée par un ballon des enfants du voisin.
+fr|rear|moderate|0|lunette arriere brisée par une branche de parasol
+fr|rear|minor|0|Le feu arrière est fendu, une pierre l'a touché sur la route.
+fr|rear|moderate|0|La vitre du hayon s'est fissurée en fermant le coffre.
+fr|left|minor|0|La vitre conducteur gauche a un petit éclat après un gravillon.
+fr|left|moderate|0|La vitre avant gauche a éclaté en la fermant, le verre est tombé dans la portière.
+fr|left|moderate|1|Je pense que la vitre arrière gauche s'est brisée à cause du froid, je ne sais pas trop.
+fr|left|minor|0|Le rétroviseur gauche a le miroir fêlé.
+fr|left|moderate|0|vitre gauche cassée par un caillou projeté par la tondeuse
+fr|left|minor|1|Apparemment le miroir du rétroviseur gauche est fissuré, je ne sais pas depuis quand.
+fr|left|moderate|0|La custode arrière gauche est brisée suite à un choc de pierre.
+fr|right|minor|0|Petit éclat sur la vitre avant droite après un gravillon.
+fr|right|moderate|0|La vitre passager droite a explosé pendant que la voiture était garée au soleil.
+fr|right|moderate|1|Il me semble qu'un ballon a brisé la vitre arrière droite.
+fr|right|minor|0|Le miroir du rétroviseur droit est fendu.
+fr|right|moderate|0|vitre droite pétée par une branche lors d'un coup de vent
+fr|right|minor|1|Je crois qu'il y a une fissure sur la vitre côté droit, peut-être depuis le lavage.
+fr|right|moderate|0|La vitre de custode droite est brisée en mille morceaux.
+fr|roof|minor|0|Petit impact sur le toit ouvrant en verre après la chute d'un gland.
+fr|roof|moderate|0|Le toit ouvrant panoramique a éclaté pendant que je roulais.
+fr|roof|moderate|1|Je crois que le toit vitré s'est fissuré à cause de la chaleur.
+fr|roof|minor|0|Le toit ouvrant est légèrement fêlé dans un coin.
+fr|roof|moderate|0|toit panoramique fissuré d'un bout à l'autre
+fr|roof|moderate|1|Apparemment le toit ouvrant a explosé sur le parking, je n'étais pas là.
+fr|roof|minor|1|Il me semble qu'il y a une petite étoile sur le toit vitré.
+en|front|minor|0|A stone chip on the windshield from the highway.
+en|front|minor|0|Small chip on the windscreen after following a truck.
+en|front|minor|1|I think a pebble hit the windshield, there might be a small chip.
+en|front|moderate|0|The windshield cracked across its whole width after a stone impact.
+en|front|moderate|0|Windscreen cracked because of frost, the crack runs through the driver's view.
+en|front|moderate|1|It seems the crack in the windshield grew overnight, not sure why.
+en|front|minor|0|rock chip on the windscreen about the size of a coin
+en|front|moderate|0|Windshield shattered by debris falling off a truck ahead of me.
+en|front|minor|1|Apparently there's a star chip on the windshield, I hadn't noticed it before.
+en|front|moderate|0|The windscreen is cracked and must be replaced, visibility is impaired.
+en|front|moderate|1|I believe a stone cracked the windshield on the motorway.
+en|front|minor|0|Deep scratch on the windshield from a broken wiper.
+en|front|minor|0|A headlight lens is cracked after a gravel strike.
+en|front|moderate|0|Both headlights shattered from a stone and the cold.
+en|rear|minor|0|Small chip on the rear window after light hail.
+en|rear|moderate|0|The rear window shattered for no apparent reason while driving.
+en|rear|moderate|0|While loading the trunk something broke the rear window.
+en|rear|minor|1|I think the rear window has a small crack, maybe from the cold.
+en|rear|moderate|1|It seems the rear window was broken by the neighbour's kids' football.
+en|rear|moderate|0|rear windscreen smashed by a falling parasol pole
+en|rear|minor|0|The tail light lens is cracked, a stone hit it on the road.
+en|rear|moderate|0|The tailgate glass cracked when I closed the trunk.
+en|left|minor|0|The left driver window has a small chip from gravel.
+en|left|moderate|0|The front left window shattered when I closed it, glass fell inside the door.
+en|left|moderate|1|I think the rear left window broke because of the cold, not sure.
+en|left|minor|0|The left mirror glass is cracked.
+en|left|moderate|0|left window smashed by a stone thrown by a lawnmower
+en|left|minor|1|Apparently the left wing mirror glass is cracked, don't know since when.
+en|left|moderate|0|The small rear left quarter glass is broken after a stone strike.
+en|right|minor|0|Small chip on the front right window from gravel.
+en|right|moderate|0|The right passenger window exploded while the car was parked in the sun.
+en|right|moderate|1|It seems a ball broke the rear right window.
+en|right|minor|0|The right mirror glass is split.
+en|right|moderate|0|right window smashed by a branch in strong wind
+en|right|minor|1|I think there's a crack on the right-side window, maybe since the car wash.
+en|right|moderate|0|The right rear quarter glass is shattered into pieces.
+en|roof|minor|0|Small chip on the glass sunroof after an acorn fell on it.
+en|roof|moderate|0|The panoramic sunroof shattered while I was driving.
+en|roof|moderate|1|I think the glass roof cracked because of the heat.
+en|roof|minor|0|The sunroof is slightly cracked in one corner.
+en|roof|moderate|0|panoramic roof cracked from end to end
+en|roof|moderate|1|Apparently the sunroof exploded in the car park, I wasn't there.
+en|roof|minor|1|It seems there's a small star chip on the glass roof.

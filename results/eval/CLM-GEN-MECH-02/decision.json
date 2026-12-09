@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-GEN-MECH-02",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "C-02"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "Panne mecanique sans collision : exclue de la garantie dommages collision (C-02). Aucune indemnite n'est due.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion : oui - panne mecanique sans collision"
+  ]
+}

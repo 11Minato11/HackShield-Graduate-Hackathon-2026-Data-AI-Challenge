@@ -1,0 +1,14 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-GEN-MECH-04.
+Statut de votre dossier : refuse (traitement automatique).
+
+Nous ne pouvons pas prendre ce sinistre en charge au titre de votre contrat.
+
+Elements pris en compte :
+- Le type de sinistre declare est 'mechanical_failure'. [ev-form-incident-type]
+- La police POL-SYN-AUTO-001 couvre : collision_damage, theft, glass. [ev-policy-coverage]
+- Article C-02 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

@@ -1,0 +1,476 @@
+{
+  "vision_model_plugged": false,
+  "splits": {
+    "official": {
+      "n": 4,
+      "decision_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "decision_and_route_accuracy": 1.0,
+      "eligible_amount_accuracy": 1.0,
+      "route_confusion": {
+        "automatic": {
+          "automatic": 2,
+          "human_review": 0,
+          "fraud_review": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 1,
+          "fraud_review": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 1
+        }
+      },
+      "automatic_precision": 1.0,
+      "review_precision": 1.0,
+      "human_review_rate": 0.5,
+      "decisions_without_valid_citation": 0,
+      "citation_validity_rate": 1.0,
+      "required_clauses_cited_rate": 1.0,
+      "rag_recall_at_3": 1.0,
+      "fraud": {
+        "n": 3,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "fraud_score_distribution": {
+        "0": [
+          0.0,
+          1.0
+        ],
+        "None": [
+          0.15
+        ],
+        "1": [
+          1.0
+        ]
+      },
+      "schema_errors": 0,
+      "errors": []
+    },
+    "dev": {
+      "n": 30,
+      "decision_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "decision_and_route_accuracy": 1.0,
+      "eligible_amount_accuracy": 1.0,
+      "route_confusion": {
+        "automatic": {
+          "automatic": 15,
+          "human_review": 0,
+          "fraud_review": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 9,
+          "fraud_review": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 6
+        }
+      },
+      "automatic_precision": 1.0,
+      "review_precision": 1.0,
+      "human_review_rate": 0.5,
+      "decisions_without_valid_citation": 0,
+      "citation_validity_rate": 1.0,
+      "required_clauses_cited_rate": 1.0,
+      "rag_recall_at_3": 1.0,
+      "fraud": {
+        "n": 24,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 18,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positives": [],
+        "false_negatives": []
+      },
+      "fraud_score_distribution": {
+        "0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "None": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "1": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.65
+        ]
+      },
+      "schema_errors": 0,
+      "errors": []
+    },
+    "test": {
+      "n": 30,
+      "decision_accuracy": 1.0,
+      "route_accuracy": 0.967,
+      "decision_and_route_accuracy": 0.967,
+      "eligible_amount_accuracy": 1.0,
+      "route_confusion": {
+        "automatic": {
+          "automatic": 15,
+          "human_review": 0,
+          "fraud_review": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 8,
+          "fraud_review": 1
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 6
+        }
+      },
+      "automatic_precision": 1.0,
+      "review_precision": 1.0,
+      "human_review_rate": 0.5,
+      "decisions_without_valid_citation": 0,
+      "citation_validity_rate": 1.0,
+      "required_clauses_cited_rate": 1.0,
+      "rag_recall_at_3": 1.0,
+      "fraud": {
+        "n": 24,
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "tn": 17,
+        "precision": 0.857,
+        "recall": 1.0,
+        "f1": 0.923,
+        "false_positives": [
+          "CLM-GEN-TYPE-05"
+        ],
+        "false_negatives": []
+      },
+      "fraud_score_distribution": {
+        "0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3,
+          0.3,
+          0.45
+        ],
+        "None": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "1": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "schema_errors": 0,
+      "errors": [
+        {
+          "claim_id": "CLM-GEN-TYPE-05",
+          "category": "type_contradiction",
+          "expected_route": "human_review",
+          "pred_route": "fraud_review",
+          "expected_decision": "undetermined",
+          "pred_decision": "undetermined",
+          "fraud_score": 0.45,
+          "fraud_signals": [
+            "type_mismatch",
+            "severity_amount_mismatch"
+          ],
+          "decision_path": [
+            "Q1 piece manquante ou illisible : non",
+            "Q2 exclusion ou garantie absente : non",
+            "Q3 hors periode : non",
+            "Q4 risque eleve ou incoherence : oui - score 0.45, statut inconsistent"
+          ]
+        }
+      ]
+    }
+  },
+  "all_cases": {
+    "n": 64,
+    "decision_accuracy": 1.0,
+    "route_accuracy": 0.984,
+    "decision_and_route_accuracy": 0.984,
+    "eligible_amount_accuracy": 1.0,
+    "route_confusion": {
+      "automatic": {
+        "automatic": 32,
+        "human_review": 0,
+        "fraud_review": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 18,
+        "fraud_review": 1
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 13
+      }
+    },
+    "automatic_precision": 1.0,
+    "review_precision": 1.0,
+    "human_review_rate": 0.5,
+    "decisions_without_valid_citation": 0,
+    "citation_validity_rate": 1.0,
+    "required_clauses_cited_rate": 1.0,
+    "rag_recall_at_3": 1.0,
+    "fraud": {
+      "n": 51,
+      "tp": 13,
+      "fp": 1,
+      "fn": 0,
+      "tn": 37,
+      "precision": 0.929,
+      "recall": 1.0,
+      "f1": 0.963,
+      "false_positives": [
+        "CLM-GEN-TYPE-05"
+      ],
+      "false_negatives": []
+    },
+    "fraud_score_distribution": {
+      "0": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.45,
+        1.0
+      ],
+      "None": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15
+      ],
+      "1": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.65,
+        1.0
+      ]
+    },
+    "schema_errors": 0,
+    "errors": [
+      {
+        "claim_id": "CLM-GEN-TYPE-05",
+        "category": "type_contradiction",
+        "expected_route": "human_review",
+        "pred_route": "fraud_review",
+        "expected_decision": "undetermined",
+        "pred_decision": "undetermined",
+        "fraud_score": 0.45,
+        "fraud_signals": [
+          "type_mismatch",
+          "severity_amount_mismatch"
+        ],
+        "decision_path": [
+          "Q1 piece manquante ou illisible : non",
+          "Q2 exclusion ou garantie absente : non",
+          "Q3 hors periode : non",
+          "Q4 risque eleve ou incoherence : oui - score 0.45, statut inconsistent"
+        ]
+      }
+    ]
+  },
+  "pending_vision_cases": {
+    "n": 6,
+    "note": "need the vision model (R7); not counted above",
+    "current_routes": {
+      "automatic": 6
+    }
+  },
+  "threshold_tuning": {
+    "f1_by_threshold_on_dev": {
+      "0.20": 0.8,
+      "0.25": 0.8,
+      "0.30": 0.8,
+      "0.35": 1.0,
+      "0.40": 1.0,
+      "0.45": 1.0,
+      "0.50": 1.0,
+      "0.55": 0.286,
+      "0.60": 0.286,
+      "0.70": 0.0
+    },
+    "best_threshold_on_dev": 0.5,
+    "threshold_in_use": 0.5
+  },
+  "robustness_clm_syn_001": {
+    "no_image": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "citations": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount",
+        "C-03"
+      ]
+    },
+    "no_document": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "citations": [
+        "ev-form-attachments",
+        "C-03"
+      ]
+    },
+    "description_model_unavailable": {
+      "decision": "covered",
+      "route": "automatic",
+      "eligible_amount_eur": 1550.0
+    }
+  },
+  "operations": {
+    "cases": 70,
+    "latency_ms_mean": 39.5,
+    "latency_ms_p95": 44.6,
+    "cold_start_ms": 15818.7,
+    "agent_failures": {},
+    "agent_failure_rate": {},
+    "letter_generator": "template",
+    "estimated_cost_eur_per_claim": 0.0,
+    "cost_note": "All models run locally on CPU (MiniLM 118M). No API call. Hardware/energy cost only."
+  },
+  "description_encoder": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "val_size": 164,
+    "event_type": {
+      "accuracy": 0.9634,
+      "macro_f1": 0.9636,
+      "coverage_at_0.6": 0.9207
+    },
+    "zone": {
+      "accuracy": 0.9939,
+      "macro_f1": 0.9899,
+      "coverage_at_0.6": 0.9756
+    },
+    "severity": {
+      "accuracy": 0.8232,
+      "macro_f1": 0.8471,
+      "coverage_at_0.6": 0.8354
+    },
+    "vague": {
+      "accuracy": 0.9878,
+      "macro_f1": 0.9864,
+      "coverage_at_0.6": 1.0
+    },
+    "all_heads_exact_match": 0.7805,
+    "cpu_latency_ms": {
+      "mean": 20.2,
+      "p95": 22.1
+    }
+  }
+}

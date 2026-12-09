@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-GEN-TYPE-04",
+  "policy_id": "POL-SYN-AUTO-001",
+  "incident": {
+    "date": "2026-10-03",
+    "type": "collision",
+    "description": "Le moteur s'est arrete net sur l'autoroute, voyant rouge allume, la voiture a ete remorquee."
+  },
+  "estimated_amount_eur": 1460.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-TYPE-04-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "undetermined",
+    "route": "human_review",
+    "citations": [
+      "C-04"
+    ],
+    "fraud_label": 0,
+    "category": "type_contradiction",
+    "split": "dev"
+  }
+}

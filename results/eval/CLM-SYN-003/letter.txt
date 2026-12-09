@@ -1,0 +1,18 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-SYN-003.
+Statut de votre dossier : en cours d'examen (examen approfondi par un enqueteur).
+
+Votre dossier necessite des verifications complementaires avant toute decision. Cette etape est habituelle et ne prejuge pas de la suite donnee a votre demande.
+
+Elements pris en compte :
+- Le montant reclame est de 9800 EUR. [ev-form-amount]
+- La description decrit un evenement 'unknown', zone 'unknown', gravite 'moderate'; le recit est vague ou non confirme. [ev-form-description]
+- La date du sinistre declaree est le 2026-11-25. [ev-form-incident-date]
+- Le devis indique un montant de 1850 EUR TTC. [ev-pdf-estimate-amount]
+- Le devis est date du 2026-11-18. [ev-pdf-estimate-date]
+- Article C-01 de vos conditions generales.
+- Article C-04 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

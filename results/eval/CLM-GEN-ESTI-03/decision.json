@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-GEN-ESTI-03",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.5,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "Signal de risque 'estimate_before_incident' (+0.50) : Le devis (2026-07-06) est anterieur au sinistre declare (2026-07-11)."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-pdf-estimate-date",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.995,
+  "needs_human_review": true,
+  "explanation": "Contradictions importantes entre les pieces (score de risque 0.50). Le dossier est transmis a un enqueteur ; un signal de risque n'est pas une preuve de fraude (C-04). R2: Le devis (2026-07-06) est anterieur au sinistre declare (2026-07-11).",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : oui - score 0.50, statut inconsistent"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-GEN-MECH-01",
+  "policy_id": "POL-SYN-AUTO-001",
+  "incident": {
+    "date": "2026-09-25",
+    "type": "mechanical_failure",
+    "description": "Clutch broke down in traffic, the car had to go to the garage, no accident."
+  },
+  "estimated_amount_eur": 1110.0,
+  "attachments": [
+    "files/CLM-GEN-MECH-01-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "not_covered",
+    "route": "automatic",
+    "citations": [
+      "C-02"
+    ],
+    "fraud_label": 0,
+    "category": "mechanical",
+    "split": "test"
+  }
+}

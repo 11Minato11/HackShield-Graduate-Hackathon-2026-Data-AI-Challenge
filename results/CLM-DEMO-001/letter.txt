@@ -1,0 +1,18 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-DEMO-001.
+Statut de votre dossier : en cours d'examen (examen par un gestionnaire).
+
+Un gestionnaire va reprendre votre dossier. Il pourra vous demander une piece complementaire.
+
+Elements pris en compte :
+- La date du sinistre declaree est le 2026-11-17. [ev-form-incident-date]
+- Le devis indique un montant de 1850 EUR TTC. [ev-pdf-estimate-amount]
+- La periode de validite de la police POL-SYN-001 n'est pas fournie. [ev-policy-period]
+- La police POL-SYN-001 couvre : collision_damage. [ev-policy-coverage]
+- La franchise de la police POL-SYN-001 est de 300 EUR. [ev-policy-deductible]
+- La description decrit un evenement 'collision', zone 'left', gravite 'moderate'. [ev-form-description]
+- Article C-03 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

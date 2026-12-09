@@ -1,0 +1,170 @@
+{
+  "claim_id": "CLM-GEN-NO_C-03",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-NO_C-03.json#/attachments",
+      "claim": "1 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "damage-left-side.svg"
+        ],
+        "documents": [
+          "CLM-GEN-NO_C-03-estimate.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-NO_C-03.json#CLM-GEN-NO_C-03/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-13.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-13"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-NO_C-03.json#CLM-GEN-NO_C-03/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-NO_C-03.json#CLM-GEN-NO_C-03/estimated_amount_eur",
+      "claim": "Le montant reclame est de 2660 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 2660.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La police POL-SYN-AUTO-004 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La police POL-SYN-AUTO-004 couvre : third_party_liability.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability"
+        ],
+        "product": "auto-basic"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La franchise de la police POL-SYN-AUTO-004 est de 0 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 0.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-NO_C-03-estimate.txt#L5",
+      "claim": "Le devis indique un montant de 2660 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 2660.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-NO_C-03-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-11-17.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-NO_C-03-estimate.txt#L4",
+      "claim": "Le devis porte sur : aile arriere gauche (zone 'left').",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "left",
+        "zone_text": "aile arriere gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-image-left-side-damage",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#full-image",
+      "claim": "La photo damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "damage-left-side.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-NO_C-03.json#CLM-GEN-NO_C-03/incident/description",
+      "claim": "La description decrit un evenement 'collision', zone 'left', gravite 'moderate'.",
+      "confidence": 0.876,
+      "attributes": {
+        "text": "Small collision in a car park, the left front wing is dented.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "collision",
+        "event_type_prob": 0.8957,
+        "event_type_raw": "collision",
+        "zone": "left",
+        "zone_prob": 0.9203,
+        "zone_raw": "left",
+        "severity": "moderate",
+        "severity_prob": 0.7367,
+        "severity_raw": "moderate",
+        "vague": false,
+        "vague_prob": 0.9512,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "details": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": []
+  }
+}

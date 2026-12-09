@@ -1,0 +1,21 @@
+# event_type=mechanical_failure — claim-form register.
+en|unknown|major|0|Gearbox failure on the highway, no impact, vehicle towed.
+en|unknown|moderate|0|Clutch failure reported, no third party involved.
+en|unknown|major|0|Engine seizure due to oil loss, no accident.
+en|unknown|minor|0|Battery failure, vehicle immobilised at home, no damage to bodywork.
+en|unknown|moderate|0|Overheating and coolant loss, no collision reported.
+en|unknown|major|1|Engine breakdown allegedly caused by poor fuel, cause unconfirmed.
+en|unknown|moderate|1|Electrical fault reportedly appeared after a car wash, not verified.
+en|unknown|major|1|Policyholder claims the turbo failed suddenly, garage report pending.
+en|unknown|minor|1|Possible starter fault according to the driver, diagnosis pending.
+en|unknown|moderate|0|Timing chain noise and loss of power, mechanical breakdown only.
+fr|unknown|major|0|Casse de la boîte de vitesses sur autoroute, sans choc, véhicule remorqué.
+fr|unknown|moderate|0|Défaillance de l'embrayage, aucun tiers impliqué.
+fr|unknown|major|0|Serrage moteur suite à une perte d'huile, sans accident.
+fr|unknown|minor|0|Batterie hors service, véhicule immobilisé au domicile, carrosserie intacte.
+fr|unknown|moderate|0|Surchauffe et perte de liquide de refroidissement, aucune collision.
+fr|unknown|major|1|Panne moteur qui serait due à un carburant de mauvaise qualité, cause non confirmée.
+fr|unknown|moderate|1|Défaut électrique apparu d'après l'assuré après un lavage, non vérifié.
+fr|unknown|major|1|Selon l'assuré, le turbo aurait lâché brutalement, rapport du garage en attente.
+fr|unknown|minor|1|Défaut de démarreur présumé selon le conducteur, diagnostic en cours.
+fr|unknown|moderate|0|Bruit de chaîne de distribution et perte de puissance, panne mécanique uniquement.

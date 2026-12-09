@@ -1,0 +1,19 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-GEN-BELO-05.
+Statut de votre dossier : accepte (traitement automatique).
+
+Montant pris en charge : 0.00 EUR, franchise deduite.
+
+Elements pris en compte :
+- La date du sinistre declaree est le 2026-09-12. [ev-form-incident-date]
+- La police POL-SYN-AUTO-002 est valide du 2026-01-01 au 2026-12-31. [ev-policy-period]
+- La police POL-SYN-AUTO-002 couvre : collision_damage, theft, glass. [ev-policy-coverage]
+- Le devis indique un montant de 410 EUR TTC. [ev-pdf-estimate-amount]
+- Le montant reclame est de 410 EUR. [ev-form-amount]
+- La franchise de la police POL-SYN-AUTO-002 est de 500 EUR. [ev-policy-deductible]
+- Article C-01 de vos conditions generales.
+- Article C-05 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

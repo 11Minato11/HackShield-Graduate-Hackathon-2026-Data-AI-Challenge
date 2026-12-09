@@ -1,0 +1,95 @@
+# event_type=vandalism — format: lang|zone|severity|vague(0/1)|text
+fr|front|minor|0|Quelqu'un a rayé le capot avec une clé pendant la nuit.
+fr|front|moderate|0|Le pare-chocs avant a été arraché et les phares cassés à coups de pied.
+fr|front|major|0|Des vandales ont défoncé tout l'avant de la voiture à la batte, capot, calandre et phares détruits.
+fr|front|minor|1|Je crois qu'on a tagué le capot, il y a peut-être juste un peu de peinture.
+fr|front|moderate|1|Apparemment des jeunes ont sauté sur le capot, il est enfoncé je pense.
+fr|front|minor|0|logo avant arraché et capot rayé par des vandales
+fr|front|moderate|0|Le pare-brise a été brisé volontairement avec une pierre et le capot cabossé.
+fr|rear|minor|0|Rayures faites exprès sur le coffre avec un objet pointu.
+fr|rear|moderate|0|Le hayon a été cabossé à coups de pied et les feux arrière cassés.
+fr|rear|major|0|L'arrière de la voiture a été incendié volontairement, coffre et pare-chocs arrière brûlés.
+fr|rear|minor|1|Il me semble qu'on a collé un autocollant et rayé le pare-chocs arrière, je ne sais pas quand.
+fr|rear|moderate|1|Je pense que des vandales ont cassé la lunette arrière et cabossé le coffre.
+fr|rear|minor|0|tag à la bombe sur le coffre
+fr|rear|moderate|0|Les deux feux arrière ont été brisés volontairement sur le parking.
+fr|left|minor|0|Rayure à la clé sur toute la portière gauche.
+fr|left|moderate|0|Les portières gauche ont été rayées et cabossées volontairement, rétroviseur gauche arraché.
+fr|left|major|0|Tout le côté gauche a été vandalisé, portières défoncées et vitres gauches brisées.
+fr|left|minor|1|Je crois qu'on a rayé exprès l'aile gauche, il y a une longue trace.
+fr|left|moderate|1|Apparemment quelqu'un a donné des coups dans les portières côté gauche, elles sont enfoncées.
+fr|left|minor|0|insulte gravée sur la porte gauche
+fr|left|moderate|0|Le rétroviseur gauche a été arraché et la portière gauche rayée en profondeur.
+fr|left|minor|0|Les pneus côté gauche ont été dégonflés et l'aile gauche rayée.
+fr|right|minor|0|Rayure à la clé sur la portière avant droite.
+fr|right|moderate|0|Rétroviseur droit arraché et portière droite cabossée volontairement.
+fr|right|major|0|Le côté droit a été entièrement saccagé, portières et vitres droites cassées.
+fr|right|minor|1|Il me semble que quelqu'un a gravé quelque chose sur l'aile droite.
+fr|right|moderate|1|Je pense que des vandales ont crevé les pneus côté droit et rayé la portière droite.
+fr|right|minor|0|tag sur la portière droite
+fr|right|moderate|0|Les deux pneus droits ont été lacérés et la carrosserie droite rayée.
+fr|right|minor|0|Le miroir du rétroviseur droit a été cassé exprès.
+fr|roof|minor|0|Quelqu'un a rayé le toit en marchant dessus.
+fr|roof|moderate|0|Des vandales sont montés sur le toit, il est enfoncé à plusieurs endroits.
+fr|roof|major|0|Le toit a été défoncé et le toit ouvrant brisé volontairement, l'eau rentre partout.
+fr|roof|minor|1|Je crois qu'il y a des traces de pas et des rayures sur le toit.
+fr|roof|moderate|1|Apparemment des jeunes ont dansé sur le toit de ma voiture, il est cabossé.
+fr|roof|minor|0|tag peint sur le toit
+fr|roof|moderate|0|Les barres de toit ont été arrachées et le toit rayé en profondeur.
+fr|unknown|minor|0|Ma voiture a été rayée volontairement sur le parking.
+fr|unknown|moderate|0|Les quatre pneus ont été crevés pendant la nuit.
+fr|unknown|major|0|Ma voiture a été incendiée volontairement pendant des émeutes.
+fr|unknown|minor|1|Je crois qu'on a tagué ma voiture, il y a des traces de peinture.
+fr|unknown|moderate|1|Apparemment des vandales s'en sont pris à ma voiture, la carrosserie est abîmée je pense.
+fr|unknown|major|1|Il me semble que la voiture a été saccagée pendant le week-end, elle est en très mauvais état.
+fr|unknown|minor|0|Quelqu'un a versé du sucre sur la carrosserie et rayé la peinture.
+fr|unknown|major|0|voiture brûlée par des vandales la nuit du nouvel an
+fr|unknown|moderate|0|De la peinture a été jetée sur toute la voiture, carrosserie à repeindre.
+fr|unknown|major|0|La voiture a été complètement saccagée à la barre de fer, elle est irréparable.
+en|front|minor|0|Someone keyed the hood overnight.
+en|front|moderate|0|The front bumper was ripped off and the headlights kicked in.
+en|front|major|0|Vandals smashed the whole front with a bat, hood, grille and headlights destroyed.
+en|front|minor|1|I think someone sprayed paint on the hood, maybe just a little.
+en|front|moderate|1|Apparently kids jumped on the hood, it's dented I believe.
+en|front|minor|0|front badge torn off and bonnet scratched by vandals
+en|front|moderate|0|The windshield was deliberately smashed with a rock and the hood dented.
+en|rear|minor|0|Deliberate scratches on the trunk with a sharp object.
+en|rear|moderate|0|The tailgate was kicked in and the tail lights smashed.
+en|rear|major|0|The rear of the car was set on fire on purpose, trunk and rear bumper burnt.
+en|rear|minor|1|It seems someone stuck a sticker and scratched the rear bumper, not sure when.
+en|rear|moderate|1|I think vandals broke the rear window and dented the trunk.
+en|rear|minor|0|spray paint tag on the boot
+en|rear|moderate|0|Both tail lights were deliberately smashed in the car park.
+en|left|minor|0|Key scratch along the entire left door.
+en|left|moderate|0|The left doors were scratched and dented on purpose, left mirror torn off.
+en|left|major|0|The whole left side was vandalised, doors caved in and left windows smashed.
+en|left|minor|1|I think someone deliberately scratched the left fender, there's a long mark.
+en|left|moderate|1|Apparently someone kicked the doors on the left side, they're dented.
+en|left|minor|0|insult carved into the left door
+en|left|moderate|0|The left mirror was ripped off and the left door deeply scratched.
+en|left|minor|0|Tyres on the left were let down and the left wing scratched.
+en|right|minor|0|Key scratch on the front right door.
+en|right|moderate|0|Right mirror torn off and right door dented on purpose.
+en|right|major|0|The right side was completely trashed, right doors and windows broken.
+en|right|minor|1|It seems someone engraved something on the right fender.
+en|right|moderate|1|I think vandals slashed the tyres on the right and scratched the right door.
+en|right|minor|0|graffiti on the right door
+en|right|moderate|0|Both right tyres were slashed and the right side bodywork scratched.
+en|right|minor|0|The right mirror glass was broken on purpose.
+en|roof|minor|0|Someone scratched the roof by walking on it.
+en|roof|moderate|0|Vandals climbed onto the roof, it's dented in several places.
+en|roof|major|0|The roof was caved in and the sunroof deliberately smashed, water gets in everywhere.
+en|roof|minor|1|I think there are footprints and scratches on the roof.
+en|roof|moderate|1|Apparently teenagers danced on my car roof, it's dented.
+en|roof|minor|0|tag painted on the roof
+en|roof|moderate|0|The roof bars were torn off and the roof deeply scratched.
+en|unknown|minor|0|My car was deliberately scratched in the car park.
+en|unknown|moderate|0|All four tyres were slashed overnight.
+en|unknown|major|0|My car was set on fire on purpose during riots.
+en|unknown|minor|1|I think someone tagged my car, there are paint marks.
+en|unknown|moderate|1|Apparently vandals went after my car, the bodywork is damaged I believe.
+en|unknown|major|1|It seems the car was trashed over the weekend, it's in a terrible state.
+en|unknown|minor|0|Someone poured sugar on the paintwork and scratched it.
+en|unknown|major|0|car torched by vandals on new year's eve
+en|unknown|moderate|0|Paint was thrown all over the car, the bodywork needs respraying.
+en|unknown|major|0|The car was completely wrecked with an iron bar, it's beyond repair.

@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-GEN-INFL-05",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.5,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "Signal de risque 'amount_mismatch' (+0.50) : Montant reclame 3219 EUR contre 1190 EUR au devis (ecart 171%)."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-amount",
+    "ev-pdf-estimate-amount",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.995,
+  "needs_human_review": true,
+  "explanation": "Contradictions importantes entre les pieces (score de risque 0.50). Le dossier est transmis a un enqueteur ; un signal de risque n'est pas une preuve de fraude (C-04). R1: Montant reclame 3219 EUR contre 1190 EUR au devis (ecart 171%).",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : oui - score 0.50, statut inconsistent"
+  ]
+}

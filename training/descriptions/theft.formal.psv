@@ -1,0 +1,21 @@
+# event_type=theft — claim-form register.
+en|unknown|major|0|Vehicle stolen from a public car park, police report attached.
+en|unknown|moderate|0|Catalytic converter theft overnight.
+en|unknown|minor|0|Theft of personal items from the unlocked vehicle.
+en|unknown|none|0|Attempted theft, no damage and nothing missing.
+en|unknown|major|1|Vehicle allegedly stolen, keys still in the policyholder's possession, circumstances unclear.
+en|unknown|moderate|1|Wheels reportedly stolen during the night, no witness, unverified.
+en|unknown|major|1|Policyholder claims the car disappeared from a private garage, no sign of forced entry.
+en|unknown|minor|1|Possible theft of a dashcam, according to the owner, not confirmed.
+en|unknown|none|1|Suspected attempted theft reported by a neighbour, nothing found.
+en|unknown|moderate|0|Break-in and theft of the infotainment system.
+fr|unknown|major|0|Vol du véhicule sur un parking public, dépôt de plainte joint.
+fr|unknown|moderate|0|Vol du pot catalytique pendant la nuit.
+fr|unknown|minor|0|Vol d'effets personnels dans le véhicule non verrouillé.
+fr|unknown|none|0|Tentative de vol, aucun dommage et rien de dérobé.
+fr|unknown|major|1|Véhicule qui aurait été volé, l'assuré possède toujours les clés, circonstances floues.
+fr|unknown|moderate|1|Roues qui auraient été volées pendant la nuit, sans témoin, non vérifié.
+fr|unknown|major|1|Selon l'assuré, la voiture aurait disparu d'un garage privé sans trace d'effraction.
+fr|unknown|minor|1|Vol présumé d'une caméra embarquée d'après le propriétaire, non confirmé.
+fr|unknown|none|1|Tentative de vol supposée signalée par un voisin, rien constaté.
+fr|unknown|moderate|0|Effraction et vol du système multimédia.

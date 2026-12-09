@@ -1,0 +1,104 @@
+{
+  "claim_id": "CLM-GEN-MISS-02",
+  "total_ms": 36.7,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 0.4,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.4,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 15.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 16.2,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 20.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "collision damage covered incident between policy effective dates consistent damage missing evidence of the damage description requires human review deductible subtracted from eligible repair amount",
+  "retrieved_clauses": [
+    {
+      "clause_id": "C-01",
+      "score": 0.8912
+    },
+    {
+      "clause_id": "C-03",
+      "score": 0.7859
+    },
+    {
+      "clause_id": "C-05",
+      "score": 0.77
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": [
+    {
+      "file": "CLM-GEN-MISS-02-estimate.txt",
+      "status": "ok",
+      "amount_eur": 2290.0,
+      "amount_line": 5,
+      "amount_confidence": 0.99,
+      "estimate_date": "2026-09-17",
+      "date_line": 6,
+      "zone_text": "aile arriere gauche",
+      "zone": "left",
+      "zone_line": 4
+    }
+  ]
+}

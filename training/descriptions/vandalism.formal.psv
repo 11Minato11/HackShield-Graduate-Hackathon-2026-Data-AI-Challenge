@@ -1,0 +1,21 @@
+# event_type=vandalism — claim-form register.
+en|left|minor|0|Deliberate key scratch along the left doors.
+en|unknown|moderate|0|Four tyres slashed while parked on the street.
+en|front|moderate|0|Headlights and front bumper deliberately damaged.
+en|rear|minor|0|Graffiti on the tailgate.
+en|right|moderate|0|Right mirror torn off and right door dented by a third party.
+en|roof|moderate|0|Roof dented by people climbing on the vehicle.
+en|unknown|major|0|Vehicle set alight by unknown persons.
+en|unknown|moderate|1|Bodywork allegedly damaged by vandals, no witness, no police report.
+en|unknown|major|1|Vehicle reportedly vandalised during the night, extent of damage unverified.
+en|left|minor|1|Scratch on the left wing, presumably deliberate, according to the owner.
+fr|left|minor|0|Rayure volontaire le long des portières gauches.
+fr|unknown|moderate|0|Quatre pneus lacérés en stationnement sur la voie publique.
+fr|front|moderate|0|Phares et pare-chocs avant volontairement endommagés.
+fr|rear|minor|0|Tag sur le hayon.
+fr|right|moderate|0|Rétroviseur droit arraché et portière droite enfoncée par un tiers.
+fr|roof|moderate|0|Toit enfoncé par des individus montés sur le véhicule.
+fr|unknown|major|0|Véhicule incendié par des inconnus.
+fr|unknown|moderate|1|Carrosserie qui aurait été dégradée par des vandales, sans témoin ni plainte.
+fr|unknown|major|1|Véhicule qui aurait été vandalisé pendant la nuit, étendue des dégâts non vérifiée.
+fr|left|minor|1|Rayure sur l'aile gauche, présumée volontaire selon le propriétaire.

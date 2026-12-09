@@ -1,0 +1,30 @@
+{
+  "claim_id": "CLM-GEN-TYPE-04",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.3,
+  "fraud_risk": "medium",
+  "fraud_signals": [
+    "Signal de risque 'type_mismatch' (+0.30) : Type declare 'collision' mais la description evoque 'mechanical_failure'."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-pdf-estimate-amount",
+    "ev-policy-period",
+    "ev-policy-coverage",
+    "ev-policy-deductible",
+    "ev-form-incident-type",
+    "C-04"
+  ],
+  "confidence": 0.998,
+  "needs_human_review": true,
+  "explanation": "Elements insuffisants pour decider automatiquement : incoherence non concluante : R4: Type declare 'collision' mais la description evoque 'mechanical_failure'.. Le dossier est transmis a un gestionnaire.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : non (score 0.30, statut ambiguous)",
+    "Q5 preuve cle peu fiable : oui - incoherence non concluante : R4: Type declare 'collision' mais la description evoque 'mechanical_failure'."
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "claim_id": "CLM-GEN-OUT_-00",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-OUT_-00.json#/attachments",
+      "claim": "1 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "damage-left-side.svg"
+        ],
+        "documents": [
+          "CLM-GEN-OUT_-00-estimate.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-OUT_-00.json#CLM-GEN-OUT_-00/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-04-13.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-04-13"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-OUT_-00.json#CLM-GEN-OUT_-00/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-OUT_-00.json#CLM-GEN-OUT_-00/estimated_amount_eur",
+      "claim": "Le montant reclame est de 980 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 980.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La police POL-SYN-AUTO-003 est valide du 2026-06-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-06-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La police POL-SYN-AUTO-003 couvre : collision_damage.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage"
+        ],
+        "product": "auto-standard"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La franchise de la police POL-SYN-AUTO-003 est de 750 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 750.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-OUT_-00-estimate.txt#L5",
+      "claim": "Le devis indique un montant de 980 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 980.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-OUT_-00-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-04-15.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-04-15"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-OUT_-00-estimate.txt#L4",
+      "claim": "Le devis porte sur : portiere arriere gauche (zone 'left').",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "left",
+        "zone_text": "portiere arriere gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-image-left-side-damage",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#full-image",
+      "claim": "La photo damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "damage-left-side.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-OUT_-00.json#CLM-GEN-OUT_-00/incident/description",
+      "claim": "La description decrit un evenement 'collision', zone 'left', gravite 'minor'.",
+      "confidence": 0.852,
+      "attributes": {
+        "text": "En sortant d'une place j'ai accroche la portiere arriere gauche contre un poteau.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "collision",
+        "event_type_prob": 0.9409,
+        "event_type_raw": "collision",
+        "zone": "left",
+        "zone_prob": 0.9156,
+        "zone_raw": "left",
+        "severity": "minor",
+        "severity_prob": 0.6003,
+        "severity_raw": "minor",
+        "vague": false,
+        "vague_prob": 0.9523,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "details": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": []
+  }
+}

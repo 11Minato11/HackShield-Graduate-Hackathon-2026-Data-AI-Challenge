@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-CLM-GEN-BELO-00
+Vehicule: modele fictif VC-01
+Zone: portiere arriere gauche
+Montant total TTC: 290 EUR
+Date du devis: 2026-08-10

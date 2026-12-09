@@ -1,0 +1,14 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-GEN-CORR-05.
+Statut de votre dossier : en cours d'examen (examen par un gestionnaire).
+
+Un gestionnaire va reprendre votre dossier. Il pourra vous demander une piece complementaire.
+
+Elements pris en compte :
+- 0 photo(s) et 1 document(s) exploitables ; manquant : photo ; illisible : CLM-GEN-CORR-05-photo.png. [ev-form-attachments]
+- Le devis indique un montant de 2750 EUR TTC. [ev-pdf-estimate-amount]
+- Article C-03 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

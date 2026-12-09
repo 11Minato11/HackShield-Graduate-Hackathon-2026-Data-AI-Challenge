@@ -1,0 +1,75 @@
+# event_type=theft — format: lang|zone|severity|vague(0/1)|text
+# zone unknown: texts avoid naming a part or side of the car.
+# none = failed attempt, minor = small items, moderate = parts / break-in damage, major = car stolen.
+fr|unknown|none|0|Quelqu'un a essayé de voler ma voiture cette nuit, l'alarme l'a fait fuir, aucun dégât.
+fr|unknown|none|0|Tentative de vol sur le parking de la gare, le voleur a été dérangé, rien n'a été pris ni abîmé.
+fr|unknown|none|1|Je crois que quelqu'un a tenté d'ouvrir ma voiture, mais je ne vois aucune trace.
+fr|unknown|none|1|Il me semble qu'on a voulu forcer la serrure, mais il n'y a rien d'abîmé apparemment.
+fr|unknown|none|0|Les caméras montrent un individu qui essaie d'entrer dans ma voiture, il n'a pas réussi, pas de dommage.
+fr|unknown|none|0|tentative de vol ratée, rien d'abimé rien de volé
+fr|unknown|none|1|Peut-être une tentative de vol, le voisin a vu quelqu'un rôder autour de la voiture.
+fr|unknown|none|0|Un homme a tenté de partir avec ma voiture pendant que je payais l'essence, je l'ai arrêté, aucun dégât.
+fr|unknown|minor|0|On m'a volé mes lunettes de soleil et un chargeur dans la voiture restée ouverte.
+fr|unknown|minor|0|Vol de mon autoradio amovible et de quelques pièces de monnaie, aucune effraction visible.
+fr|unknown|minor|1|Je pense qu'on m'a volé mon GPS dans la voiture, je ne suis plus sûr de l'avoir laissé dedans.
+fr|unknown|minor|0|Le logo de la marque a été arraché et volé sur le parking.
+fr|unknown|minor|1|Apparemment quelqu'un a pris le sac de sport que j'avais laissé dans la voiture.
+fr|unknown|minor|0|vol du badge de parking et des papiers dans la boîte à gants
+fr|unknown|minor|0|Les bouchons de valve et l'enjoliveur ont été volés pendant la nuit.
+fr|unknown|minor|1|Il me semble que mon siège bébé a disparu de la voiture, je ne sais pas quand exactement.
+fr|unknown|moderate|0|Les quatre roues de ma voiture ont été volées, elle était posée sur des parpaings ce matin.
+fr|unknown|moderate|0|Vol du pot catalytique pendant la nuit, la voiture fait un bruit énorme au démarrage.
+fr|unknown|moderate|0|Effraction pour voler l'ordinateur de bord, serrure forcée et tableau de bord démonté.
+fr|unknown|moderate|1|Je crois qu'on a volé le catalyseur, le garagiste pense que c'est ça.
+fr|unknown|moderate|0|Les sièges en cuir ont été volés après effraction, l'intérieur est saccagé.
+fr|unknown|moderate|1|Apparemment des voleurs ont forcé la voiture pour prendre l'écran multimédia, il manque des pièces je pense.
+fr|unknown|moderate|0|vol des jantes alu sur le parking de la résidence
+fr|unknown|moderate|0|Le volant et l'airbag conducteur ont été volés après effraction.
+fr|unknown|major|0|Ma voiture a été volée devant chez moi pendant la nuit, elle n'a pas été retrouvée.
+fr|unknown|major|0|Vol de mon véhicule sur le parking du centre commercial, plainte déposée au commissariat.
+fr|unknown|major|0|La voiture a été volée puis retrouvée brûlée dans un champ.
+fr|unknown|major|1|Je crois que ma voiture a été volée, elle n'est plus là où je l'avais garée, je ne comprends pas.
+fr|unknown|major|1|Il me semble qu'on m'a volé la voiture hier soir, mais je ne suis plus sûr de l'endroit où je l'avais laissée.
+fr|unknown|major|0|on m'a volé ma voiture avec les clés pendant que je chargeais les courses
+fr|unknown|major|0|Car-jacking à un feu rouge, on m'a forcé à sortir et ils sont partis avec la voiture.
+fr|unknown|major|1|Apparemment ma voiture a été volée par une connaissance qui avait le double des clés.
+fr|unknown|major|0|Vol du véhicule par relais de clé sans contact, la voiture a disparu de mon allée.
+fr|unknown|major|0|Ma voiture a été retrouvée désossée après un vol, il ne reste presque plus rien.
+fr|unknown|moderate|0|Le téléphone, l'ordinateur portable et la tablette ont été volés après effraction.
+fr|unknown|minor|0|Quelqu'un a volé les tapis de sol et le parapluie dans la voiture non verrouillée.
+en|unknown|none|0|Someone tried to steal my car last night, the alarm scared them off, no damage.
+en|unknown|none|0|Attempted theft at the train station car park, the thief was interrupted, nothing taken or damaged.
+en|unknown|none|1|I think someone tried to get into my car, but I can't see any marks.
+en|unknown|none|1|It seems someone tried to force the lock, but apparently nothing is damaged.
+en|unknown|none|0|CCTV shows a man trying to break into my car, he failed, no damage.
+en|unknown|none|0|failed theft attempt, nothing broken nothing taken
+en|unknown|none|1|Maybe a theft attempt, my neighbour saw someone hanging around the car.
+en|unknown|none|0|A man tried to drive off with my car while I was paying for fuel, I stopped him, no damage.
+en|unknown|minor|0|My sunglasses and a phone charger were stolen from the unlocked car.
+en|unknown|minor|0|A removable radio and some coins were stolen, no sign of forced entry.
+en|unknown|minor|1|I think my sat nav was stolen from the car, not sure I left it inside though.
+en|unknown|minor|0|The brand badge was ripped off and stolen in the car park.
+en|unknown|minor|1|Apparently someone took the gym bag I had left in the car.
+en|unknown|minor|0|parking pass and documents stolen from the glovebox
+en|unknown|minor|0|Valve caps and a hubcap were stolen overnight.
+en|unknown|minor|1|It seems the baby seat disappeared from the car, I don't know exactly when.
+en|unknown|moderate|0|All four wheels were stolen, the car was sitting on bricks this morning.
+en|unknown|moderate|0|Catalytic converter stolen overnight, the car is extremely loud when started.
+en|unknown|moderate|0|Break-in to steal the infotainment unit, lock forced and dashboard taken apart.
+en|unknown|moderate|1|I think the catalytic converter was stolen, the mechanic believes so.
+en|unknown|moderate|0|The leather seats were stolen after a break-in, the interior is trashed.
+en|unknown|moderate|1|Apparently thieves broke in to take the touchscreen, some parts are missing I believe.
+en|unknown|moderate|0|alloy wheels stolen from the residents car park
+en|unknown|moderate|0|The steering wheel and driver airbag were stolen after a break-in.
+en|unknown|major|0|My car was stolen outside my house overnight and has not been found.
+en|unknown|major|0|Vehicle stolen from the shopping centre car park, police report filed.
+en|unknown|major|0|The car was stolen and later found burnt out in a field.
+en|unknown|major|1|I think my car was stolen, it's not where I parked it, I don't understand.
+en|unknown|major|1|It seems my car was stolen last night, but I'm not sure where I left it.
+en|unknown|major|0|someone stole my car with the keys in it while I was loading groceries
+en|unknown|major|0|Carjacked at a red light, they forced me out and drove away with the car.
+en|unknown|major|1|Allegedly my car was taken by an acquaintance who had the spare key.
+en|unknown|major|0|Keyless relay theft, the car vanished from my driveway.
+en|unknown|major|0|My car was recovered stripped after being stolen, almost nothing left.
+en|unknown|moderate|0|Laptop, phone and tablet stolen after a break-in.
+en|unknown|minor|0|Someone stole the floor mats and an umbrella from the unlocked car.

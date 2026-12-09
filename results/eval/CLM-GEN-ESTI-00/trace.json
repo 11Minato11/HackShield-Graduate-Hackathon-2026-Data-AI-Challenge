@@ -1,0 +1,104 @@
+{
+  "claim_id": "CLM-GEN-ESTI-00",
+  "total_ms": 40.4,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 1.2,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.4,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 19.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 20.5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 18.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "collision damage covered incident between policy effective dates consistent damage material contradictions declared date damage description repair estimate fraud review deductible subtracted from eligible repair amount",
+  "retrieved_clauses": [
+    {
+      "clause_id": "C-01",
+      "score": 0.8503
+    },
+    {
+      "clause_id": "C-04",
+      "score": 0.821
+    },
+    {
+      "clause_id": "C-05",
+      "score": 0.7171
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": [
+    {
+      "file": "CLM-GEN-ESTI-00-estimate.txt",
+      "status": "ok",
+      "amount_eur": 1840.0,
+      "amount_line": 5,
+      "amount_confidence": 0.99,
+      "estimate_date": "2026-08-07",
+      "date_line": 6,
+      "zone_text": "portiere arriere gauche",
+      "zone": "left",
+      "zone_line": 4
+    }
+  ]
+}

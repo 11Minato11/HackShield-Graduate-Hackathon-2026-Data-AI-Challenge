@@ -1,75 +1,155 @@
-# VeriClaim Hackathon
+# VeriClaim — traitement explicable et traçable des sinistres automobiles
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+Prototype réalisé pour le **HackShield Graduate Hackathon 2026 (challenge Data & AI)**.
+Il reçoit un dossier de sinistre auto (formulaire, description libre, photos, devis), en extrait des preuves
+traçables, détecte les contradictions, calcule un score de risque explicable, retrouve les clauses du contrat et
+décide : **couvert**, **non couvert** ou **revue humaine / revue fraude**, en citant chaque preuve utilisée.
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+> **Principe : les modèles lisent et rédigent ; ce sont des règles qui décident.**
+> L'arbitre ne voit que le carnet de preuves (EvidenceStore), jamais les pièces brutes, et toute citation est
+> vérifiée automatiquement.
 
-## Demarrage rapide
+Énoncé d'origine du kit de départ : [CHALLENGE.md](CHALLENGE.md). Plan détaillé de l'équipe : [PLAN_HACKATHON.md](PLAN_HACKATHON.md).
 
-1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
-2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
-4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
-5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
-6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
-7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
-8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+---
 
-## Travail demande aux equipes
+## 1. Installation
 
-Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
+Python 3.11 recommandé.
 
-Le prototype doit au minimum :
-
-- recevoir et valider un dossier de sinistre ;
-- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
-- produire des conclusions structurees dans l'EvidenceStore ;
-- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
-- calculer un score de risque de fraude avec des signaux explicables ;
-- prendre une decision ou orienter le dossier vers une revue humaine ;
-- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
-- fournir une demonstration, des tests et des mesures ;
-- documenter les choix techniques, les limites, la latence et le cout estime.
-
-Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
-
-## Dataset principal recommande
-
-Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
-
-Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
-
-Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
-
-
-
-## Principes non negociables
-
-- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
-- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
-- Toute affirmation de decision doit citer un `evidence_id` existant.
-- Une sortie invalide doit etre rejetee explicitement et rester observable.
-- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
-
-## Structure
-
-```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+```bash
+pip install -r requirements.txt
 ```
 
-## Services optionnels
+### Modèle de description (MiniLM fine-tuné, non versionné car ~490 Mo)
 
-Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+```bash
+python training/build_descriptions.py                       # construit le dataset (1 s)
+python training/train_description_encoder.py --model minilm # ~75 s sur GPU (RTX 4060), ~10-15 min sur CPU
+```
 
-## Licence des donnees
+Le modèle est écrit dans `models/description_encoder/minilm/`. **Sans ce modèle, la chaîne fonctionne quand même** :
+l'agent description répond `unknown` (confiance 0) et les autres agents décident.
 
-Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+## 2. Lancer
+
+```bash
+python -m vericlaim.run --all              # 4 dossiers officiels + dossier de démonstration
+python -m vericlaim.run --claim CLM-SYN-003 # un dossier (affiche la décision complète)
+python -m vericlaim.run --file chemin/claim.json
+
+streamlit run app/Accueil.py               # application : client / gestionnaire / évaluation
+
+pytest -q                                  # 29 tests
+
+python eval/generate_cases.py              # 66 dossiers perturbés à réponse connue (dev/test)
+python eval/evaluate.py                    # -> results/metrics.json, results/eval_cases.csv
+```
+
+Sorties par dossier : `results/<claim_id>/evidence-store.json` (conforme à
+[contracts/evidence-store.schema.json](contracts/evidence-store.schema.json)), `decision.json`, `trace.json`,
+`letter.txt`. Exemple demandé par les organisateurs : [results/example-decision.json](results/example-decision.json).
+
+Variables optionnelles : `LLM_MODEL=ollama/<modèle>` pour faire rédiger l'explication par un SLM local (sinon
+template, comportement par défaut) ; `VERICLAIM_RAG_EMBEDDINGS=0` pour un RAG BM25 seul ;
+`VERICLAIM_TORCH_THREADS` (4 par défaut).
+
+## 3. Résultats sur les dossiers synthétiques fournis
+
+| Dossier | Ce que le système relève | Décision | Route | Risque | Montant | Citations clés |
+| --- | --- | --- | --- | --- | ---: | --- |
+| CLM-SYN-001 | 1850 = 1850, devis postérieur, dans la période, collision couverte | `covered` | `automatic` | faible (0,00) | **1550 €** | C-01, C-05 |
+| CLM-SYN-002 | devis absent | `undetermined` | `human_review` | inconnu | – | C-03 |
+| CLM-SYN-003 | 9800 € réclamés vs 1850 € au devis ; devis antérieur au sinistre ; récit vague | `undetermined` | `fraud_review` | élevé (1,00) | – | C-01, C-04 |
+| CLM-SYN-004 | panne mécanique exclue ; police RC seule | `not_covered` | `automatic` | faible* | 0 € | C-02 |
+
+\* Risque = signaux × exposition : des signaux existent (devis réutilisé), mais aucune indemnité n'est due ;
+ils restent listés dans la décision.
+
+**4/4 conformes à `expected-results.json`**, toutes les citations existent dans le carnet ou le contrat.
+
+## 4. Évaluation ([results/metrics.json](results/metrics.json))
+
+66 dossiers générés par perturbation (montant gonflé, devis antidaté, hors période, panne, garantie absente,
+pièce supprimée, fichier illisible, franchise supérieure au devis, type contradictoire…), répartis **dev 50 % /
+test 50 %**. Les poids et seuils se règlent sur dev uniquement.
+
+| Jeu | n | Exactitude décision | Exactitude routage | Taux de revue humaine | Fraude P / R / F1 | Citations invalides | Rappel@3 RAG |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| Officiel | 4 | 100 % | 100 % | 50 % | 1,00 / 1,00 / 1,00 | 0 | 1,00 |
+| Dev | 30 | 100 % | 100 % | 50 % | 1,00 / 1,00 / 1,00 | 0 | 1,00 |
+| **Test** | 30 | **100 %** | **96,7 %** | 50 % | **0,86 / 1,00 / 0,92** | **0** | 1,00 |
+
+- **Faux positif (test)** : `CLM-GEN-TYPE-05`, une collision déclarée dont le récit décrit une panne. Les signaux
+  « type incohérent » et « gravité / montant » font 2 incohérences : le dossier part en revue fraude au lieu de la
+  revue humaine. Non corrigé volontairement (ce serait régler le système sur le test).
+- **Réglage des poids sur dev** : avec les poids de départ (montant gonflé 0,45, devis antidaté 0,30), un seul
+  signal fort ne pouvait pas atteindre le seuil de 0,5 : le score seul ne repérait qu'un dossier suspect sur six en
+  dev (F1 0,29), les autres étant rattrapés par la règle « contradiction forte ». Les deux signaux forts ont été
+  portés à 0,50 : le score seul atteint désormais F1 = 1,00 sur dev, et le seuil de 0,5 est le meilleur du balayage
+  (0,35 à 0,50 équivalents). Le jeu de test n'a pas été utilisé pour ce réglage et ses résultats sont inchangés.
+- **Exploitation** : latence moyenne **40 ms**, p95 **45 ms** par dossier (CPU), démarrage à froid ~16 s
+  (chargement des modèles), aucun agent en échec, **0 € par dossier** (tout est local, aucun appel d'API).
+- **Comportement dégradé** (CLM-SYN-001) : sans photo ou sans devis → revue humaine (C-03) ; sans modèle de
+  description → décision inchangée (le type déclaré fait foi, seul le contrôle croisé est perdu).
+- **Encodeur de description** (validation, 164 ex.) : F1 event_type 0,96, zone 0,99, gravité 0,85, vague 0,99
+  ([comparaison MiniLM / XLM-R](results/description_encoder/comparison.md)).
+- 6 cas `photo_no_damage` attendent le modèle vision et sont rapportés à part.
+
+## 5. Architecture
+
+```
+Dossier ─► Validation ─► ┌ Agent formulaire (lecture directe) ─────┐
+                         ├ Agent description (MiniLM, 4 têtes) ───┤
+                         ├ Agent devis (regex + dictionnaire) ────┤─► EvidenceStore ─► Cohérence R1-R7 ─► Score de risque
+                         └ Agent vision (CNN VehiDE + CLIP) ──────┘                         │
+                                                                                     RAG contrat (BM25 + embeddings)
+                                                                                            │
+                               Lettre (template / SLM) ◄─ Validateur de citations ◄─ Arbitre aveugle (Q1→Q5)
+```
+
+| Composant | Fichier | Technique | IA |
+| --- | --- | --- | --- |
+| Validation | [vericlaim/nodes/validate.py](vericlaim/nodes/validate.py) | Pydantic, contrôle des fichiers | non |
+| Formulaire + police | [form_agent.py](vericlaim/nodes/form_agent.py) | lecture par clé | non |
+| Description | [description_agent.py](vericlaim/nodes/description_agent.py) | MiniLM multilingue fine-tuné, 4 têtes, seuil 0,6 → `unknown` | oui |
+| Devis | [doc_agent.py](vericlaim/nodes/doc_agent.py) | regex, `pdfplumber` | non |
+| Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) | **à brancher** (voir [training/vision/README.md](training/vision/README.md)) | oui |
+| Cohérence | [consistency.py](vericlaim/nodes/consistency.py) | règles R1–R7 | non |
+| Risque | [fraud.py](vericlaim/nodes/fraud.py) | signaux pondérés explicables | non |
+| RAG | [contract_rag.py](vericlaim/nodes/contract_rag.py) | BM25 + MiniLM, confirmation par règle | oui (pré-entraîné) |
+| Arbitre | [arbiter.py](vericlaim/nodes/arbiter.py) | `arbitrate(store, clauses)`, questions Q1→Q5 | non |
+| Lettre | [letter.py](vericlaim/nodes/letter.py) | template ; SLM local optionnel validé | optionnel |
+| Orchestration | [graph.py](vericlaim/graph.py) | graphe fixe, agents en parallèle, trace par nœud | non |
+| Application | [app/](app/) | Streamlit : client (vérification en direct), gestionnaire, évaluation | non |
+
+**Déterministe** : validation, regex, comparaisons, score, décision, montant, vérification des citations.
+**Probabiliste** : encodeur de description, embeddings du RAG, vision (à venir), SLM optionnel.
+
+## 6. Données
+
+| Données | Source | Usage |
+| --- | --- | --- |
+| `data/synthetic-dataset/`, `data/sample-claim/` | kit fourni (synthétique) | dossiers, polices, contrat, corrigés |
+| `training/descriptions/*.psv` | rédigées par l'équipe (664 phrases FR/EN, étiquettes fixées) + 141 copies sans accents | fine-tuning de l'encodeur |
+| `data/generated/cases/` | `eval/generate_cases.py` (perturbations à réponse connue) | évaluation dev / test |
+| VehiDE (Kaggle, Apache 2.0) | téléchargement local, **jamais poussé** | vision (à venir) |
+
+Aucune donnée personnelle réelle. Les descriptions officielles ne sont jamais utilisées pour l'entraînement
+(vérification automatique anti-fuite dans `build_descriptions.py`).
+
+## 7. Modifications apportées au kit de départ
+
+Ajouts : `vericlaim/` (pipeline), `app/`, `training/`, `eval/`, `tests/`, `results/`, `requirements.txt`,
+`PLAN_HACKATHON.md`. `README.md` d'origine renommé en `CHALLENGE.md`. `.gitignore` complété (`models/`, images
+VehiDE, saisies du portail). Données fournies non modifiées.
+
+## 8. Limites connues
+
+- Vision non branchée : R5 (zone photo) et R7 (photo intacte) ne s'appliquent pas encore aux images.
+- Les données d'entraînement et de validation de l'encodeur ont le même auteur : les scores de validation sont
+  optimistes ; un test écrit indépendamment reste à faire. Gravité = tête la plus faible (F1 0,85).
+- Contrat synthétique de 5 clauses : le vol, le bris de glace et le vandalisme n'y sont pas décrits, ces dossiers
+  partent en revue humaine.
+- Les cas d'évaluation sont générés par nos soins : ils mesurent le respect des règles, pas la performance sur de
+  vrais dossiers clients.

@@ -1,0 +1,14 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-GEN-NO_C-02.
+Statut de votre dossier : refuse (traitement automatique).
+
+Nous ne pouvons pas prendre ce sinistre en charge au titre de votre contrat.
+
+Elements pris en compte :
+- Le type de sinistre declare est 'collision'. [ev-form-incident-type]
+- La police POL-SYN-AUTO-004 couvre : third_party_liability. [ev-policy-coverage]
+- Article C-01 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

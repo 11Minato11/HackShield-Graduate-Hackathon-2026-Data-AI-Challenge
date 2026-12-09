@@ -1,0 +1,45 @@
+{
+  "source_lines": 664,
+  "schema_errors": [],
+  "duplicates_removed": 0,
+  "kept": 664,
+  "augmented_no_accents": {
+    "train": 108,
+    "val": 33
+  },
+  "train": 641,
+  "val": 164,
+  "lint_warnings": 12,
+  "distribution": {
+    "event_type": {
+      "collision": 128,
+      "glass": 106,
+      "mechanical_failure": 102,
+      "other": 122,
+      "theft": 92,
+      "vandalism": 114
+    },
+    "zone": {
+      "front": 94,
+      "left": 70,
+      "rear": 75,
+      "right": 63,
+      "roof": 70,
+      "unknown": 292
+    },
+    "severity": {
+      "major": 140,
+      "minor": 213,
+      "moderate": 251,
+      "none": 60
+    },
+    "vague": {
+      "false": 449,
+      "true": 215
+    },
+    "lang": {
+      "en": 334,
+      "fr": 330
+    }
+  }
+}

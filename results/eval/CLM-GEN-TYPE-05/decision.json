@@ -1,0 +1,28 @@
+{
+  "claim_id": "CLM-GEN-TYPE-05",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.45,
+  "fraud_risk": "medium",
+  "fraud_signals": [
+    "Signal de risque 'type_mismatch' (+0.30) : Type declare 'collision' mais la description evoque 'mechanical_failure'.",
+    "Signal de risque 'severity_amount_mismatch' (+0.15) : Gravite decrite 'major' peu compatible avec 640 EUR reclames."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-amount",
+    "ev-form-description",
+    "ev-form-incident-type",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.978,
+  "needs_human_review": true,
+  "explanation": "Contradictions importantes entre les pieces (score de risque 0.45). Le dossier est transmis a un enqueteur ; un signal de risque n'est pas une preuve de fraude (C-04). R4: Type declare 'collision' mais la description evoque 'mechanical_failure'. R6: Gravite decrite 'major' peu compatible avec 640 EUR reclames.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : oui - score 0.45, statut inconsistent"
+  ]
+}

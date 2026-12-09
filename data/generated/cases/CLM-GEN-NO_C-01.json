@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-GEN-NO_C-01",
+  "policy_id": "POL-SYN-AUTO-004",
+  "incident": {
+    "date": "2026-10-04",
+    "type": "collision",
+    "description": "Petite collision sur un parking, la portière avant gauche est enfoncée."
+  },
+  "estimated_amount_eur": 820.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-NO_C-01-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "not_covered",
+    "route": "automatic",
+    "citations": [],
+    "fraud_label": 0,
+    "category": "no_collision_cover",
+    "split": "test"
+  }
+}

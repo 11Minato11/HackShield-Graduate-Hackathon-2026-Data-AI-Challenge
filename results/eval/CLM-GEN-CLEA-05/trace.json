@@ -1,0 +1,104 @@
+{
+  "claim_id": "CLM-GEN-CLEA-05",
+  "total_ms": 35.3,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 0.5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.6,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.9,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 15.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 16.3,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 18.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "collision damage covered incident between policy effective dates consistent damage deductible subtracted from eligible repair amount",
+  "retrieved_clauses": [
+    {
+      "clause_id": "C-01",
+      "score": 0.8993
+    },
+    {
+      "clause_id": "C-05",
+      "score": 0.7849
+    },
+    {
+      "clause_id": "C-02",
+      "score": 0.3801
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": [
+    {
+      "file": "CLM-GEN-CLEA-05-estimate.txt",
+      "status": "ok",
+      "amount_eur": 1550.0,
+      "amount_line": 5,
+      "amount_confidence": 0.99,
+      "estimate_date": "2026-11-10",
+      "date_line": 6,
+      "zone_text": "aile arriere gauche",
+      "zone": "left",
+      "zone_line": 4
+    }
+  ]
+}

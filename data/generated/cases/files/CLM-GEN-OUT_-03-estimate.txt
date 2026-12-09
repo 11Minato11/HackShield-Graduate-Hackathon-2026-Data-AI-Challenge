@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-CLM-GEN-OUT_-03
+Vehicule: modele fictif VC-01
+Zone: aile arriere gauche
+Montant total TTC: 2720 EUR
+Date du devis: 2026-01-17

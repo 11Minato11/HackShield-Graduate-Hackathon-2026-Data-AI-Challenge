@@ -1,0 +1,21 @@
+# Core pipeline
+pydantic>=2.6
+jsonschema>=4.20
+numpy>=1.26
+opencv-python>=4.8          # image decoding and blur check
+pdfplumber>=0.10            # PDF estimates
+requests>=2.31              # optional local SLM through Ollama
+
+# Description encoder (MiniLM, CPU is enough for inference)
+torch>=2.2
+transformers>=4.40
+sentence-transformers>=2.6  # RAG embeddings (same multilingual MiniLM)
+
+# App and tests
+streamlit>=1.40
+pandas>=2.0
+pytest>=8.0
+
+# Vision (teammate) - optional until the vision model is plugged
+# cairosvg>=2.7             # SVG -> PNG (needs the Cairo DLL on Windows)
+# timm>=0.9                 # VehiDE CNN

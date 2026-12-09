@@ -1,0 +1,140 @@
+{
+  "claim_id": "CLM-GEN-CORR-04",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-CORR-04.json#/attachments",
+      "claim": "1 photo(s) et 0 document(s) exploitables ; manquant : estimate ; illisible : CLM-GEN-CORR-04-estimate.pdf.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "damage-left-side.svg"
+        ],
+        "documents": [],
+        "missing": [
+          "estimate"
+        ],
+        "unreadable": [
+          "CLM-GEN-CORR-04-estimate.pdf"
+        ],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-CORR-04.json#CLM-GEN-CORR-04/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-10-29.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-10-29"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-CORR-04.json#CLM-GEN-CORR-04/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-CORR-04.json#CLM-GEN-CORR-04/estimated_amount_eur",
+      "claim": "Le montant reclame est de 1890 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 1890.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La police POL-SYN-AUTO-003 est valide du 2026-06-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-06-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La police POL-SYN-AUTO-003 couvre : collision_damage.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage"
+        ],
+        "product": "auto-standard"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La franchise de la police POL-SYN-AUTO-003 est de 750 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 750.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-left-side-damage",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#full-image",
+      "claim": "La photo damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "damage-left-side.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-CORR-04.json#CLM-GEN-CORR-04/incident/description",
+      "claim": "La description decrit un evenement 'collision', zone 'unknown', gravite 'unknown'.",
+      "confidence": 0.942,
+      "attributes": {
+        "text": "Low-speed bump with another car at a stop sign, some bodywork damage.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "collision",
+        "event_type_prob": 0.9608,
+        "event_type_raw": "collision",
+        "zone": "unknown",
+        "zone_prob": 0.901,
+        "zone_raw": "unknown",
+        "severity": "unknown",
+        "severity_prob": 0.396,
+        "severity_raw": "minor",
+        "vague": false,
+        "vague_prob": 0.9656,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "details": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": []
+  }
+}

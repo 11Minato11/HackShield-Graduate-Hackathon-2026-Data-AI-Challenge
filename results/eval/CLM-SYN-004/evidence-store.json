@@ -1,0 +1,197 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claims.json#/attachments",
+      "claim": "0 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [],
+        "documents": [
+          "repair-estimate.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-28.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/type",
+      "claim": "Le type de sinistre declare est 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/estimated_amount_eur",
+      "claim": "Le montant reclame est de 3100 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 3100.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La police POL-SYN-AUTO-004 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La police POL-SYN-AUTO-004 couvre : third_party_liability.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability"
+        ],
+        "product": "auto-basic"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La franchise de la police POL-SYN-AUTO-004 est de 0 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 0.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L5",
+      "claim": "Le devis indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L4",
+      "claim": "Le devis porte sur : aile avant gauche et portiere avant gauche (zone 'left').",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "left",
+        "zone_text": "aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/description",
+      "claim": "La description decrit un evenement 'mechanical_failure', zone 'unknown', gravite 'major'.",
+      "confidence": 0.938,
+      "attributes": {
+        "text": "Engine failure without a collision.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "mechanical_failure",
+        "event_type_prob": 0.955,
+        "event_type_raw": "mechanical_failure",
+        "zone": "unknown",
+        "zone_prob": 0.9564,
+        "zone_raw": "unknown",
+        "severity": "major",
+        "severity_prob": 0.8846,
+        "severity_raw": "major",
+        "vague": false,
+        "vague_prob": 0.9569,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 1.0,
+    "signals": [
+      "Signal de risque 'amount_mismatch' (+0.50) : Montant reclame 3100 EUR contre 1850 EUR au devis (ecart 68%).",
+      "Signal de risque 'estimate_before_incident' (+0.50) : Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-28)."
+    ],
+    "details": [
+      {
+        "name": "amount_mismatch",
+        "weight": 0.5,
+        "evidence_ids": [
+          "ev-form-amount",
+          "ev-pdf-estimate-amount"
+        ],
+        "explanation": "Montant reclame 3100 EUR contre 1850 EUR au devis (ecart 68%)."
+      },
+      {
+        "name": "estimate_before_incident",
+        "weight": 0.5,
+        "evidence_ids": [
+          "ev-form-incident-date",
+          "ev-pdf-estimate-date"
+        ],
+        "explanation": "Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-28)."
+      }
+    ]
+  },
+  "consistency": {
+    "status": "inconsistent",
+    "issues": [
+      "R1: Montant reclame 3100 EUR contre 1850 EUR au devis (ecart 68%).",
+      "R2: Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-28)."
+    ],
+    "details": [
+      {
+        "rule": "R1",
+        "severity": "strong",
+        "evidence_ids": [
+          "ev-form-amount",
+          "ev-pdf-estimate-amount"
+        ],
+        "explanation": "Montant reclame 3100 EUR contre 1850 EUR au devis (ecart 68%)."
+      },
+      {
+        "rule": "R2",
+        "severity": "strong",
+        "evidence_ids": [
+          "ev-form-incident-date",
+          "ev-pdf-estimate-date"
+        ],
+        "explanation": "Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-28)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "claim_id": "CLM-GEN-CLEA-04",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1476.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-policy-coverage",
+    "ev-pdf-estimate-amount",
+    "ev-form-amount",
+    "ev-policy-deductible",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.998,
+  "needs_human_review": false,
+  "explanation": "Sinistre 'collision' du 2026-07-21 couvert : survenu pendant la periode de la police et coherent avec les pieces (C-01). Montant eligible : 1976 EUR moins la franchise de 500 EUR (C-05) = 1476 EUR.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : non (score 0.00, statut consistent)",
+    "Q5 preuve cle peu fiable : non",
+    "Decision : couvert, 1976 - 500 = 1476 EUR"
+  ]
+}

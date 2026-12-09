@@ -1,0 +1,22 @@
+{
+  "claim_id": "CLM-GEN-OUT_-04",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "C-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "Le sinistre du 2026-03-27 est survenu hors de la periode de validite de la police (2026-06-01 au 2026-12-31) : non couvert (C-01).",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : oui - 2026-03-27 hors [2026-06-01, 2026-12-31]"
+  ]
+}

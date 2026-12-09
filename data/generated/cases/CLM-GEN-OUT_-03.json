@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-GEN-OUT_-03",
+  "policy_id": "POL-SYN-AUTO-003",
+  "incident": {
+    "date": "2026-01-15",
+    "type": "collision",
+    "description": "Small collision in a car park, the left front wing is dented."
+  },
+  "estimated_amount_eur": 2720.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-OUT_-03-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "not_covered",
+    "route": "automatic",
+    "citations": [
+      "C-01"
+    ],
+    "fraud_label": 0,
+    "category": "out_of_period",
+    "split": "test"
+  }
+}

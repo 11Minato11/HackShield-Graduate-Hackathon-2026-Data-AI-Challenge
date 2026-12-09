@@ -1,0 +1,243 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claims.json#/attachments",
+      "claim": "1 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "damage-left-side.svg"
+        ],
+        "documents": [
+          "repair-estimate.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-25.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-25"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/estimated_amount_eur",
+      "claim": "Le montant reclame est de 9800 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 9800.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La police POL-SYN-AUTO-003 est valide du 2026-06-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-06-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La police POL-SYN-AUTO-003 couvre : collision_damage.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage"
+        ],
+        "product": "auto-standard"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La franchise de la police POL-SYN-AUTO-003 est de 750 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 750.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L5",
+      "claim": "Le devis indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#L4",
+      "claim": "Le devis porte sur : aile avant gauche et portiere avant gauche (zone 'left').",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "left",
+        "zone_text": "aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-image-left-side-damage",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#full-image",
+      "claim": "La photo damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "damage-left-side.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/incident/description",
+      "claim": "La description decrit un evenement 'unknown', zone 'unknown', gravite 'moderate'; le recit est vague ou non confirme.",
+      "confidence": 0.93,
+      "attributes": {
+        "text": "Major damage reported after an alleged overnight incident.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "unknown",
+        "event_type_prob": 0.5685,
+        "event_type_raw": "collision",
+        "zone": "unknown",
+        "zone_prob": 0.9347,
+        "zone_raw": "unknown",
+        "severity": "moderate",
+        "severity_prob": 0.9505,
+        "severity_raw": "moderate",
+        "vague": true,
+        "vague_prob": 0.905,
+        "vague_raw": "true"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 1.0,
+    "signals": [
+      "Signal de risque 'amount_mismatch' (+0.50) : Montant reclame 9800 EUR contre 1850 EUR au devis (ecart 430%).",
+      "Signal de risque 'estimate_before_incident' (+0.50) : Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-25).",
+      "Signal de risque 'severity_amount_mismatch' (+0.15) : Gravite decrite 'moderate' peu compatible avec 9800 EUR reclames.",
+      "Signal de risque 'vague_narrative' (+0.10) : Recit vague ou non confirme (probabilite 0.91)."
+    ],
+    "details": [
+      {
+        "name": "amount_mismatch",
+        "weight": 0.5,
+        "evidence_ids": [
+          "ev-form-amount",
+          "ev-pdf-estimate-amount"
+        ],
+        "explanation": "Montant reclame 9800 EUR contre 1850 EUR au devis (ecart 430%)."
+      },
+      {
+        "name": "estimate_before_incident",
+        "weight": 0.5,
+        "evidence_ids": [
+          "ev-form-incident-date",
+          "ev-pdf-estimate-date"
+        ],
+        "explanation": "Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-25)."
+      },
+      {
+        "name": "severity_amount_mismatch",
+        "weight": 0.15,
+        "evidence_ids": [
+          "ev-form-description",
+          "ev-form-amount"
+        ],
+        "explanation": "Gravite decrite 'moderate' peu compatible avec 9800 EUR reclames."
+      },
+      {
+        "name": "vague_narrative",
+        "weight": 0.1,
+        "evidence_ids": [
+          "ev-form-description"
+        ],
+        "explanation": "Recit vague ou non confirme (probabilite 0.91)."
+      }
+    ]
+  },
+  "consistency": {
+    "status": "inconsistent",
+    "issues": [
+      "R1: Montant reclame 9800 EUR contre 1850 EUR au devis (ecart 430%).",
+      "R2: Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-25).",
+      "R6: Gravite decrite 'moderate' peu compatible avec 9800 EUR reclames."
+    ],
+    "details": [
+      {
+        "rule": "R1",
+        "severity": "strong",
+        "evidence_ids": [
+          "ev-form-amount",
+          "ev-pdf-estimate-amount"
+        ],
+        "explanation": "Montant reclame 9800 EUR contre 1850 EUR au devis (ecart 430%)."
+      },
+      {
+        "rule": "R2",
+        "severity": "strong",
+        "evidence_ids": [
+          "ev-form-incident-date",
+          "ev-pdf-estimate-date"
+        ],
+        "explanation": "Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-25)."
+      },
+      {
+        "rule": "R6",
+        "severity": "weak",
+        "evidence_ids": [
+          "ev-form-description",
+          "ev-form-amount"
+        ],
+        "explanation": "Gravite decrite 'moderate' peu compatible avec 9800 EUR reclames."
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+# event_type=collision — format: lang|zone|severity|vague(0/1)|text
+fr|front|minor|0|En me garant j'ai touché le poteau avec le pare-chocs avant, petite rayure.
+fr|front|moderate|0|J'ai percuté la voiture devant moi au feu rouge, le capot est enfoncé et un phare est cassé.
+fr|front|major|0|Choc frontal avec un autre véhicule sur la nationale, airbags déclenchés, la voiture a été remorquée.
+fr|front|minor|1|Je crois que j'ai légèrement tapé le muret avec l'avant en manœuvrant, il y a peut-être une petite marque.
+fr|front|moderate|1|Il me semble que la voiture de devant a freiné d'un coup, je l'ai heurtée, le pare-chocs avant est abîmé je pense.
+fr|front|none|0|J'ai effleuré une barrière avec l'avant de la voiture au péage, j'ai vérifié, aucun dégât.
+fr|front|major|1|Apparemment j'ai percuté un arbre de face, je ne me souviens plus bien, l'avant est complètement détruit.
+fr|front|minor|0|petit accrochage en sortant du parking, le parechoc avant est rayé
+fr|front|moderate|0|Un véhicule a refusé la priorité, je l'ai percuté avec l'avant, calandre et phares cassés.
+fr|front|none|1|Je pense avoir touché la voiture devant en me garant, mais je ne vois rien sur mon pare-chocs avant.
+fr|front|major|0|Collision à un carrefour, tout l'avant est écrasé, moteur touché, véhicule inutilisable.
+fr|rear|minor|0|Un véhicule m'a percuté à l'arrière dans un bouchon, légère bosse sur le pare-chocs arrière.
+fr|rear|moderate|0|En reculant j'ai heurté un plot, le hayon est enfoncé et un feu arrière est cassé.
+fr|rear|major|0|Je me suis fait percuter par l'arrière à grande vitesse sur l'autoroute, coffre écrasé, voiture remorquée.
+fr|rear|minor|1|Je crois qu'on m'a tapé l'arrière pendant que j'étais garé, il y a une petite trace sur le pare-chocs arrière.
+fr|rear|none|0|Une voiture m'a légèrement poussé par l'arrière au stop, on a regardé ensemble, rien du tout.
+fr|rear|moderate|1|Apparemment quelqu'un a reculé dans ma voiture sur le parking du supermarché, le coffre ne ferme plus bien je pense.
+fr|rear|minor|0|marche arrière ratée contre un poteau, le pare choc arrière est rayé
+fr|rear|major|1|Il me semble que le camion derrière n'a pas freiné, l'arrière de ma voiture est détruit, je ne sais plus exactement comment.
+fr|rear|none|1|On m'a peut-être touché à l'arrière au feu, je n'ai rien vu sur la carrosserie.
+fr|rear|moderate|0|Carambolage dans le tunnel, ma voiture a été percutée à l'arrière, pare-chocs arrière et feux à remplacer.
+fr|left|minor|0|En me garant en créneau j'ai touché la voiture d'à côté, rayure sur la portière avant gauche.
+fr|left|moderate|0|Un scooter a heurté le côté gauche de ma voiture, la portière gauche est enfoncée.
+fr|left|major|0|Une voiture a grillé le feu et m'a percuté côté gauche, portières gauche détruites, véhicule immobilisé.
+fr|left|minor|1|Je crois qu'une voiture m'a frôlé sur le côté gauche, il y a peut-être une rayure sur l'aile gauche.
+fr|left|moderate|1|Il me semble avoir accroché un pilier du parking avec le côté gauche, l'aile avant gauche est abîmée je pense.
+fr|left|none|0|Un cycliste a touché mon rétroviseur gauche, j'ai vérifié, il n'y a aucun dégât.
+fr|left|moderate|0|Accrochage dans un rond-point, aile avant gauche et portière gauche à refaire.
+fr|left|minor|0|en sortant du garage j'ai frotté le mur, rayures sur le bas de caisse gauche
+fr|left|major|1|Apparemment la voiture qui doublait s'est rabattue sur moi, tout le côté gauche est très abîmé, je n'ai pas tout compris.
+fr|right|minor|0|J'ai frôlé une poubelle en tournant, petite rayure sur l'aile arrière droite.
+fr|right|moderate|0|Un véhicule m'a accroché sur le côté droit en changeant de voie, portière droite enfoncée.
+fr|right|major|0|Choc violent côté droit avec une camionnette, portières droites et montant écrasés, voiture remorquée.
+fr|right|minor|1|Je crois avoir touché un plot avec le côté droit, peut-être une petite marque sur la portière droite.
+fr|right|none|0|Une voiture a touché mon rétroviseur droit en passant, aucun dégât constaté.
+fr|right|moderate|1|Il me semble que quelqu'un a ouvert sa portière contre le côté droit de ma voiture, la porte droite est bosselée.
+fr|right|minor|0|accroché un muret en me garant, aile droite rayée
+fr|unknown|minor|0|Petit accrochage sur un parking, légère rayure sur la carrosserie.
+fr|unknown|moderate|0|Accident avec un autre véhicule dans un rond-point, dégâts importants sur la carrosserie.
+fr|unknown|major|0|Accident grave sur l'autoroute, la voiture n'est plus en état de rouler.
+fr|unknown|none|0|Léger contact avec un autre véhicule en ville, aucun dommage constaté.
+fr|unknown|moderate|1|Je crois qu'une voiture m'a percuté pendant la nuit, je n'étais pas là, il y a des dégâts apparemment.
+fr|unknown|minor|1|Il y a eu un petit choc je pense, je ne sais plus trop avec quoi.
+fr|unknown|major|1|Apparemment il y a eu un accident pendant que ma fille conduisait, la voiture serait très endommagée.
+fr|unknown|none|1|Peut-être un petit choc avec un vélo, mais je n'ai rien remarqué.
+en|front|minor|0|I bumped into a pole while parking, small scratch on the front bumper.
+en|front|moderate|0|I rear-ended the car in front of me at a red light, the hood is dented and a headlight is broken.
+en|front|major|0|Head-on collision on a country road, airbags deployed and the car had to be towed.
+en|front|minor|1|I think I touched the low wall with the front of the car, there might be a small mark.
+en|front|moderate|1|Apparently the car ahead stopped suddenly and I hit it, I believe the front bumper and grille are damaged.
+en|front|none|0|I tapped a parking barrier with the front bumper, checked it, no damage at all.
+en|front|major|1|I'm not sure what happened, I think I hit a tree, the whole front end is crushed.
+en|front|minor|0|scraped the front bumper on a high curb pulling into a spot
+en|front|moderate|0|A car pulled out of a side street and I hit it with the front, bumper and headlights broken.
+en|front|none|1|I think I nudged the car in front in traffic, but I can't see anything on my bumper.
+en|front|major|0|Crashed into a stopped truck on the highway, front of the car destroyed, engine damaged.
+en|rear|minor|0|Someone backed into me in a parking lot, small dent on the rear bumper.
+en|rear|moderate|0|I reversed into a bollard, the tailgate is dented and one tail light is cracked.
+en|rear|major|0|I was rear-ended at high speed on the motorway, trunk crushed and the car is not drivable.
+en|rear|minor|1|I think someone hit the back of my car while it was parked, there's a scratch on the rear bumper apparently.
+en|rear|none|0|A car rolled into the back of mine at a stop sign, we checked, nothing at all.
+en|rear|moderate|1|Apparently a van reversed into my car overnight, the trunk doesn't close properly I think.
+en|rear|minor|0|backed into a post at the gas station, rear bumper scuffed
+en|rear|major|1|It seems the truck behind me didn't brake, the rear of my car is wrecked, I don't remember much.
+en|rear|none|1|Maybe someone tapped my rear bumper at the lights, I couldn't find any mark.
+en|rear|moderate|0|Pile-up in the fog, my car was hit from behind, rear bumper and tail lights need replacing.
+en|left|minor|0|Clipped a parked van while squeezing into a spot, scratch on the left front door.
+en|left|moderate|0|A motorbike hit the left side of my car, the left rear door is dented.
+en|left|major|0|A car ran a red light and T-boned me on the left side, both left doors crushed, car towed.
+en|left|minor|1|I think a car brushed my left side in traffic, maybe a small scratch on the left fender.
+en|left|moderate|1|It seems I scraped a pillar in the garage with the left side, the left wing is damaged I believe.
+en|left|none|0|A cyclist knocked my left mirror, I checked and there is no damage.
+en|left|moderate|0|Side collision in a roundabout, left front fender and left door need repair.
+en|left|minor|0|scratched the left side against the garage wall
+en|left|major|1|Apparently the overtaking car cut back in and hit my left side, it's badly damaged, not sure how it happened.
+en|right|minor|0|I clipped a bin while turning, small scratch on the right rear fender.
+en|right|moderate|0|A car hit my right side while changing lanes, the right door is pushed in.
+en|right|major|0|Violent impact on the right side with a delivery van, right doors and pillar crushed, car towed.
+en|right|minor|1|I think I touched a bollard with the right side, maybe a small mark on the right door.
+en|right|none|0|A passing car hit my right mirror, no damage found.
+en|right|moderate|1|Someone apparently opened their door into the right side of my car, the right door is dented I think.
+en|right|minor|0|rubbed the right side on a low wall while parking
+en|right|major|0|Slid on ice into a barrier on the right side, right doors and wheel badly damaged, not drivable.
+en|unknown|minor|0|Minor fender bender in a parking lot, light scratch on the paint.
+en|unknown|moderate|0|Accident with another vehicle at a roundabout, significant bodywork damage.
+en|unknown|major|0|Serious accident on the highway, the car is a total loss.
+en|unknown|none|0|Light contact with another car in town, no damage.
+en|unknown|moderate|1|I think a car hit mine overnight, I wasn't there, apparently there is damage.
+en|unknown|minor|1|There was a small knock I believe, I don't remember with what.
+en|unknown|major|1|Alleged collision while my son was driving, the car is supposedly badly damaged.
+en|unknown|none|1|Maybe a minor bump with a scooter, but I didn't notice anything.
+en|unknown|major|1|Supposedly someone crashed into it during the night, heavy damage, I only found it in the morning.
+en|unknown|minor|0|Low-speed bump in a drive-through queue, tiny scuff on the paint.

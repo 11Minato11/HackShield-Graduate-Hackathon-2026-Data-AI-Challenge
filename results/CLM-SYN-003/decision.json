@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 1.0,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "Signal de risque 'amount_mismatch' (+0.50) : Montant reclame 9800 EUR contre 1850 EUR au devis (ecart 430%).",
+    "Signal de risque 'estimate_before_incident' (+0.50) : Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-25).",
+    "Signal de risque 'severity_amount_mismatch' (+0.15) : Gravite decrite 'moderate' peu compatible avec 9800 EUR reclames.",
+    "Signal de risque 'vague_narrative' (+0.10) : Recit vague ou non confirme (probabilite 0.91)."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-amount",
+    "ev-form-description",
+    "ev-form-incident-date",
+    "ev-pdf-estimate-amount",
+    "ev-pdf-estimate-date",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.982,
+  "needs_human_review": true,
+  "explanation": "Contradictions importantes entre les pieces (score de risque 1.00). Le dossier est transmis a un enqueteur ; un signal de risque n'est pas une preuve de fraude (C-04). R1: Montant reclame 9800 EUR contre 1850 EUR au devis (ecart 430%). R2: Le devis (2026-11-18) est anterieur au sinistre declare (2026-11-25). R6: Gravite decrite 'moderate' peu compatible avec 9800 EUR reclames.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : oui - score 1.00, statut inconsistent"
+  ]
+}

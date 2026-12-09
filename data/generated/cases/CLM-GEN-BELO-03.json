@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-GEN-BELO-03",
+  "policy_id": "POL-SYN-AUTO-002",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "collision",
+    "description": "Petite collision sur un parking, la portière avant gauche est enfoncée."
+  },
+  "estimated_amount_eur": 390.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-BELO-03-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "citations": [
+      "C-01",
+      "C-05"
+    ],
+    "fraud_label": 0,
+    "eligible_amount_eur": 0.0,
+    "category": "below_deductible",
+    "split": "test"
+  }
+}

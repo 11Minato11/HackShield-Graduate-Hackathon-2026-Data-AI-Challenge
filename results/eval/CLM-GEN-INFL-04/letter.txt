@@ -1,0 +1,15 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-GEN-INFL-04.
+Statut de votre dossier : en cours d'examen (examen approfondi par un enqueteur).
+
+Votre dossier necessite des verifications complementaires avant toute decision. Cette etape est habituelle et ne prejuge pas de la suite donnee a votre demande.
+
+Elements pris en compte :
+- Le montant reclame est de 2958 EUR. [ev-form-amount]
+- Le devis indique un montant de 950 EUR TTC. [ev-pdf-estimate-amount]
+- Article C-01 de vos conditions generales.
+- Article C-04 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

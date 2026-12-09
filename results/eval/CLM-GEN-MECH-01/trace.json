@@ -1,0 +1,104 @@
+{
+  "claim_id": "CLM-GEN-MECH-01",
+  "total_ms": 34.7,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 0.2,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.8,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 16.4,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 17.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 17.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "mechanical failure without collision excluded from collision damage coverage deductible subtracted from eligible repair amount",
+  "retrieved_clauses": [
+    {
+      "clause_id": "C-02",
+      "score": 0.9209
+    },
+    {
+      "clause_id": "C-05",
+      "score": 0.6053
+    },
+    {
+      "clause_id": "C-01",
+      "score": 0.434
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": [
+    {
+      "file": "CLM-GEN-MECH-01-estimate.txt",
+      "status": "ok",
+      "amount_eur": 1110.0,
+      "amount_line": 5,
+      "amount_confidence": 0.99,
+      "estimate_date": "2026-09-27",
+      "date_line": 6,
+      "zone_text": "moteur - remplacement de l'embrayage",
+      "zone": "unknown",
+      "zone_line": 4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# event_type=collision — claim-form register: short, third person, often noun phrases.
+# vague=1 when the facts are reported second-hand or unconfirmed (alleged, aurait, selon l'assuré...).
+en|rear|minor|0|Rear bumper scuffed by a reversing vehicle in a car park.
+en|rear|moderate|0|Vehicle struck from behind at traffic lights, tailgate deformed.
+en|rear|major|0|Rear-end collision on the motorway, vehicle towed from the scene.
+en|front|moderate|0|Frontal collision with a stationary vehicle, bumper and grille damaged.
+en|front|minor|0|Front bumper scraped against a bollard during a manoeuvre.
+en|left|moderate|0|Driver-side impact at a junction, left doors dented.
+en|right|minor|0|Right rear wing grazed by a passing cyclist.
+en|unknown|moderate|0|Two-vehicle collision at a roundabout, bodywork damage reported.
+en|unknown|minor|0|Minor collision in a residential street, paintwork damage reported.
+en|unknown|none|0|Contact with another vehicle at walking pace, no damage found on inspection.
+en|unknown|moderate|1|Collision allegedly caused by an unidentified vehicle, circumstances unconfirmed.
+en|unknown|major|1|Policyholder claims the vehicle was hit while parked overnight, no witness, extensive damage.
+en|front|moderate|1|Front-end damage presumably from a collision with a road sign, driver unsure.
+en|rear|moderate|1|Rear impact reported by the policyholder's relative, details unverified.
+en|left|major|1|Left side reportedly crushed in a collision that nobody saw.
+en|unknown|minor|1|Possible low-speed contact, according to the driver, nothing confirmed.
+en|right|moderate|0|Sideswipe on the right during a lane change, right doors damaged.
+en|unknown|major|0|Collision with a lorry on a national road, vehicle declared a total loss.
+fr|rear|minor|0|Pare-chocs arrière rayé par un véhicule en marche arrière.
+fr|rear|moderate|0|Véhicule heurté par l'arrière à un feu, hayon déformé.
+fr|front|major|0|Collision frontale à vitesse élevée, véhicule non roulant.
+fr|front|minor|0|Contact du pare-chocs avant avec une borne lors d'un stationnement.
+fr|left|moderate|0|Choc côté conducteur gauche à une intersection, portières enfoncées.
+fr|right|minor|0|Aile avant droite éraflée par un deux-roues.
+fr|unknown|moderate|0|Collision entre deux véhicules dans un rond-point, dégâts de carrosserie.
+fr|unknown|none|0|Contact léger avec un autre véhicule, aucun dommage constaté après examen.
+fr|unknown|moderate|1|Collision qui aurait été causée par un véhicule non identifié, circonstances non confirmées.
+fr|unknown|major|1|Selon l'assuré, le véhicule aurait été percuté pendant la nuit, aucun témoin.
+fr|front|moderate|1|Dégâts à l'avant, présumés liés à un choc contre un panneau, conducteur incertain.
+fr|rear|moderate|1|Choc arrière déclaré par un proche de l'assuré, non vérifié.
+fr|left|major|1|Côté gauche qui aurait été écrasé lors d'une collision sans témoin.
+fr|unknown|minor|1|Contact présumé à faible vitesse d'après le conducteur, rien de confirmé.
+fr|right|moderate|0|Accrochage côté droit lors d'un changement de file, portières droites endommagées.
+fr|unknown|major|0|Collision avec un poids lourd sur route nationale, véhicule économiquement irréparable.
+fr|unknown|minor|0|Accrochage sans gravité en agglomération, peinture endommagée.

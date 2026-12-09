@@ -1,0 +1,297 @@
+{
+  "model": "xlmr",
+  "encoder": "FacebookAI/xlm-roberta-base",
+  "params_m": 278.1,
+  "size_mb": 1129.4,
+  "device": "cuda",
+  "epochs_run": 15,
+  "best_epoch": 11,
+  "lr": 3e-05,
+  "batch_size": 16,
+  "max_len": 96,
+  "seed": 42,
+  "train_size": 641,
+  "val_size": 164,
+  "train_seconds": 161.9,
+  "cpu_latency_ms": {
+    "mean": 50.6,
+    "p95": 58.6
+  },
+  "val": {
+    "event_type": {
+      "accuracy": 0.9268,
+      "macro_f1": 0.9266,
+      "coverage_at_0.6": 0.939,
+      "accuracy_when_confident": 0.961,
+      "confusion": {
+        "collision": {
+          "collision": 27,
+          "glass": 3,
+          "vandalism": 1
+        },
+        "mechanical_failure": {
+          "collision": 1,
+          "mechanical_failure": 23,
+          "other": 1
+        },
+        "theft": {
+          "collision": 1,
+          "theft": 23
+        },
+        "glass": {
+          "glass": 29
+        },
+        "vandalism": {
+          "theft": 3,
+          "glass": 1,
+          "vandalism": 22,
+          "other": 1
+        },
+        "other": {
+          "other": 28
+        }
+      }
+    },
+    "zone": {
+      "accuracy": 0.9939,
+      "macro_f1": 0.994,
+      "coverage_at_0.6": 0.9878,
+      "accuracy_when_confident": 0.9938,
+      "confusion": {
+        "front": {
+          "front": 17
+        },
+        "rear": {
+          "rear": 16
+        },
+        "left": {
+          "left": 14
+        },
+        "right": {
+          "right": 23
+        },
+        "roof": {
+          "roof": 24
+        },
+        "unknown": {
+          "front": 1,
+          "unknown": 69
+        }
+      }
+    },
+    "severity": {
+      "accuracy": 0.8963,
+      "macro_f1": 0.9164,
+      "coverage_at_0.6": 0.9085,
+      "accuracy_when_confident": 0.9195,
+      "confusion": {
+        "none": {
+          "none": 22
+        },
+        "minor": {
+          "minor": 47,
+          "moderate": 7
+        },
+        "moderate": {
+          "minor": 6,
+          "moderate": 48,
+          "major": 2
+        },
+        "major": {
+          "moderate": 2,
+          "major": 30
+        }
+      }
+    },
+    "vague": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "coverage_at_0.6": 1.0,
+      "accuracy_when_confident": 1.0,
+      "confusion": {
+        "false": {
+          "false": 107
+        },
+        "true": {
+          "true": 57
+        }
+      }
+    },
+    "all_heads_exact_match": 0.8476,
+    "mean_macro_f1": 0.9592
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 226.391,
+      "val_mean_macro_f1": 0.3301
+    },
+    {
+      "epoch": 2,
+      "train_loss": 174.342,
+      "val_mean_macro_f1": 0.5794
+    },
+    {
+      "epoch": 3,
+      "train_loss": 116.097,
+      "val_mean_macro_f1": 0.7028
+    },
+    {
+      "epoch": 4,
+      "train_loss": 73.011,
+      "val_mean_macro_f1": 0.8304
+    },
+    {
+      "epoch": 5,
+      "train_loss": 46.256,
+      "val_mean_macro_f1": 0.9
+    },
+    {
+      "epoch": 6,
+      "train_loss": 28.911,
+      "val_mean_macro_f1": 0.9105
+    },
+    {
+      "epoch": 7,
+      "train_loss": 18.288,
+      "val_mean_macro_f1": 0.9316
+    },
+    {
+      "epoch": 8,
+      "train_loss": 12.092,
+      "val_mean_macro_f1": 0.9531
+    },
+    {
+      "epoch": 9,
+      "train_loss": 8.336,
+      "val_mean_macro_f1": 0.9399
+    },
+    {
+      "epoch": 10,
+      "train_loss": 6.469,
+      "val_mean_macro_f1": 0.9583
+    },
+    {
+      "epoch": 11,
+      "train_loss": 4.701,
+      "val_mean_macro_f1": 0.9592
+    },
+    {
+      "epoch": 12,
+      "train_loss": 3.757,
+      "val_mean_macro_f1": 0.957
+    },
+    {
+      "epoch": 13,
+      "train_loss": 3.244,
+      "val_mean_macro_f1": 0.9548
+    },
+    {
+      "epoch": 14,
+      "train_loss": 2.924,
+      "val_mean_macro_f1": 0.9571
+    },
+    {
+      "epoch": 15,
+      "train_loss": 2.559,
+      "val_mean_macro_f1": 0.956
+    }
+  ],
+  "official_claim_predictions": [
+    {
+      "text": "Lateral impact while parking.",
+      "event_type": {
+        "label": "collision",
+        "prob": 0.737
+      },
+      "zone": {
+        "label": "rear",
+        "prob": 0.642
+      },
+      "severity": {
+        "label": "moderate",
+        "prob": 0.97
+      },
+      "vague": {
+        "label": "false",
+        "prob": 0.999
+      }
+    },
+    {
+      "text": "Front impact at low speed.",
+      "event_type": {
+        "label": "collision",
+        "prob": 0.875
+      },
+      "zone": {
+        "label": "front",
+        "prob": 0.997
+      },
+      "severity": {
+        "label": "minor",
+        "prob": 0.657
+      },
+      "vague": {
+        "label": "false",
+        "prob": 0.999
+      }
+    },
+    {
+      "text": "Major damage reported after an alleged overnight incident.",
+      "event_type": {
+        "label": "collision",
+        "prob": 0.983
+      },
+      "zone": {
+        "label": "unknown",
+        "prob": 0.995
+      },
+      "severity": {
+        "label": "major",
+        "prob": 0.987
+      },
+      "vague": {
+        "label": "false",
+        "prob": 0.774
+      }
+    },
+    {
+      "text": "Engine failure without a collision.",
+      "event_type": {
+        "label": "mechanical_failure",
+        "prob": 0.996
+      },
+      "zone": {
+        "label": "unknown",
+        "prob": 0.992
+      },
+      "severity": {
+        "label": "major",
+        "prob": 0.983
+      },
+      "vague": {
+        "label": "false",
+        "prob": 0.996
+      }
+    },
+    {
+      "text": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+      "event_type": {
+        "label": "collision",
+        "prob": 0.976
+      },
+      "zone": {
+        "label": "left",
+        "prob": 0.996
+      },
+      "severity": {
+        "label": "moderate",
+        "prob": 0.817
+      },
+      "vague": {
+        "label": "false",
+        "prob": 0.997
+      }
+    }
+  ]
+}

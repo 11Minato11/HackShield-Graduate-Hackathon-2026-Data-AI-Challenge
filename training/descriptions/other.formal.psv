@@ -1,0 +1,21 @@
+# event_type=other — claim-form register.
+en|roof|moderate|0|Hail damage to the roof panel.
+en|unknown|moderate|0|Multiple hail dents across the bodywork.
+en|roof|major|0|Tree fall on the vehicle roof during a storm.
+en|unknown|major|0|Vehicle submerged during a flood.
+en|unknown|major|0|Vehicle destroyed in a car park fire.
+en|front|minor|0|Hail impacts on the bonnet.
+en|unknown|none|0|Storm in the area, vehicle inspected, no damage.
+en|roof|moderate|1|Roof damage allegedly caused by hail, no weather report provided.
+en|unknown|major|1|Flood damage reported by the policyholder, vehicle not yet inspected.
+en|rear|moderate|1|Branch presumably fell on the boot during the night, unconfirmed.
+fr|roof|moderate|0|Dommages de grêle sur le pavillon.
+fr|unknown|moderate|0|Nombreux impacts de grêle sur la carrosserie.
+fr|roof|major|0|Chute d'un arbre sur le toit du véhicule pendant une tempête.
+fr|unknown|major|0|Véhicule submergé lors d'une inondation.
+fr|unknown|major|0|Véhicule détruit dans l'incendie d'un parking.
+fr|front|minor|0|Impacts de grêle sur le capot.
+fr|unknown|none|0|Tempête dans le secteur, véhicule examiné, aucun dommage.
+fr|roof|moderate|1|Dégâts sur le toit qui seraient dus à la grêle, aucun bulletin météo fourni.
+fr|unknown|major|1|Dommages d'inondation déclarés par l'assuré, véhicule pas encore expertisé.
+fr|rear|moderate|1|Branche qui serait tombée sur le coffre pendant la nuit, non confirmé.

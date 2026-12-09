@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-GEN-CORR-03",
+  "policy_id": "POL-SYN-AUTO-002",
+  "incident": {
+    "date": "2026-11-18",
+    "type": "collision",
+    "description": "En sortant d'une place j'ai accroche la portiere arriere gauche contre un poteau."
+  },
+  "estimated_amount_eur": 2370.0,
+  "attachments": [
+    "files/CLM-GEN-CORR-03-photo.png",
+    "files/CLM-GEN-CORR-03-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "undetermined",
+    "route": "human_review",
+    "citations": [
+      "C-03"
+    ],
+    "fraud_label": null,
+    "category": "corrupt_file",
+    "split": "test"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-GEN-CLEA-00",
+  "policy_id": "POL-SYN-AUTO-002",
+  "incident": {
+    "date": "2026-07-23",
+    "type": "collision",
+    "description": "While leaving a parking space I scraped the left rear door against a concrete pillar."
+  },
+  "estimated_amount_eur": 2158,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-CLEA-00-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "citations": [
+      "C-01",
+      "C-05"
+    ],
+    "fraud_label": 0,
+    "eligible_amount_eur": 1658,
+    "category": "clean",
+    "split": "dev"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claims.json#/attachments",
+      "claim": "1 photo(s) et 0 document(s) exploitables ; manquant : estimate.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "damage-front-bumper.svg"
+        ],
+        "documents": [],
+        "missing": [
+          "estimate"
+        ],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-20.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-20"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/estimated_amount_eur",
+      "claim": "Le montant reclame est de 4200 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 4200.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La police POL-SYN-AUTO-002 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La police POL-SYN-AUTO-002 couvre : collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "product": "auto-premium"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La franchise de la police POL-SYN-AUTO-002 est de 500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 500.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-front-bumper-damage",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg#full-image",
+      "claim": "La photo damage-front-bumper.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "damage-front-bumper.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/incident/description",
+      "claim": "La description decrit un evenement 'collision', zone 'front', gravite 'minor'.",
+      "confidence": 0.878,
+      "attributes": {
+        "text": "Front impact at low speed.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "collision",
+        "event_type_prob": 0.8563,
+        "event_type_raw": "collision",
+        "zone": "front",
+        "zone_prob": 0.9382,
+        "zone_raw": "front",
+        "severity": "minor",
+        "severity_prob": 0.7335,
+        "severity_raw": "minor",
+        "vague": false,
+        "vague_prob": 0.9844,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.15,
+    "signals": [
+      "Signal de risque 'severity_amount_mismatch' (+0.15) : Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+    ],
+    "details": [
+      {
+        "name": "severity_amount_mismatch",
+        "weight": 0.15,
+        "evidence_ids": [
+          "ev-form-description",
+          "ev-form-amount"
+        ],
+        "explanation": "Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+      }
+    ]
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "R6: Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+    ],
+    "details": [
+      {
+        "rule": "R6",
+        "severity": "weak",
+        "evidence_ids": [
+          "ev-form-description",
+          "ev-form-amount"
+        ],
+        "explanation": "Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+      }
+    ]
+  }
+}

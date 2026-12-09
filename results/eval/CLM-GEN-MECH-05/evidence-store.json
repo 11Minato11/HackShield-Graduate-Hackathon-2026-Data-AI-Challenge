@@ -1,0 +1,155 @@
+{
+  "claim_id": "CLM-GEN-MECH-05",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-MECH-05.json#/attachments",
+      "claim": "0 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [],
+        "documents": [
+          "CLM-GEN-MECH-05-estimate.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-MECH-05.json#CLM-GEN-MECH-05/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-21.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-21"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-MECH-05.json#CLM-GEN-MECH-05/incident/type",
+      "claim": "Le type de sinistre declare est 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-MECH-05.json#CLM-GEN-MECH-05/estimated_amount_eur",
+      "claim": "Le montant reclame est de 1820 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 1820.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La police POL-SYN-AUTO-002 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La police POL-SYN-AUTO-002 couvre : collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "product": "auto-premium"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La franchise de la police POL-SYN-AUTO-002 est de 500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 500.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-MECH-05-estimate.txt#L5",
+      "claim": "Le devis indique un montant de 1820 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1820.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-MECH-05-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-11-22.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-22"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-MECH-05-estimate.txt#L4",
+      "claim": "Le devis porte sur : moteur - remplacement de l'embrayage (zone 'unknown').",
+      "confidence": 0.5,
+      "attributes": {
+        "zone": "unknown",
+        "zone_text": "moteur - remplacement de l'embrayage"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-MECH-05.json#CLM-GEN-MECH-05/incident/description",
+      "claim": "La description decrit un evenement 'mechanical_failure', zone 'unknown', gravite 'major'.",
+      "confidence": 0.864,
+      "attributes": {
+        "text": "The gearbox stopped working on the ring road, there was no impact at all.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "mechanical_failure",
+        "event_type_prob": 0.9285,
+        "event_type_raw": "mechanical_failure",
+        "zone": "unknown",
+        "zone_prob": 0.9341,
+        "zone_raw": "unknown",
+        "severity": "major",
+        "severity_prob": 0.6084,
+        "severity_raw": "major",
+        "vague": false,
+        "vague_prob": 0.9843,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "details": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": []
+  }
+}

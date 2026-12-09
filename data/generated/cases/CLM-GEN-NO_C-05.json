@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-GEN-NO_C-05",
+  "policy_id": "POL-SYN-AUTO-004",
+  "incident": {
+    "date": "2026-07-11",
+    "type": "collision",
+    "description": "Low-speed bump with another car at a stop sign, some bodywork damage."
+  },
+  "estimated_amount_eur": 1710.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-NO_C-05-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "not_covered",
+    "route": "automatic",
+    "citations": [],
+    "fraud_label": 0,
+    "category": "no_collision_cover",
+    "split": "test"
+  }
+}

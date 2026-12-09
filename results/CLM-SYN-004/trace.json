@@ -1,0 +1,104 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "total_ms": 38.4,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 0.3,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 13.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 15.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 23.6,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "mechanical failure without collision excluded from collision damage coverage material contradictions declared date damage description repair estimate fraud review deductible subtracted from eligible repair amount",
+  "retrieved_clauses": [
+    {
+      "clause_id": "C-02",
+      "score": 0.8704
+    },
+    {
+      "clause_id": "C-04",
+      "score": 0.7703
+    },
+    {
+      "clause_id": "C-05",
+      "score": 0.6119
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": [
+    {
+      "file": "repair-estimate.txt",
+      "status": "ok",
+      "amount_eur": 1850.0,
+      "amount_line": 5,
+      "amount_confidence": 0.99,
+      "estimate_date": "2026-11-18",
+      "date_line": 6,
+      "zone_text": "aile avant gauche et portiere avant gauche",
+      "zone": "left",
+      "zone_line": 4
+    }
+  ]
+}

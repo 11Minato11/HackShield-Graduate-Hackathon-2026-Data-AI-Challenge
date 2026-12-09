@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-GEN-BELO-05",
+  "policy_id": "POL-SYN-AUTO-002",
+  "incident": {
+    "date": "2026-09-12",
+    "type": "collision",
+    "description": "Small collision in a car park, the left front wing is dented."
+  },
+  "estimated_amount_eur": 410.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-BELO-05-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "citations": [
+      "C-01",
+      "C-05"
+    ],
+    "fraud_label": 0,
+    "eligible_amount_eur": 0.0,
+    "category": "below_deductible",
+    "split": "test"
+  }
+}

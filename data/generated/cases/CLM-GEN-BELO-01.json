@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-GEN-BELO-01",
+  "policy_id": "POL-SYN-AUTO-002",
+  "incident": {
+    "date": "2026-08-30",
+    "type": "collision",
+    "description": "Low-speed bump with another car at a stop sign, some bodywork damage."
+  },
+  "estimated_amount_eur": 390.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-BELO-01-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "citations": [
+      "C-01",
+      "C-05"
+    ],
+    "fraud_label": 0,
+    "eligible_amount_eur": 0.0,
+    "category": "below_deductible",
+    "split": "test"
+  }
+}

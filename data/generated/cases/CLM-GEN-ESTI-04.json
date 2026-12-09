@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-GEN-ESTI-04",
+  "policy_id": "POL-SYN-AUTO-001",
+  "incident": {
+    "date": "2026-08-07",
+    "type": "collision",
+    "description": "A delivery van clipped my car on the left in a narrow street, left mirror and door damaged."
+  },
+  "estimated_amount_eur": 1010.0,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-ESTI-04-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "undetermined",
+    "route": "fraud_review",
+    "citations": [
+      "C-01",
+      "C-04"
+    ],
+    "fraud_label": 1,
+    "category": "estimate_before",
+    "split": "dev"
+  }
+}

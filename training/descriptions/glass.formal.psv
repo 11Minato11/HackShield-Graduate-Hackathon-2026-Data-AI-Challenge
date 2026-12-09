@@ -1,0 +1,21 @@
+# event_type=glass — claim-form register.
+en|front|minor|0|Windscreen chip caused by road gravel.
+en|front|moderate|0|Windscreen crack in the driver's field of view, replacement required.
+en|rear|moderate|0|Rear window shattered while parked.
+en|left|moderate|0|Front left side window broken.
+en|right|minor|0|Chip on the right rear side window.
+en|roof|moderate|0|Panoramic glass roof cracked.
+en|front|moderate|1|Windscreen crack allegedly caused by a stone on the motorway, not witnessed.
+en|rear|moderate|1|Rear window reportedly broken by a falling object, unverified.
+en|roof|minor|1|Possible chip on the sunroof according to the policyholder.
+en|left|minor|1|Left mirror glass presumably cracked by frost, unconfirmed.
+fr|front|minor|0|Impact sur le pare-brise causé par un gravillon.
+fr|front|moderate|0|Fissure du pare-brise dans le champ de vision, remplacement nécessaire.
+fr|rear|moderate|0|Lunette arrière brisée en stationnement.
+fr|left|moderate|0|Vitre latérale avant gauche brisée.
+fr|right|minor|0|Éclat sur la vitre arrière droite.
+fr|roof|moderate|0|Toit panoramique en verre fissuré.
+fr|front|moderate|1|Fissure du pare-brise qui aurait été causée par une pierre sur l'autoroute, sans témoin.
+fr|rear|moderate|1|Lunette arrière qui aurait été cassée par la chute d'un objet, non vérifié.
+fr|roof|minor|1|Éclat présumé sur le toit ouvrant selon l'assuré.
+fr|left|minor|1|Miroir du rétroviseur gauche qui serait fêlé par le gel, non confirmé.

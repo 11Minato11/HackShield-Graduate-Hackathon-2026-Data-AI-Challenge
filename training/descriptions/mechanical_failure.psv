@@ -1,0 +1,84 @@
+# event_type=mechanical_failure — format: lang|zone|severity|vague(0/1)|text
+# zone is always unknown: a breakdown has no location on the bodywork.
+fr|unknown|minor|0|Le voyant moteur s'est allumé sur l'autoroute, le garagiste a changé un capteur.
+fr|unknown|minor|0|La batterie était à plat ce matin, impossible de démarrer, aucun choc.
+fr|unknown|minor|0|Une durite de refroidissement fuyait, la voiture a un peu chauffé, réparée rapidement.
+fr|unknown|minor|1|Je crois que c'est la batterie, la voiture a du mal à démarrer le matin.
+fr|unknown|minor|1|Il y a un bruit bizarre quand je freine, je ne sais pas trop d'où ça vient.
+fr|unknown|minor|0|panne de démarreur devant chez moi, rien d'autre
+fr|unknown|minor|0|L'alternateur ne charge plus, voyant batterie allumé, pas d'accident.
+fr|unknown|minor|1|Apparemment un fusible a grillé, les essuie-glaces ne marchent plus.
+fr|unknown|minor|0|La climatisation est tombée en panne pendant un trajet, aucun accident.
+fr|unknown|minor|0|Crevaison lente sans aucun choc, le pneu a été réparé.
+fr|unknown|moderate|0|L'embrayage a lâché en pleine ville, la voiture a été réparée au garage pendant trois jours.
+fr|unknown|moderate|0|La boîte de vitesses fait un bruit de craquement et les vitesses ne passent plus bien.
+fr|unknown|moderate|0|Le moteur a surchauffé dans les bouchons, joint de culasse à vérifier, sans collision.
+fr|unknown|moderate|1|Je pense que la courroie de distribution a un problème, le moteur a calé plusieurs fois.
+fr|unknown|moderate|1|Il me semble que la pompe à eau est morte, il y avait de la fumée et une odeur de brûlé.
+fr|unknown|moderate|0|Panne électrique générale, plus de tableau de bord, la voiture est au garage.
+fr|unknown|moderate|0|le turbo siffle et la voiture n'a plus de puissance depuis hier
+fr|unknown|moderate|1|Apparemment c'est l'injecteur, le moteur tourne mal et consomme beaucoup.
+fr|unknown|moderate|0|Les freins ont perdu de l'efficacité, liquide de frein qui fuit, aucun accident.
+fr|unknown|moderate|0|La direction assistée ne fonctionne plus, volant très dur à tourner.
+fr|unknown|moderate|1|Je ne sais pas exactement, mais la boîte automatique reste bloquée en troisième.
+fr|unknown|moderate|0|Le compresseur de climatisation a cassé et il faut le remplacer.
+fr|unknown|major|0|Le moteur a cassé sur l'autoroute sans aucune collision, la voiture a été remorquée.
+fr|unknown|major|0|Casse moteur suite à la rupture de la courroie de distribution, véhicule immobilisé.
+fr|unknown|major|0|La boîte de vitesses a explosé, la voiture ne roule plus, aucun choc.
+fr|unknown|major|1|Je crois que le moteur a serré, il y a eu un gros bruit et plus rien ne fonctionne.
+fr|unknown|major|1|Apparemment il n'y avait plus d'huile, le moteur est mort d'après le garagiste.
+fr|unknown|major|0|moteur HS après une grosse fuite d'huile, voiture à la casse
+fr|unknown|major|0|Le turbo a lâché et a endommagé le moteur, réparation très coûteuse, pas d'accident.
+fr|unknown|major|1|Il me semble que l'eau est entrée dans le moteur par le filtre, il ne démarre plus du tout.
+fr|unknown|major|0|Panne totale du véhicule électrique, batterie de traction à remplacer.
+fr|unknown|minor|1|Peut-être un souci d'allumage, ça broute un peu au démarrage.
+fr|unknown|moderate|0|Le radiateur est percé, la voiture chauffe dès que je roule plus de dix minutes.
+fr|unknown|major|0|Le vilebrequin a cassé en roulant, moteur complètement à changer.
+fr|unknown|minor|0|Les bougies de préchauffage sont usées, démarrage difficile par temps froid.
+fr|unknown|moderate|1|Je pense que c'est le moteur, il fait un bruit de cliquetis depuis la semaine dernière.
+fr|unknown|major|0|Le moteur a pris feu de l'intérieur à cause d'un court-circuit, aucun accident.
+fr|unknown|minor|0|Le capteur ABS est défectueux, voyant allumé en permanence.
+fr|unknown|moderate|0|L'embrayage patine fortement et la voiture n'avance presque plus en côte.
+fr|unknown|major|1|Il y a eu une panne moteur, je ne sais plus exactement quand, la voiture est inutilisable.
+en|unknown|minor|0|The check engine light came on and the garage replaced a sensor, no accident.
+en|unknown|minor|0|Battery was dead this morning, the car wouldn't start, no impact.
+en|unknown|minor|0|A coolant hose was leaking, the engine ran a bit hot, quick fix at the garage.
+en|unknown|minor|1|I think the battery is weak, the car struggles to start in the morning.
+en|unknown|minor|1|There's a weird grinding noise when I brake, not sure where it comes from.
+en|unknown|minor|0|starter motor died in my driveway, nothing else
+en|unknown|minor|0|The alternator stopped charging, battery warning light on, no collision.
+en|unknown|minor|1|Apparently a fuse blew and the wipers stopped working.
+en|unknown|minor|0|Air conditioning stopped working on a trip, no accident involved.
+en|unknown|minor|0|Slow puncture with no impact, the tyre was patched.
+en|unknown|moderate|0|The clutch failed in city traffic, the car spent three days at the garage.
+en|unknown|moderate|0|The gearbox makes a crunching noise and gears won't engage properly.
+en|unknown|moderate|0|The engine overheated in traffic, head gasket needs checking, no collision.
+en|unknown|moderate|1|I think there's a problem with the timing belt, the engine stalled several times.
+en|unknown|moderate|1|It seems the water pump died, there was smoke and a burning smell.
+en|unknown|moderate|0|Complete electrical failure, the dashboard went dark, car is at the garage.
+en|unknown|moderate|0|turbo whistling and the car has lost power since yesterday
+en|unknown|moderate|1|Apparently it's an injector, the engine runs rough and burns a lot of fuel.
+en|unknown|moderate|0|Brake fluid is leaking and the brakes feel weak, no accident.
+en|unknown|moderate|0|The power steering failed, the wheel is very hard to turn.
+en|unknown|moderate|1|Not sure exactly, but the automatic transmission is stuck in third gear.
+en|unknown|moderate|0|The AC compressor broke and has to be replaced.
+en|unknown|major|0|The engine blew up on the highway without any crash, the car was towed.
+en|unknown|major|0|Timing belt snapped and destroyed the engine, the car is immobilised.
+en|unknown|major|0|The gearbox exploded, the car can't be driven, there was no impact.
+en|unknown|major|1|I think the engine seized, there was a loud bang and now nothing works.
+en|unknown|major|1|Apparently there was no oil left, the mechanic says the engine is dead.
+en|unknown|major|0|engine is gone after a big oil leak, car is scrap
+en|unknown|major|0|The turbo failed and damaged the engine, very expensive repair, no accident.
+en|unknown|major|1|It seems water got into the engine through the air intake, it won't start at all.
+en|unknown|major|0|Total failure of the electric car, the traction battery must be replaced.
+en|unknown|minor|1|Maybe an ignition issue, it judders a bit when starting.
+en|unknown|moderate|0|The radiator is leaking, the car overheats after ten minutes of driving.
+en|unknown|major|0|The crankshaft broke while driving, the whole engine needs replacing.
+en|unknown|minor|0|Glow plugs are worn out, hard to start in cold weather.
+en|unknown|moderate|1|I believe it's the engine, there's been a ticking noise since last week.
+en|unknown|major|0|An electrical short started a fire inside the engine bay while parked, no accident.
+en|unknown|minor|0|ABS sensor is faulty, warning light permanently on.
+en|unknown|moderate|0|The clutch is slipping badly and the car barely climbs hills.
+en|unknown|major|1|There was an engine breakdown, I don't remember exactly when, the car is unusable.
+en|unknown|moderate|0|My car broke down on the way to work, the fuel pump stopped working.
+fr|unknown|moderate|0|Ma voiture est tombée en panne en allant au travail, la pompe à carburant ne marche plus.

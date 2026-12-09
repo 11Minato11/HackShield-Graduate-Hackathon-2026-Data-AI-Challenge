@@ -11,3 +11,10 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+# Trained models (regenerate with training/train_description_encoder.py)
+models/
+# VehiDE images must never be pushed
+data/vehide/*
+!data/vehide/README.md
+# Claims typed in the Streamlit customer portal (local demo data)
+data/generated/portal/

@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-GEN-CLEA-03",
+  "policy_id": "POL-SYN-AUTO-001",
+  "incident": {
+    "date": "2026-11-09",
+    "type": "collision",
+    "description": "Low-speed bump with another car at a stop sign, some bodywork damage."
+  },
+  "estimated_amount_eur": 689,
+  "attachments": [
+    "../../sample-claim/damage-left-side.svg",
+    "files/CLM-GEN-CLEA-03-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "citations": [
+      "C-01",
+      "C-05"
+    ],
+    "fraud_label": 0,
+    "eligible_amount_eur": 389,
+    "category": "clean",
+    "split": "test"
+  }
+}

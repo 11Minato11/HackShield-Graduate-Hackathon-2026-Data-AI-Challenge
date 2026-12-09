@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-GEN-MECH-05",
+  "policy_id": "POL-SYN-AUTO-002",
+  "incident": {
+    "date": "2026-11-21",
+    "type": "mechanical_failure",
+    "description": "The gearbox stopped working on the ring road, there was no impact at all."
+  },
+  "estimated_amount_eur": 1820.0,
+  "attachments": [
+    "files/CLM-GEN-MECH-05-estimate.txt"
+  ],
+  "reported_by": "policyholder",
+  "expected": {
+    "decision": "not_covered",
+    "route": "automatic",
+    "citations": [
+      "C-02"
+    ],
+    "fraud_label": 0,
+    "category": "mechanical",
+    "split": "test"
+  }
+}

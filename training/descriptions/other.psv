@@ -1,0 +1,103 @@
+# event_type=other (natural / unusual events: hail, branch, storm, flood, fire) — lang|zone|severity|vague(0/1)|text
+fr|roof|minor|0|Un orage de grêle a laissé quelques petits impacts sur le toit.
+fr|roof|moderate|0|La grêle a criblé le toit de bosses, il faut le débosseler entièrement.
+fr|roof|major|0|Un gros arbre est tombé sur le toit pendant la tempête, l'habitacle est écrasé.
+fr|roof|minor|1|Je crois qu'il y a des petites bosses de grêle sur le toit, ce n'est pas très visible.
+fr|roof|moderate|1|Apparemment une branche est tombée sur le toit pendant la nuit, il est enfoncé je pense.
+fr|roof|none|0|Une branche est tombée sur le toit pendant le coup de vent, j'ai vérifié, aucun dégât.
+fr|roof|major|1|Il me semble qu'un poteau électrique est tombé sur le toit pendant la tempête, la voiture est détruite.
+fr|roof|minor|0|grêle hier soir, quelques impacts sur le toit
+fr|roof|moderate|0|Des tuiles du voisin sont tombées sur le toit de la voiture pendant la tempête.
+fr|roof|none|1|Je pense qu'une pomme de pin est tombée sur le toit, mais je ne vois rien.
+fr|roof|moderate|0|Un bloc de neige glacée est tombé du toit de l'immeuble sur le toit de ma voiture.
+fr|roof|major|0|Le toit est complètement enfoncé par la chute d'un arbre, voiture irréparable.
+fr|roof|minor|0|Une branche morte a rayé le toit en tombant.
+fr|roof|moderate|1|Il me semble que la grêle a abîmé le toit et le toit ouvrant.
+fr|roof|none|0|Gros orage de grêle, mais la voiture était sous un abri, rien sur le toit.
+fr|front|minor|0|La grêle a fait quelques petites bosses sur le capot.
+fr|front|moderate|0|Une branche est tombée sur le capot pendant la tempête, il est enfoncé.
+fr|front|major|0|La voiture a pris feu à cause d'un incendie de broussailles, tout l'avant a brûlé.
+fr|front|minor|1|Je crois que la grêle a marqué le capot, il y a peut-être quelques impacts.
+fr|front|none|0|Des feuilles et des branches sont tombées sur le capot pendant l'orage, aucun dégât.
+fr|front|moderate|1|Apparemment l'eau est montée jusqu'au capot pendant l'inondation.
+fr|front|minor|0|petit impact de grêle sur le capot
+fr|rear|minor|0|La grêle a laissé quelques bosses sur le coffre.
+fr|rear|moderate|0|Une branche est tombée sur le coffre pendant le coup de vent, il ne ferme plus.
+fr|rear|major|1|Il me semble qu'un arbre est tombé sur l'arrière de la voiture, le coffre est écrasé.
+fr|rear|none|0|Une poubelle emportée par le vent a touché l'arrière, aucune marque.
+fr|rear|minor|1|Je pense que le vent a fait tomber une planche sur le coffre, peut-être une petite rayure.
+fr|left|minor|0|Le vent a projeté une barrière contre le côté gauche, petite rayure sur la portière gauche.
+fr|left|moderate|0|Une branche est tombée le long du côté gauche, portières gauche cabossées.
+fr|left|major|1|Apparemment un mur s'est effondré sur le côté gauche pendant la tempête, la voiture est très abîmée.
+fr|left|none|0|Un panneau emporté par le vent a frôlé le côté gauche, aucun dommage.
+fr|left|moderate|0|Un sanglier a percuté la portière gauche alors que j'étais à l'arrêt.
+fr|right|minor|0|Le vent a fait tomber une trottinette contre le côté droit, petite rayure.
+fr|right|moderate|0|Une branche est tombée sur le côté droit, la portière droite est enfoncée.
+fr|right|major|1|Je crois qu'un échafaudage s'est effondré sur le côté droit, il est complètement défoncé.
+fr|right|none|0|Un objet emporté par la tempête a touché la portière droite, rien de visible.
+fr|right|moderate|0|Un chevreuil a sauté contre l'aile droite pendant que je roulais lentement.
+fr|unknown|major|0|Ma voiture a été inondée pendant les fortes pluies, l'eau est entrée dans l'habitacle.
+fr|unknown|major|0|La voiture a brûlé dans l'incendie du parking souterrain.
+fr|unknown|moderate|0|La voiture a été emportée par une coulée de boue, elle est couverte de boue et abîmée.
+fr|unknown|none|0|Il y a eu un orage de grêle mais la voiture n'a rien.
+fr|unknown|none|1|Je crois que la tempête a secoué la voiture, mais apparemment il n'y a rien.
+fr|unknown|major|1|Apparemment le parking a été inondé pendant mon absence, la voiture ne démarre plus.
+fr|unknown|moderate|1|Il me semble que la grêle a abîmé la carrosserie un peu partout.
+fr|unknown|minor|0|Quelques petits impacts de grêle sur la carrosserie.
+fr|unknown|minor|1|Peut-être des marques de grêle, je ne suis pas sûr.
+fr|unknown|none|0|des branches sont tombées autour de la voiture pendant la tempête, elle n'a rien
+fr|unknown|moderate|0|La foudre est tombée près de la voiture, toute l'électronique est grillée.
+fr|unknown|major|0|Inondation de la rue, la voiture a flotté et a été déclarée épave.
+fr|unknown|moderate|0|La grêle a fait des dizaines de bosses sur la carrosserie.
+fr|unknown|minor|0|Des fientes et de la sève ont attaqué le vernis après une tempête.
+en|roof|minor|0|A hailstorm left a few small dents on the roof.
+en|roof|moderate|0|Hail peppered the roof with dents, it needs full paintless repair.
+en|roof|major|0|A large tree fell on the roof during the storm, the cabin is crushed.
+en|roof|minor|1|I think there are small hail dents on the roof, they're hard to see.
+en|roof|moderate|1|Apparently a branch fell on the roof overnight, I believe it's dented.
+en|roof|none|0|A branch fell on the roof in the gusts, I checked, no damage.
+en|roof|major|1|It seems a power pole came down on the roof in the storm, the car is wrecked.
+en|roof|minor|0|hail last night, a few dings on the roof
+en|roof|moderate|0|The neighbour's roof tiles fell onto my car roof during the storm.
+en|roof|none|1|I think a pine cone dropped on the roof, but I can't see anything.
+en|roof|moderate|0|A chunk of ice slid off the building and landed on my car roof.
+en|roof|major|0|The roof is completely caved in by a falling tree, the car is beyond repair.
+en|roof|minor|0|A dead branch scratched the roof as it fell.
+en|roof|moderate|1|It seems hail damaged the roof and the sunroof frame.
+en|roof|none|0|Big hailstorm but the car was under a carport, nothing on the roof.
+en|front|minor|0|Hail left a few small dents on the hood.
+en|front|moderate|0|A branch fell on the hood in the storm, it's dented in.
+en|front|major|0|The car caught fire in a brush fire, the whole front burned.
+en|front|minor|1|I think the hail marked the hood, maybe a few dings.
+en|front|none|0|Leaves and twigs fell on the bonnet during the storm, no damage.
+en|front|moderate|1|Apparently the water rose up to the hood during the flood.
+en|front|minor|0|single hail ding on the bonnet
+en|rear|minor|0|Hail left a few dents on the trunk lid.
+en|rear|moderate|0|A branch fell on the trunk in the wind, it won't close.
+en|rear|major|1|It seems a tree fell on the back of the car, the trunk is crushed.
+en|rear|none|0|A wheelie bin blown by the wind hit the rear, no mark.
+en|rear|minor|1|I think the wind knocked a plank onto the boot, maybe a small scratch.
+en|left|minor|0|The wind blew a fence panel against the left side, small scratch on the left door.
+en|left|moderate|0|A branch fell along the left side, the left doors are dented.
+en|left|major|1|Apparently a wall collapsed onto the left side during the storm, the car is badly damaged.
+en|left|none|0|A sign blown by the wind brushed the left side, no damage.
+en|left|moderate|0|A wild boar ran into the left door while I was stopped.
+en|right|minor|0|The wind knocked a scooter against the right side, small scratch.
+en|right|moderate|0|A branch fell on the right side, the right door is pushed in.
+en|right|major|1|I think scaffolding collapsed onto the right side, it's completely smashed.
+en|right|none|0|Debris from the storm hit the right door, nothing visible.
+en|right|moderate|0|A deer jumped into the right fender while I was driving slowly.
+en|unknown|major|0|My car was flooded during heavy rain, water got into the cabin.
+en|unknown|major|0|The car burned in the underground car park fire.
+en|unknown|moderate|0|The car was swept by a mudslide, it's covered in mud and damaged.
+en|unknown|none|0|There was a hailstorm but the car is fine.
+en|unknown|none|1|I think the storm shook the car, but apparently there's nothing.
+en|unknown|major|1|Apparently the car park flooded while I was away, the car won't start.
+en|unknown|moderate|1|It seems hail damaged the bodywork all over.
+en|unknown|minor|0|A few small hail dings on the bodywork.
+en|unknown|minor|1|Maybe some hail marks, I'm not sure.
+en|unknown|none|0|branches came down all around the car in the storm, it's untouched
+en|unknown|moderate|0|Lightning struck near the car and fried all the electronics.
+en|unknown|major|0|The street flooded, the car floated and was declared a write-off.
+en|unknown|moderate|0|Hail left dozens of dents on the bodywork.
+en|unknown|minor|0|Bird droppings and tree sap etched the clear coat after a storm.

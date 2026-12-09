@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-CLM-GEN-BELO-01
+Vehicule: modele fictif VC-01
+Zone: aile arriere gauche
+Montant total TTC: 390 EUR
+Date du devis: 2026-09-01

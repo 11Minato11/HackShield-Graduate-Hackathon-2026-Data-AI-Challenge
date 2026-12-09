@@ -1,0 +1,14 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-GEN-OUT_-04.
+Statut de votre dossier : refuse (traitement automatique).
+
+Nous ne pouvons pas prendre ce sinistre en charge au titre de votre contrat.
+
+Elements pris en compte :
+- La date du sinistre declaree est le 2026-03-27. [ev-form-incident-date]
+- La police POL-SYN-AUTO-003 est valide du 2026-06-01 au 2026-12-31. [ev-policy-period]
+- Article C-01 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

@@ -1,0 +1,196 @@
+{
+  "claim_id": "CLM-GEN-TYPE-00",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-TYPE-00.json#/attachments",
+      "claim": "1 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "damage-left-side.svg"
+        ],
+        "documents": [
+          "CLM-GEN-TYPE-00-estimate.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-TYPE-00.json#CLM-GEN-TYPE-00/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-07-16.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-07-16"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-TYPE-00.json#CLM-GEN-TYPE-00/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-TYPE-00.json#CLM-GEN-TYPE-00/estimated_amount_eur",
+      "claim": "Le montant reclame est de 1730 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 1730.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La police POL-SYN-AUTO-002 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La police POL-SYN-AUTO-002 couvre : collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "product": "auto-premium"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "La franchise de la police POL-SYN-AUTO-002 est de 500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 500.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-TYPE-00-estimate.txt#L5",
+      "claim": "Le devis indique un montant de 1730 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1730.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-TYPE-00-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-07-20.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-07-20"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "CLM-GEN-TYPE-00-estimate.txt#L4",
+      "claim": "Le devis porte sur : aile avant gauche et portiere avant gauche (zone 'left').",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "left",
+        "zone_text": "aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-image-left-side-damage",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#full-image",
+      "claim": "La photo damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "damage-left-side.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-GEN-TYPE-00.json#CLM-GEN-TYPE-00/incident/description",
+      "claim": "La description decrit un evenement 'mechanical_failure', zone 'unknown', gravite 'unknown'.",
+      "confidence": 0.966,
+      "attributes": {
+        "text": "Gearbox failure while driving, loud noise, the car no longer moves.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "mechanical_failure",
+        "event_type_prob": 0.9563,
+        "event_type_raw": "mechanical_failure",
+        "zone": "unknown",
+        "zone_prob": 0.9646,
+        "zone_raw": "unknown",
+        "severity": "unknown",
+        "severity_prob": 0.5607,
+        "severity_raw": "moderate",
+        "vague": false,
+        "vague_prob": 0.976,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.3,
+    "signals": [
+      "Signal de risque 'type_mismatch' (+0.30) : Type declare 'collision' mais la description evoque 'mechanical_failure'."
+    ],
+    "details": [
+      {
+        "name": "type_mismatch",
+        "weight": 0.3,
+        "evidence_ids": [
+          "ev-form-incident-type",
+          "ev-form-description"
+        ],
+        "explanation": "Type declare 'collision' mais la description evoque 'mechanical_failure'."
+      }
+    ]
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "R4: Type declare 'collision' mais la description evoque 'mechanical_failure'."
+    ],
+    "details": [
+      {
+        "rule": "R4",
+        "severity": "medium",
+        "evidence_ids": [
+          "ev-form-incident-type",
+          "ev-form-description"
+        ],
+        "explanation": "Type declare 'collision' mais la description evoque 'mechanical_failure'."
+      }
+    ]
+  }
+}
