@@ -140,6 +140,11 @@ def analyse_image(att: Attachment) -> Evidence:
             # missed 4 of 7 damaged test photos): undecided, never triggers R7.
             attrs["damaged"] = None
             attrs["damaged_note"] = "« intact » non validé sur photo réelle : laissé indécis"
+        if zone_model and not illustration and attrs["zone"] != "unknown":
+            # same reason for the view: a close-up of a rear bumper was read as
+            # "front"; never compare an unvalidated view with the other pieces
+            attrs["clip_view"] = attrs["zone"]
+            attrs["zone"] = "unknown"
         if damage_model and illustration:
             # trained on real photos: a vector drawing is out of its domain
             attrs["damage_model_skipped"] = "illustration vectorielle, hors du domaine VehiDE (photos reelles)"
