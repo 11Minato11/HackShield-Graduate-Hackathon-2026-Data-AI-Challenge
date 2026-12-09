@@ -18,6 +18,15 @@
       "status": "pending",
       "sha256": null,
       "size_mb": null
+    },
+    {
+      "name": "vision-clip-probe",
+      "description": "Couche lineaire abime / intact sur les embeddings CLIP pour photos reelles, training/vision/train_clip_probe.py",
+      "asset": "vision-clip-probe.zip",
+      "target": "models/vision/clip_probe",
+      "status": "pending",
+      "sha256": null,
+      "size_mb": null
     }
   ],
   "huggingface": [

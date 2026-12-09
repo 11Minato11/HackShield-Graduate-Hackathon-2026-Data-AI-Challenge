@@ -154,8 +154,9 @@ if ext_path.exists():
                "appliquée comme prévu, pas une performance en conditions réelles.")
 
 vis_path, cnn_path = config.RESULTS_DIR / "metrics_vision.json", config.RESULTS_DIR / "metrics_vision_cnn.json"
+probe_path = config.RESULTS_DIR / "metrics_vision_clip_probe.json"
 if vis_path.exists() or cnn_path.exists():
-    st.markdown("##### Vision : deux modèles")
+    st.markdown("##### Vision : CLIP (dessins et photos) et CNN")
     v1, v2 = st.columns(2, gap="large")
     if vis_path.exists():
         v = load_json(vis_path)["test"]
@@ -166,6 +167,15 @@ if vis_path.exists() or cnn_path.exists():
                      (f"{v['damage_recall']:.2f}", "Rappel « abîmé »", "dégâts orange / arrière ratés")])
             st.caption("Une réponse sûre (≥ 0,6) alimente R7 : photo intacte alors qu'un choc est déclaré "
                        "→ revue humaine. La vue (avant / arrière / côté) n'est retenue qu'au-delà de 0,6.")
+        if probe_path.exists():
+            p = load_json(probe_path)["damage"]
+            with v1:
+                st.markdown(f"**CLIP + couche apprise** · abîmé / intact, sur {p['n_val']} photos réelles de validation")
+                ui.kpis([(f"{p['probe_val']['accuracy']:.1%}", "Exactitude", f"CLIP seul : {p['zero_shot_val']['accuracy']:.1%}"),
+                         (f"{p['vehide_test_recall']['recall']:.0%}", "Rappel VehiDE", f"{p['vehide_test_recall']['n']} photos abîmées"),
+                         (f"{p['n_train']}", "Photos d'entraînement", "CLIP figé")])
+                st.caption("Sur une vraie photo, cette couche remplace le zéro-shot : une voiture intacte alors "
+                           "qu'un choc est déclaré déclenche R7 → revue humaine.")
     if cnn_path.exists():
         c = load_json(cnn_path)
         with v2:

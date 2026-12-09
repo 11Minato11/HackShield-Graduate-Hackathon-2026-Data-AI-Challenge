@@ -32,6 +32,7 @@ l'installe dans `models/` :
 | Description (MiniLM fine-tuné, 4 têtes) | `minilm-description-encoder.zip` | 221 Mo | disponible |
 | Vision (EfficientNet-B0 fine-tuné VehiDE) | `vision-vehide-cnn.zip` | 16 Mo | entraîné localement, à publier (sinon : `python training/vision/train_vehide_cnn.py`) |
 | Vision (CLIP ViT-B/32 zéro-shot) | Hugging Face | 600 Mo | téléchargé automatiquement |
+| Vision (couche CLIP « abîmé / intact » pour photos réelles) | `vision-clip-probe.zip` | 5 Ko | entraînée localement, à publier (sinon : `python training/vision/train_clip_probe.py --download`, ~2 min) |
 | Base RAG (MiniLM multilingue) | Hugging Face | 470 Mo | téléchargé automatiquement |
 | Générateur de texte (optionnel) | `ollama pull gemma3:4b` | 3,3 Go | **à installer soi-même** ([Ollama](https://ollama.com/download)), puis `LLM_MODEL=ollama/gemma3:4b` |
 
@@ -153,10 +154,20 @@ les règles : ils vérifient que chaque clause est appliquée comme prévu, pas 
 Dossier ─► Validation ─► ┌ Agent formulaire (lecture directe) ─────┐
                          ├ Agent description (MiniLM, 4 têtes) ───┤
                          ├ Agent devis (regex + dictionnaire) ────┤─► EvidenceStore ─► Cohérence R1-R7 ─► Score de risque
-                         └ Agent vision (CNN VehiDE + CLIP) ──────┘                         │
+                         └ Agent vision (CLIP + couche photo + CNN)┘                         │
                                                                                      RAG contrat (BM25 + embeddings)
                                                                                             │
                                Lettre (template / SLM) ◄─ Validateur de citations ◄─ Arbitre aveugle (Q1→Q5)
+```
+
+Agent vision, selon le type d'image :
+
+```
+Image ─► chargement (+ netteté) ─┬─ dessin SVG (texte retiré) ─► CLIP zéro-shot : abîmé / intact (9 tuiles) + vue
+                                 │                                (le CNN n'est pas lancé : hors domaine)
+                                 └─ photo réelle (jpg / png) ──► CLIP + couche apprise : abîmé / intact
+                                                                └► si abîmé : CNN VehiDE : 7 types + gravité
+                                    abîmé / intact ─► R7 · vue ─► R5 (dessins seulement) · types, gravité ─► gestionnaire
 ```
 
 | Composant | Fichier | Technique | IA |
@@ -165,7 +176,7 @@ Dossier ─► Validation ─► ┌ Agent formulaire (lecture directe) ──�
 | Formulaire + police | [form_agent.py](vericlaim/nodes/form_agent.py) | lecture par clé | non |
 | Description | [description_agent.py](vericlaim/nodes/description_agent.py) | MiniLM multilingue fine-tuné, 4 têtes, seuil 0,6 → `unknown` | oui |
 | Devis | [doc_agent.py](vericlaim/nodes/doc_agent.py) | regex, `pdfplumber` | non |
-| Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) | CLIP zéro-shot (abîmé / intact, vue) + EfficientNet-B0 fine-tuné sur VehiDE (7 types, gravité) ; SVG rendus sans leur texte | oui |
+| Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) dessins : CLIP zéro-shot (abîmé / intact, vue) ; photos réelles : CLIP + couche linéaire apprise (abîmé / intact) puis EfficientNet-B0 fine-tuné sur VehiDE (7 types, gravité) ; SVG rendus sans leur texte | oui |
 | Cohérence | [consistency.py](vericlaim/nodes/consistency.py) | règles R1–R7 | non |
 | Risque | [fraud.py](vericlaim/nodes/fraud.py) | signaux pondérés explicables | non |
 | Recherche de clauses | [contract_rag.py](vericlaim/nodes/contract_rag.py) | BM25 + MiniLM ; requête construite à partir des preuves | oui (pré-entraîné) |
@@ -182,7 +193,7 @@ condition vérifiée est enregistrée dans `decision.clause_checks` (clause, con
 recherche de clauses l'avait aussi retrouvée) et affichée dans l'onglet **Contrat appliqué** de l'espace gestionnaire.
 
 **Déterministe** : validation, regex, comparaisons, score, décision, montant, vérification des citations.
-**Probabiliste** : encodeur de description, embeddings du RAG, vision (CLIP, CNN VehiDE), SLM optionnel.
+**Probabiliste** : encodeur de description, embeddings du RAG, vision (CLIP, couche photo, CNN VehiDE), SLM optionnel.
 
 ## 6. Données
 

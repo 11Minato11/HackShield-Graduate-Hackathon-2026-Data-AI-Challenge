@@ -297,7 +297,7 @@ def banner(d: dict) -> None:
 def pipeline(trace: list[dict] | None = None) -> None:
     steps = [("Validation", "rule", "pièces, police"), ("Formulaire", "rule", "lecture directe"),
              ("Description", "ai", "MiniLM 4 têtes"), ("Devis", "rule", "regex"),
-             ("Photos", "ai", "CLIP + CNN VehiDE"), ("Cohérence", "rule", "R1 à R7"),
+             ("Photos", "ai", "CLIP + couche photo + CNN"), ("Cohérence", "rule", "R1 à R7"),
              ("Risque", "rule", "signaux pondérés"), ("Contrat", "ai", "RAG BM25 + embeddings"),
              ("Arbitre", "rule", "Q1 à Q5, aveugle"), ("Lettre", "rule", "template / SLM")]
     ms = {}
@@ -614,7 +614,7 @@ AGENTS = [  # (prefix, title, subtitle, icon, colour, kind)
     ("ev-form-", "Formulaire", "lecture directe des champs déclarés", "form", INDIGO, "règle"),
     ("ev-policy-", "Police du client", "conditions particulières (policies.json)", "book", "#0E8C87", "règle"),
     ("ev-pdf-", "Lecteur de devis", "extraction montant, date, zone", "doc", "#C27A0E", "règle"),
-    ("ev-image-", "Vision", "photos des dégâts (CLIP, CNN VehiDE)", "camera", "#B83227", "IA"),
+    ("ev-image-", "Vision", "photos des dégâts (CLIP, couche photo, CNN VehiDE)", "camera", "#B83227", "IA"),
 ]
 
 
@@ -673,9 +673,9 @@ def vision_summary(attrs: dict) -> str:
 
 
 LIMITS = [
-    ("Vision sur des dessins", "CLIP juge abîmé / intact (test : précision 1,0, rappel 0,63) mais rate des dégâts "
-                               "orange ou à l'arrière, et répond rarement sur la vue ; le CNN VehiDE (F1 0,76 sur "
-                               "photos réelles) ne s'applique pas aux illustrations SVG, hors de son domaine."),
+    ("Vision", "sur les dessins, CLIP rate des dégâts orange ou à l'arrière (rappel 0,63) ; sur les photos réelles, "
+               "la couche apprise juge abîmé / intact (94,5 %) mais la vue n'est pas apprise faute de photos "
+               "étiquetées, donc R5 ne lit pas les photos réelles ; le CNN ne s'applique pas aux dessins."),
     ("Données synthétiques", "dossiers, contrats et tests sont fictifs : les chiffres mesurent le respect des règles, "
                              "pas la performance sur de vrais dossiers clients."),
     ("Encodeur évalué par ses auteurs", "les phrases d'entraînement et de validation ont le même auteur : "
