@@ -187,7 +187,7 @@ recherche de clauses l'avait aussi retrouvée) et affichée dans l'onglet **Cont
 | `training/descriptions/*.psv` | rédigées par l'équipe (664 phrases FR/EN, étiquettes fixées) + 141 copies sans accents | fine-tuning de l'encodeur |
 | `data/generated/cases/` | `eval/generate_cases.py` (perturbations à réponse connue) | évaluation dev / test |
 | `data/extended/` | rédigé par l'équipe (fictif) : 24 clauses, 8 polices | simulation d'un contrat réaliste |
-| `demo/` | rédigé par l'équipe : 14 scénarios et leurs fichiers, kit prêt à déposer dans `demo/kit-test/` | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
+| `demo/` | rédigé par l'équipe : 14 scénarios et leurs fichiers, kit de test local : `python demo/make_test_kit.py <dossier>` | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
 | VehiDE (Kaggle, Apache 2.0) | téléchargement local, **jamais poussé** | fine-tuning du CNN : 10 447 train / 1 160 dev / 2 322 test |
 | `data/generated/vision/` | `eval/vision_eval.py` : dessins dérivés des 3 illustrations officielles | évaluation de CLIP (12 dev, 36 test) |
 

@@ -1,6 +1,6 @@
 """Build demo/kit-test/: one folder per scenario, ready to drop into the customer portal.
 
-    python demo/make_test_kit.py
+    python demo/make_test_kit.py [dossier_de_sortie]     (defaut : demo/kit-test, hors Git)
 
 Each folder holds the files to upload and FICHE.txt (what to type, expected
 result). If VehiDE is downloaded (data/vehide/raw), a few real photos from its
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 DEMO = ROOT / "demo"
-KIT = DEMO / "kit-test"
+KIT = Path(sys.argv[1]) if len(sys.argv) > 1 else DEMO / "kit-test"
 
 TYPES = {"collision": "Collision", "theft": "Vol", "vandalism": "Vandalisme", "glass": "Bris de glace",
          "mechanical_failure": "Panne mécanique", "other": "Autre"}

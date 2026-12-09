@@ -1,6 +1,0 @@
-DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
-Reference: DEV-DEMO-03
-Vehicule: modele fictif VC-01
-Zone: moteur - remplacement de la boite de vitesses
-Montant total TTC: 3100 EUR
-Date du devis: 2026-11-20
