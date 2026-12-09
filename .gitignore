@@ -23,3 +23,6 @@ dist/
 
 # Claims sent from the customer portal (local tests)
 results/CLM-PORTAL-*/
+
+# Real VehiDE photos copied into the local test kit
+demo/kit-test/photos-reelles-vehide/

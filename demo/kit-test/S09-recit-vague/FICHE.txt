@@ -1,0 +1,25 @@
+S09 - Recit vague
+============================================================
+
+A SAISIR DANS L'ESPACE CLIENT
+  Contrat           : POL-SYN-AUTO-001
+  Date du sinistre  : 2026-11-17
+  Type              : Collision
+  Montant réclamé   : 1850 EUR
+  Description (copier-coller) :
+    Je ne sais pas trop, je crois que quelqu'un a peut-etre touche la voiture pendant la nuit, je n'ai rien vu.
+
+FICHIERS A DEPOSER (dans ce dossier)
+  - photo-cote-gauche.svg
+  - devis-propre.txt
+
+VERIFICATION EN DIRECT ATTENDUE
+  - Votre récit semble incertain
+  - Précisez la zone touchée
+
+RESULTAT ATTENDU
+  Client       : « transmis à un gestionnaire »
+  Gestionnaire : Indéterminé / Revue humaine
+
+Astuce : barre latérale « Mode démonstration » -> choisir le scénario -> Charger,
+pour remplir le formulaire et joindre les fichiers automatiquement.

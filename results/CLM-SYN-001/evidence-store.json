@@ -126,24 +126,15 @@
       "evidence_id": "ev-image-left-side-damage",
       "source_type": "image",
       "source_ref": "damage-left-side.svg#full-image",
-      "claim": "La photo damage-left-side.svg montre un dommage unknown (type non precise), zone 'unknown'.",
-      "confidence": 0.934,
+      "claim": "La photo damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
       "attributes": {
         "file": "damage-left-side.svg",
         "zone": "unknown",
         "severity": "unknown",
-        "damaged": true,
+        "damaged": null,
         "damage_types": [],
-        "zone_probs": {
-          "view_front": 0.146,
-          "view_rear": 0.28,
-          "view_side": 0.574,
-          "damaged": 0.934
-        },
-        "zone_model": "clip-vit-base-patch32-zero-shot",
-        "zone_confidence": 0.574,
-        "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
-        "status": "ok"
+        "status": "svg_render_unavailable"
       }
     },
     {

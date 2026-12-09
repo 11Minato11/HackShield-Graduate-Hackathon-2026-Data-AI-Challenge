@@ -1,0 +1,26 @@
+S10 - Montant sous la franchise
+============================================================
+
+A SAISIR DANS L'ESPACE CLIENT
+  Contrat           : POL-SYN-AUTO-002
+  Date du sinistre  : 2026-11-17
+  Type              : Collision
+  Montant réclamé   : 240 EUR
+  Description (copier-coller) :
+    En reculant dans le garage, j'ai touche le mur avec le pare-chocs arriere. Petite rayure.
+
+FICHIERS A DEPOSER (dans ce dossier)
+  - photo-arriere-rayure.svg
+  - devis-petit-montant.txt
+
+VERIFICATION EN DIRECT ATTENDUE
+  - Devis lu : 240 €
+  - Précisez la zone touchée
+
+RESULTAT ATTENDU
+  Client       : « Votre sinistre est pris en charge »
+  Gestionnaire : Couvert / Automatique
+  Montant      : 0 EUR
+
+Astuce : barre latérale « Mode démonstration » -> choisir le scénario -> Charger,
+pour remplir le formulaire et joindre les fichiers automatiquement.

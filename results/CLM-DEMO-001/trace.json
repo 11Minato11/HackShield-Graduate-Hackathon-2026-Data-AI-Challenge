@@ -1,10 +1,10 @@
 {
   "claim_id": "CLM-DEMO-001",
-  "total_ms": 2488.0,
+  "total_ms": 2417.6,
   "nodes": [
     {
       "node": "validate",
-      "ms": 1.2,
+      "ms": 4.0,
       "status": "ok",
       "error": null
     },
@@ -16,31 +16,31 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.7,
+      "ms": 0.6,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 21.5,
+      "ms": 22.9,
       "status": "ok",
       "error": null
     },
     {
       "node": "vision_agent",
-      "ms": 2448.4,
+      "ms": 2375.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 2450.4,
+      "ms": 2377.7,
       "status": "ok",
       "error": null
     },
     {
       "node": "consistency",
-      "ms": 0.1,
+      "ms": 0.0,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 15.9,
+      "ms": 14.3,
       "status": "ok",
       "error": null
     },
@@ -64,7 +64,7 @@
     },
     {
       "node": "letter",
-      "ms": 0.0,
+      "ms": 0.1,
       "status": "ok",
       "error": null
     }

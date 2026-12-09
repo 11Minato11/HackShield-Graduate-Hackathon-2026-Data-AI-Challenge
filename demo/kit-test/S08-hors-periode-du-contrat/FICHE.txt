@@ -1,0 +1,25 @@
+S08 - Hors periode du contrat
+============================================================
+
+A SAISIR DANS L'ESPACE CLIENT
+  Contrat           : POL-SYN-AUTO-003
+  Date du sinistre  : 2026-03-10
+  Type              : Collision
+  Montant réclamé   : 1850 EUR
+  Description (copier-coller) :
+    En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.
+
+FICHIERS A DEPOSER (dans ce dossier)
+  - photo-cote-gauche.svg
+  - devis-propre.txt
+
+VERIFICATION EN DIRECT ATTENDUE
+  - Date hors de la période de votre contrat
+
+RESULTAT ATTENDU
+  Client       : « Votre sinistre n'est pas couvert »
+  Gestionnaire : Non couvert / Automatique
+  Montant      : 0 EUR
+
+Astuce : barre latérale « Mode démonstration » -> choisir le scénario -> Charger,
+pour remplir le formulaire et joindre les fichiers automatiquement.

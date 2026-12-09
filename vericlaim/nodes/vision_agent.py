@@ -134,6 +134,12 @@ def analyse_image(att: Attachment) -> Evidence:
                          zone_confidence=getattr(z, "zone_confidence", z.confidence))
             confidence = z.confidence
         illustration = Path(att.path).suffix.lower() == ".svg"
+        if zone_model and not illustration and attrs["damaged"] is False:
+            # CLIP's prompts were chosen on drawings; on real photos its
+            # "intact" answer is not validated (VehiDE has no intact car and
+            # missed 4 of 7 damaged test photos): undecided, never triggers R7.
+            attrs["damaged"] = None
+            attrs["damaged_note"] = "« intact » non validé sur photo réelle : laissé indécis"
         if damage_model and illustration:
             # trained on real photos: a vector drawing is out of its domain
             attrs["damage_model_skipped"] = "illustration vectorielle, hors du domaine VehiDE (photos reelles)"
@@ -141,7 +147,7 @@ def analyse_image(att: Attachment) -> Evidence:
             d = damage_model.predict(rgb)
             attrs.update(damage_types=d.damage_types, severity=d.severity, severity_confidence=d.confidence,
                          damage_probs=d.probs, damage_model=damage_model.name)
-            if not zone_model:
+            if not zone_model or attrs["damaged"] is None:
                 confidence = d.confidence
         elif attrs["damaged"] is False:
             attrs["severity"] = "none"

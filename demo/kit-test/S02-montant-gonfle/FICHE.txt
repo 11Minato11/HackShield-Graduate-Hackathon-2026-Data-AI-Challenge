@@ -1,0 +1,24 @@
+S02 - Montant gonfle
+============================================================
+
+A SAISIR DANS L'ESPACE CLIENT
+  Contrat           : POL-SYN-AUTO-001
+  Date du sinistre  : 2026-11-17
+  Type              : Collision
+  Montant réclamé   : 7400 EUR
+  Description (copier-coller) :
+    En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.
+
+FICHIERS A DEPOSER (dans ce dossier)
+  - photo-cote-gauche.svg
+  - devis-propre.txt
+
+VERIFICATION EN DIRECT ATTENDUE
+  - Le montant réclamé (7400 €) diffère du devis (1850 €)
+
+RESULTAT ATTENDU
+  Client       : « nécessite un examen complémentaire »
+  Gestionnaire : Indéterminé / Revue fraude
+
+Astuce : barre latérale « Mode démonstration » -> choisir le scénario -> Charger,
+pour remplir le formulaire et joindre les fichiers automatiquement.

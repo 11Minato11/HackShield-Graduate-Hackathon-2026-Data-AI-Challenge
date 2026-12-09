@@ -187,7 +187,7 @@ recherche de clauses l'avait aussi retrouvée) et affichée dans l'onglet **Cont
 | `training/descriptions/*.psv` | rédigées par l'équipe (664 phrases FR/EN, étiquettes fixées) + 141 copies sans accents | fine-tuning de l'encodeur |
 | `data/generated/cases/` | `eval/generate_cases.py` (perturbations à réponse connue) | évaluation dev / test |
 | `data/extended/` | rédigé par l'équipe (fictif) : 24 clauses, 8 polices | simulation d'un contrat réaliste |
-| `demo/` | rédigé par l'équipe : 14 scénarios et leurs fichiers | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
+| `demo/` | rédigé par l'équipe : 14 scénarios et leurs fichiers, kit prêt à déposer dans `demo/kit-test/` | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
 | VehiDE (Kaggle, Apache 2.0) | téléchargement local, **jamais poussé** | fine-tuning du CNN : 10 447 train / 1 160 dev / 2 322 test |
 | `data/generated/vision/` | `eval/vision_eval.py` : dessins dérivés des 3 illustrations officielles | évaluation de CLIP (12 dev, 36 test) |
 
@@ -206,6 +206,8 @@ VehiDE, saisies du portail). Données fournies non modifiées.
   dégâts orange ou à l'arrière ; un dégât rouge à l'avant lui fait croire à une vue arrière (feux) ; la vue n'est
   retenue qu'au-delà de 0,6, donc rarement. Le CNN VehiDE (photos réelles) n'est pas appliqué aux illustrations SVG
   (hors domaine) : sur les dessins, il répondait au hasard. Aucune photo de voiture intacte dans VehiDE.
+  Inversement, les prompts de CLIP ont été choisis sur des dessins : sur de vraies photos abîmées, il répondait
+  « intact » 4 fois sur 7 ; ce verdict est donc ignoré sur photo réelle (jamais de R7 sur une photo réelle).
 - Les données d'entraînement et de validation de l'encodeur ont le même auteur : les scores de validation sont
   optimistes ; un test écrit indépendamment reste à faire. Gravité = tête la plus faible (F1 0,85).
 - Contrat synthétique de 5 clauses : le vol, le bris de glace et le vandalisme n'y sont pas décrits, ces dossiers

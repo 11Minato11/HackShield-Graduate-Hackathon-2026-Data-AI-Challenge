@@ -1,6 +1,6 @@
 {
   "claim_id": "CLM-SYN-002",
-  "total_ms": 992.6,
+  "total_ms": 997.9,
   "nodes": [
     {
       "node": "validate",
@@ -22,19 +22,19 @@
     },
     {
       "node": "description_agent",
-      "ms": 18.9,
+      "ms": 20.2,
       "status": "ok",
       "error": null
     },
     {
       "node": "vision_agent",
-      "ms": 946.8,
+      "ms": 952.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 948.7,
+      "ms": 953.7,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 26.1,
+      "ms": 24.9,
       "status": "ok",
       "error": null
     },

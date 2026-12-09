@@ -1,0 +1,26 @@
+S13 - Contrat étendu : vol avec plainte
+============================================================
+
+A SAISIR DANS L'ESPACE CLIENT
+  Contrat           : POL-EXT-TR-01
+  Date du sinistre  : 2026-11-17
+  Type              : Vol
+  Montant réclamé   : 1600 EUR
+  Plainte déposée   : oui (cocher la case)
+  Description (copier-coller) :
+    Pendant la nuit, des voleurs ont force la serrure de la portiere avant gauche et ont vole l'autoradio.
+
+FICHIERS A DEPOSER (dans ce dossier)
+  - devis-vol.txt
+
+VERIFICATION EN DIRECT ATTENDUE
+  - Compris : vol
+
+RESULTAT ATTENDU
+  Client       : « Votre sinistre est pris en charge »
+  Gestionnaire : Couvert / Automatique
+  Montant      : 1100 EUR
+  Clause citée : G-02
+
+Astuce : barre latérale « Mode démonstration » -> choisir le scénario -> Charger,
+pour remplir le formulaire et joindre les fichiers automatiquement.
