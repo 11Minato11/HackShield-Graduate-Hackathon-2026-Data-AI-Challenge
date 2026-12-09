@@ -210,6 +210,7 @@ button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover {{trans
 def setup(title: str, icon: str = ":material/shield:") -> None:
     st.set_page_config(page_title=f"VeriClaim - {title}", page_icon=icon, layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(PRO_CSS, unsafe_allow_html=True)
     with st.sidebar:
         st.markdown(f'<div class="vc-brand">{LOGO}<div><div class="name">Veri<span>Claim</span></div>'
                     '<div class="tag">Sinistres auto explicables</div></div></div>', unsafe_allow_html=True)
@@ -467,3 +468,209 @@ def clause_grid(checks: list[dict], clauses: dict) -> None:
     st.markdown('<table class="vc-cg"><tr><th>Clause</th><th>Condition vérifiée</th><th>Résultat</th>'
                 '<th>Détail</th><th>Preuves</th><th>Recherche</th></tr>' + "".join(rows) + "</table>",
                 unsafe_allow_html=True)
+
+
+# ============================================================== landing / pro components
+ICONS = {
+    "form": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    "users": '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/>'
+             '<path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.9c1.8.6 2.8 2.3 3 5.1"/>',
+    "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "brain": '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/>'
+             '<path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',
+    "scale": '<path d="M12 3v18M5 7h14M7 21h10"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+    "book": '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    "search": '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    "shield": '<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    "alert": '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+    "doc": '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+    "check": '<path d="m5 12 4.5 4.5L19 7"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+
+
+def icon(name: str, size: int = 22, color: str = "currentColor", width: float = 1.9) -> str:
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" '
+            f'stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
+
+
+PRO_CSS = f"""
+<style>
+[data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu {{display: none !important;}}
+.vc-landing {{position: relative; overflow: hidden; border-radius: 26px; padding: 46px 48px 40px; margin-bottom: 22px;
+  background: radial-gradient(700px 380px at 85% 10%, rgba(245,165,36,.30), transparent 60%),
+              radial-gradient(600px 400px at 60% 120%, rgba(18,179,168,.45), transparent 60%),
+              linear-gradient(125deg, {INK} 0%, #1A2A6C 55%, #0E6F7A 100%);
+  color: white; box-shadow: 0 30px 60px -30px rgba(11,31,58,.7); animation: vcUp .5s ease-out;}}
+.vc-landing .grid {{display: grid; grid-template-columns: 1.35fr 1fr; gap: 30px; align-items: center; position: relative; z-index: 1;}}
+.vc-landing .eyebrow {{display: inline-flex; gap: 8px; align-items: center; font-size: .75rem; font-weight: 700;
+  letter-spacing: .09em; text-transform: uppercase; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  padding: 5px 12px; border-radius: 999px;}}
+.vc-landing .eyebrow i {{width: 8px; height: 8px; border-radius: 50%; background: {TEAL}; box-shadow: 0 0 0 4px rgba(18,179,168,.25);}}
+.vc-landing .ttl {{color: white; font-size: 3.1rem; font-weight: 800; line-height: 1.06; margin: 16px 0 14px; letter-spacing: -0.035em;}}
+.vc-landing .ttl .grad {{background: linear-gradient(90deg, #7FF0E6, {AMBER}); -webkit-background-clip: text;
+  background-clip: text; color: transparent;}}
+.vc-landing p.lead {{color: #D5E0F2; font-size: 1.1rem; line-height: 1.55; margin: 0 0 24px; max-width: 620px;}}
+.vc-cta {{display: flex; gap: 12px; flex-wrap: wrap;}}
+.vc-cta a {{display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 13px; font-weight: 700;
+  text-decoration: none !important; font-size: .95rem; transition: transform .15s, box-shadow .15s;}}
+.vc-cta a:hover {{transform: translateY(-2px);}}
+.vc-cta a.p {{background: white; color: {INK} !important; box-shadow: 0 12px 26px -12px rgba(0,0,0,.6);}}
+.vc-cta a.s {{background: rgba(255,255,255,.1); color: white !important; border: 1px solid rgba(255,255,255,.3);}}
+.vc-mock {{background: rgba(255,255,255,.96); border-radius: 18px; padding: 18px 18px 14px; color: {INK};
+  box-shadow: 0 24px 50px -20px rgba(0,0,0,.55); transform: rotate(1.2deg);}}
+.vc-mock .hd {{display: flex; justify-content: space-between; align-items: center; font-size: .78rem; color: #7A859A;
+  font-weight: 700; margin-bottom: 10px;}}
+.vc-mock .big {{font-size: 1.05rem; font-weight: 800; color: #1E9E6A; display: flex; gap: 8px; align-items: center;}}
+.vc-mock .amt {{font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0 8px;}}
+.vc-mock .ln {{display: flex; justify-content: space-between; font-size: .78rem; padding: 6px 0; border-top: 1px dashed #E4E9F2;}}
+.vc-mock .ln b {{color: #0E8C87;}} .vc-mock .ln code {{font-size: .7rem; background: #EEF6F6; color: #0E8C87; padding: 1px 6px; border-radius: 6px;}}
+
+.vc-band {{display: grid; grid-template-columns: repeat(6, 1fr); background: white; border: 1px solid #E4E9F2;
+  border-radius: 20px; margin: 0 0 34px; box-shadow: 0 16px 34px -24px rgba(11,31,58,.45); overflow: hidden;}}
+.vc-band div {{padding: 18px 18px; border-right: 1px solid #EEF1F6;}}
+.vc-band div:last-child {{border-right: 0;}}
+.vc-band b {{display: block; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em;
+  background: linear-gradient(90deg, {INK}, {INDIGO}); -webkit-background-clip: text; background-clip: text; color: transparent;}}
+.vc-band span {{display: block; font-size: .8rem; font-weight: 700; color: #3A4354; margin-top: 2px;}}
+.vc-band small {{font-size: .72rem; color: #8A93A3;}}
+
+.vc-h {{margin: 8px 0 16px;}}
+.vc-h .k {{font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #0E8C87;}}
+.vc-h h2 {{margin: 4px 0 4px !important; font-size: 1.75rem !important; color: {INK};}}
+.vc-h p {{margin: 0; color: #5B6474; max-width: 760px;}}
+
+.vc-stages {{display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px;}}
+.vc-stage {{position: relative; background: white; border: 1px solid #E4E9F2; border-radius: 18px; padding: 20px 18px 16px;
+  box-shadow: 0 14px 30px -24px rgba(11,31,58,.5); animation: vcUp .45s ease-out;}}
+.vc-stage .ic {{width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+  color: white; margin-bottom: 12px;}}
+.vc-stage .n {{position: absolute; top: 16px; right: 18px; font-size: 1.9rem; font-weight: 800; color: #EEF1F6;}}
+.vc-stage b {{display: block; color: {INK}; font-size: 1.05rem; margin-bottom: 4px;}}
+.vc-stage p {{margin: 0 0 10px; color: #5B6474; font-size: .86rem; line-height: 1.45;}}
+.vc-stage .tag {{display: inline-block; font-size: .7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin: 0 4px 4px 0;}}
+.vc-stage .ai {{background: #F1ECFC; color: {VIOLET};}} .vc-stage .ru {{background: #E6F7F5; color: #0E8C87;}}
+.vc-quote {{display: flex; gap: 16px; align-items: center; background: linear-gradient(120deg, #0B1F3A, #1D2E78);
+  color: white; border-radius: 18px; padding: 18px 24px; margin: 6px 0 34px;}}
+.vc-quote b {{font-size: 1.15rem;}} .vc-quote span {{color: #C9D6EE; font-size: .9rem;}}
+
+.vc-feats {{display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 34px;}}
+.vc-feat {{display: block; text-decoration: none !important; background: white; border: 1px solid #E4E9F2; border-radius: 18px;
+  padding: 22px; transition: transform .18s, box-shadow .18s, border-color .18s; box-shadow: 0 14px 30px -26px rgba(11,31,58,.5);}}
+.vc-feat:hover {{transform: translateY(-3px); border-color: {TEAL}; box-shadow: 0 22px 40px -24px rgba(18,179,168,.55);}}
+.vc-feat .ic {{width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;}}
+.vc-feat b {{display: block; color: {INK}; font-size: 1.1rem;}}
+.vc-feat p {{color: #5B6474; font-size: .88rem; margin: 6px 0 14px; line-height: 1.5;}}
+.vc-feat ul {{margin: 0 0 14px; padding-left: 18px; color: #3A4354; font-size: .84rem;}}
+.vc-feat .go {{display: inline-flex; gap: 6px; align-items: center; font-weight: 800; color: #0E8C87; font-size: .88rem;}}
+
+.vc-demo {{display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 34px; background: white;
+  border: 1px solid #E4E9F2; border-radius: 18px; overflow: hidden;}}
+.vc-demo div {{padding: 18px; border-right: 1px solid #EEF1F6; position: relative;}}
+.vc-demo div:last-child {{border-right: 0;}}
+.vc-demo .s {{display: inline-flex; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center;
+  font-weight: 800; color: white; background: linear-gradient(135deg, {INDIGO}, {TEAL}); margin-bottom: 10px;}}
+.vc-demo b {{display: block; color: {INK};}} .vc-demo p {{margin: 4px 0 8px; color: #5B6474; font-size: .84rem;}}
+.vc-demo code {{font-size: .74rem; background: #F1F4F9; padding: 2px 7px; border-radius: 6px; color: {INDIGO};}}
+
+.vc-cases {{display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 34px;}}
+.vc-case {{background: white; border: 1px solid #E4E9F2; border-radius: 16px; padding: 16px; position: relative; overflow: hidden;}}
+.vc-case::before {{content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;}}
+.vc-case.automatic::before {{background: {GREEN};}} .vc-case.human_review::before {{background: {AMBER};}}
+.vc-case.fraud_review::before {{background: {RED};}}
+.vc-case .id {{font-weight: 800; color: {INK};}} .vc-case .sc {{font-size: .8rem; color: #5B6474; margin: 2px 0 10px;}}
+.vc-case .row {{display: flex; justify-content: space-between; font-size: .8rem; padding: 4px 0; border-top: 1px dashed #EEF1F6;}}
+.vc-case .ok {{color: {GREEN}; font-weight: 800;}}
+
+.vc-limits {{display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px; margin-bottom: 30px;}}
+.vc-limit {{display: flex; gap: 12px; background: white; border: 1px solid #F0E3C8; border-left: 4px solid {AMBER};
+  border-radius: 12px; padding: 12px 14px; font-size: .86rem; color: #3A4354;}}
+.vc-limit b {{color: {INK};}}
+.vc-foot {{margin: 10px 0 0; padding: 18px 0 8px; border-top: 1px solid #E4E9F2; display: flex; justify-content: space-between;
+  color: #8A93A3; font-size: .8rem;}}
+
+.vc-dossier {{display: grid; grid-template-columns: repeat(6, 1fr); background: white; border: 1px solid #E4E9F2;
+  border-radius: 16px; margin: 0 0 12px; overflow: hidden;}}
+.vc-dossier div {{padding: 12px 14px; border-right: 1px solid #EEF1F6;}} .vc-dossier div:last-child {{border-right: 0;}}
+.vc-dossier small {{display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: #8A93A3; font-weight: 700;}}
+.vc-dossier b {{color: {INK}; font-size: .95rem;}}
+.vc-agent {{background: white; border: 1px solid #E4E9F2; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;}}
+.vc-agent .hd {{display: flex; align-items: center; gap: 12px; margin-bottom: 8px;}}
+.vc-agent .ic {{width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: white;}}
+.vc-agent .hd b {{color: {INK};}} .vc-agent .hd small {{display: block; color: #7A859A; font-size: .78rem;}}
+.vc-agent .hd .r {{margin-left: auto;}}
+.vc-agent .ev {{display: grid; grid-template-columns: 210px 1fr 70px; gap: 10px; font-size: .83rem; padding: 7px 0;
+  border-top: 1px dashed #EEF1F6; align-items: start;}}
+.vc-agent .ev code {{font-size: .72rem; color: #0E8C87; background: #EEF6F6; padding: 1px 6px; border-radius: 6px;}}
+.vc-agent .ev .c {{text-align: right; font-weight: 800;}}
+</style>
+"""
+
+AGENTS = [  # (prefix, title, subtitle, icon, colour, kind)
+    ("ev-form-attachments", "Validation", "pièces présentes et lisibles", "shield", "#5B6474", "règle"),
+    ("ev-form-description", "Encodeur de description", "MiniLM fine-tuné, 4 têtes, abstention < 0,6", "brain", VIOLET, "IA"),
+    ("ev-form-", "Formulaire", "lecture directe des champs déclarés", "form", INDIGO, "règle"),
+    ("ev-policy-", "Police du client", "conditions particulières (policies.json)", "book", "#0E8C87", "règle"),
+    ("ev-pdf-", "Lecteur de devis", "extraction montant, date, zone", "doc", "#C27A0E", "règle"),
+    ("ev-image-", "Vision", "photos des dégâts (modèle à brancher)", "camera", "#B83227", "IA"),
+]
+
+
+def pro_css() -> None:
+    st.markdown(PRO_CSS, unsafe_allow_html=True)
+
+
+def heading(kicker: str, title: str, text: str = "") -> None:
+    st.markdown(f'<div class="vc-h"><div class="k">{esc(kicker)}</div><h2>{esc(title)}</h2>'
+                + (f"<p>{esc(text)}</p>" if text else "") + "</div>", unsafe_allow_html=True)
+
+
+def agent_groups(evidences: list[dict]) -> None:
+    """Evidence grouped by the specialist agent that produced it."""
+    groups: dict[str, list[dict]] = {a[0]: [] for a in AGENTS}
+    for ev in evidences:
+        key = next(a[0] for a in AGENTS if ev["evidence_id"].startswith(a[0]))
+        groups[key].append(ev)
+    for prefix, title, sub, ic, col, kind in AGENTS:
+        evs = groups[prefix]
+        if not evs and prefix != "ev-image-":
+            continue
+        rows = "".join(
+            f'<div class="ev"><code>{esc(e["evidence_id"])}</code><span>{esc(e["claim"])}</span>'
+            f'<span class="c" style="color:{GREEN if e["confidence"] >= .7 else AMBER if e["confidence"] > 0 else "#9AA4B5"}">'
+            f'{e["confidence"]:.2f}</span></div>' for e in evs) or \
+            '<div class="ev"><span></span><span style="color:#8A93A3">aucune photo analysée</span><span></span></div>'
+        st.markdown(f'<div class="vc-agent"><div class="hd"><div class="ic" style="background:{col}">{icon(ic, 20)}</div>'
+                    f'<div><b>{esc(title)}</b><small>{esc(sub)}</small></div><span class="r">'
+                    f'{badge(kind, VIOLET if kind == "IA" else "#0E8C87")} {badge(f"{len(evs)} preuve(s)", "#5B6474")}'
+                    f'</span></div>{rows}</div>', unsafe_allow_html=True)
+
+
+LIMITS = [
+    ("Vision non branchée", "les photos sont contrôlées (présence, lisibilité, flou) mais pas encore analysées : "
+                            "les règles R5 (zone) et R7 (photo intacte) ne s'appliquent pas aux images."),
+    ("Données synthétiques", "dossiers, contrats et tests sont fictifs : les chiffres mesurent le respect des règles, "
+                             "pas la performance sur de vrais dossiers clients."),
+    ("Encodeur évalué par ses auteurs", "les phrases d'entraînement et de validation ont le même auteur : "
+                                        "la validation est optimiste ; la gravité reste la tête la plus faible (F1 0,85)."),
+    ("Règles écrites à la main", "chaque clause appliquée a sa règle rédigée par l'équipe ; 10 clauses du contrat "
+                                 "étendu (incendie, alcool…) ne sont pas appliquées automatiquement."),
+    ("Lettre", "le contrôle automatique porte sur les citations, pas encore sur les montants écrits dans la lettre ; "
+               "la rédaction par SLM local est optionnelle et n'a pas été évaluée."),
+    ("Un faux positif connu", "CLM-GEN-TYPE-05 (type contradictoire) part en revue fraude au lieu de la revue humaine ; "
+                              "non corrigé pour ne pas régler le système sur le jeu de test."),
+]
+
+
+def limits() -> None:
+    st.markdown('<div class="vc-limits">' + "".join(
+        f'<div class="vc-limit">{icon("alert", 20, AMBER)}<div><b>{esc(t)}</b><br>{esc(x)}</div></div>'
+        for t, x in LIMITS) + "</div>", unsafe_allow_html=True)
+
+
+def footer() -> None:
+    st.markdown('<div class="vc-foot"><span>VeriClaim · prototype HackShield Graduate Hackathon 2026 · équipe '
+                'Mohammadia Shields</span><span>Données 100 % synthétiques · aucun appel d\'API · 0 € par dossier'
+                '</span></div>', unsafe_allow_html=True)
