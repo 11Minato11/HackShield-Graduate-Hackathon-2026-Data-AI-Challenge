@@ -2,16 +2,26 @@
 
 ## A remettre
 
-- [ ] depot lisible avec instructions d'installation ;
-- [ ] prototype executable sur au moins un dossier complet ;
-- [ ] schema ou contrat de l'EvidenceStore ;
-- [ ] au moins une decision avec citations verifiables ;
-- [ ] score de fraude et explication des signaux ;
-- [ ] cas d'erreur ou de revue humaine ;
-- [ ] evaluation avec protocole et chiffres ;
-- [ ] limites, cout, latence et risques ;
+- [x] depot lisible avec instructions d'installation ;
+  → [README.md](README.md) : installation (section 1), parcours jury en 10 minutes, plan du dépôt.
+- [x] prototype executable sur au moins un dossier complet ;
+  → `python -m vericlaim.run --all` : les 4 dossiers officiels + 1 dossier de démonstration ; application `streamlit run app/Accueil.py`.
+- [x] schema ou contrat de l'EvidenceStore ;
+  → [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json), schéma Pydantic dans [vericlaim/schemas.py](vericlaim/schemas.py) ; chaque carnet produit est validé (test `test_evidence_store_matches_schema`).
+- [x] au moins une decision avec citations verifiables ;
+  → [results/example-decision.json](results/example-decision.json) ; carnets dans `results/<dossier>/evidence-store.json` ; validateur `validate_citations` dans [vericlaim/nodes/arbiter.py](vericlaim/nodes/arbiter.py).
+- [x] score de fraude et explication des signaux ;
+  → [vericlaim/nodes/fraud.py](vericlaim/nodes/fraud.py) ; exemple [results/CLM-SYN-003/decision.json](results/CLM-SYN-003/decision.json) (score 1,00, signaux pondérés et expliqués).
+- [x] cas d'erreur ou de revue humaine ;
+  → CLM-SYN-002 (devis absent → revue humaine, C-03) ; tests pièce manquante, hors période, fichier illisible dans [tests/test_pipeline.py](tests/test_pipeline.py).
+- [x] evaluation avec protocole et chiffres ;
+  → [results/metrics.json](results/metrics.json) ; protocole dev / test et analyse des erreurs dans le README (section 4).
+- [x] limites, cout, latence et risques ;
+  → README section 4 (latence 0,74 s, p95 0,97 s, 0 € par dossier) et section 8 (limites) ; rapport section 8.
 - [ ] presentation de 5 a 8 minutes ;
-- [ ] aucune donnee personnelle ni secret dans le depot.
+  → rapport écrit : [docs/rapport/VeriClaim_Rapport.pdf](docs/rapport/VeriClaim_Rapport.pdf) ; présentation orale en préparation.
+- [x] aucune donnee personnelle ni secret dans le depot.
+  → données synthétiques ou fictives ; aucune clé, aucun fichier `.env`, aucune image VehiDE ou Kaggle dans le dépôt ni dans son historique (vérifié).
 
 ## Format de demonstration
 
