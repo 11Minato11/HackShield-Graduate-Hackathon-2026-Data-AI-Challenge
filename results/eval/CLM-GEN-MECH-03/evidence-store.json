@@ -70,7 +70,9 @@
         "coverage": [
           "collision_damage"
         ],
-        "product": "auto-standard"
+        "product": "auto-standard",
+        "contract": "base",
+        "formula": null
       }
     },
     {
@@ -80,7 +82,8 @@
       "claim": "La franchise de la police POL-SYN-AUTO-003 est de 750 EUR.",
       "confidence": 1.0,
       "attributes": {
-        "deductible_eur": 750.0
+        "deductible_eur": 750.0,
+        "deductibles": {}
       }
     },
     {

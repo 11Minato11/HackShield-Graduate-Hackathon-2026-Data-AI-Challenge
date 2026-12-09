@@ -1,6 +1,6 @@
 {
   "claim_id": "CLM-GEN-MISS-01",
-  "total_ms": 36.2,
+  "total_ms": 45.3,
   "nodes": [
     {
       "node": "validate",
@@ -22,19 +22,19 @@
     },
     {
       "node": "vision_agent",
-      "ms": 0.8,
+      "ms": 1.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 14.0,
+      "ms": 20.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 15.0,
+      "ms": 21.5,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 20.9,
+      "ms": 22.8,
       "status": "ok",
       "error": null
     },

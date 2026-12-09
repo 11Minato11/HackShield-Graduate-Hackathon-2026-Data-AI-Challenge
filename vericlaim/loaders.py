@@ -58,15 +58,24 @@ def normalise_coverage(values: Any) -> list[str]:
     return [COVERAGE_ALIASES.get(str(v).strip().lower(), str(v).strip().lower()) for v in values or []]
 
 
+def _policy(r: dict, source: str) -> Policy:
+    return Policy(policy_id=r["policy_id"], product=r.get("product"),
+                  effective_from=_date(r.get("effective_from")), effective_to=_date(r.get("effective_to")),
+                  coverage=normalise_coverage(r.get("coverage")), deductible_eur=r.get("deductible_eur"),
+                  source=source, contract=r.get("contract", "base"), formula=r.get("formula"),
+                  deductibles=r.get("deductibles") or {}, ceilings=r.get("ceilings") or {},
+                  vehicle=r.get("vehicle") or {}, options=r.get("options") or [])
+
+
 @lru_cache(maxsize=1)
-def load_policies(path: str = str(config.POLICIES_FILE)) -> dict[str, Policy]:
+def load_policies(path: str = str(config.POLICIES_FILE), extended: bool = True) -> dict[str, Policy]:
+    """Official policies, plus our realistic extended ones (data/extended) when present."""
     rows = json.loads(Path(path).read_text(encoding="utf-8"))
-    return {r["policy_id"]: Policy(policy_id=r["policy_id"], product=r.get("product"),
-                                   effective_from=_date(r.get("effective_from")),
-                                   effective_to=_date(r.get("effective_to")),
-                                   coverage=normalise_coverage(r.get("coverage")),
-                                   deductible_eur=r.get("deductible_eur"), source="policies.json")
-            for r in rows}
+    policies = {r["policy_id"]: _policy(r, "policies.json") for r in rows}
+    if extended and config.EXTENDED_POLICIES_FILE.exists():
+        for r in json.loads(config.EXTENDED_POLICIES_FILE.read_text(encoding="utf-8")):
+            policies[r["policy_id"]] = _policy(r, "policies-extended.json")
+    return policies
 
 
 def parse_claim(raw: dict, base_dir: Path, source_file: str | None = None) -> Claim:
@@ -93,6 +102,7 @@ def parse_claim(raw: dict, base_dir: Path, source_file: str | None = None) -> Cl
         claimed_amount_eur=float(amount) if amount is not None else None,
         location=incident.get("location"),
         declared_at=raw.get("declared_at"),
+        police_report=incident.get("police_report", raw.get("police_report")),
         reported_by=raw.get("reported_by"),
         attachments=[_attachment(a, base_dir) for a in raw.get("attachments", [])],
         embedded_policy=policy,

@@ -50,6 +50,9 @@ Il ne voit jamais de score de fraude : un dossier en revue fraude lui est prése
 | S08 | Hors periode du contrat | Non couvert | Automatique | 0 EUR |
 | S09 | Recit vague | Indetermine | Revue humaine | - |
 | S10 | Montant sous la franchise | Couvert | Automatique | 0 EUR |
+| S11 | Contrat étendu : vétusté et franchise | Couvert | Automatique | 1365 EUR |
+| S12 | Contrat étendu : vol sans plainte | Indetermine | Revue humaine | - |
+| S13 | Contrat étendu : vol avec plainte | Couvert | Automatique | 1100 EUR |
 
 ## S01 - Dossier propre
 
@@ -265,6 +268,47 @@ Messages attendus pendant la saisie :
 Resultat attendu : **Couvert**, route **Automatique**, montant 0 EUR.
 
 Pourquoi : Couvert, mais le devis (240) est sous la franchise (500) : rien a verser.
+
+## Contrat étendu (S11 à S13)
+
+Ces scénarios utilisent les polices **POL-EXT-*** et le contrat étendu de 24 clauses
+([data/extended/contract-extended.md](../data/extended/contract-extended.md)). Après l'envoi, ouvrir le dossier
+dans l'**Espace gestionnaire**, onglet **Contrat appliqué** : chaque condition vérifiée y apparaît avec sa clause,
+son résultat et ses preuves.
+
+## S11 - Contrat étendu : vétusté et franchise
+
+- **Contrat** : POL-EXT-TR-01 (tous risques, véhicule de 2022)
+- **Date** : 2026-11-17 · **Type** : Collision · **Montant réclamé** : 1850 EUR
+- **Photos** : `photo-cote-gauche.svg` · **Devis** : `devis-propre.txt`
+- Description : la même que S01.
+
+Résultat attendu : **Couvert**, route **Automatique**, montant **1365 EUR**.
+
+Pourquoi : véhicule de 4,7 ans, donc vétusté de 10 % (clause I-03) : 1850 − 185 = 1665, moins la franchise
+collision de 300 EUR (I-01) = 1365 EUR.
+
+## S12 - Contrat étendu : vol sans plainte
+
+- **Contrat** : POL-EXT-TR-01 · **Date** : 2026-11-17 · **Type** : Vol · **Montant réclamé** : 1600 EUR
+- **Photos** : aucune · **Devis** : `devis-vol.txt` · **Plainte** : case **non cochée**
+
+Description :
+
+> Pendant la nuit, des voleurs ont force la serrure de la portiere avant gauche et ont vole l'autoradio.
+
+Résultat attendu : **Indéterminé**, route **Revue humaine**, clause O-02 citée.
+
+Pourquoi : la clause O-02 exige un dépôt de plainte en cas de vol. Sans plainte, c'est une pièce manquante, pas un refus.
+
+## S13 - Contrat étendu : vol avec plainte
+
+Comme S12, mais avec la case **« J'ai déposé plainte »** cochée.
+
+Résultat attendu : **Couvert**, route **Automatique**, montant **1100 EUR**.
+
+Pourquoi : garantie vol souscrite (G-02), pas de vétusté pour un vol (I-03 ne vise que collision, vandalisme et
+climat), franchise vol de 500 EUR (I-01) : 1600 − 500 = 1100 EUR.
 
 ## Tests automatiques
 

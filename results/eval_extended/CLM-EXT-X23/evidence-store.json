@@ -1,0 +1,250 @@
+{
+  "claim_id": "CLM-EXT-X23",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X23.json#/attachments",
+      "claim": "1 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "X23-damage-left-side.svg"
+        ],
+        "documents": [
+          "X23-devis.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X23.json#CLM-EXT-X23/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X23.json#CLM-EXT-X23/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X23.json#CLM-EXT-X23/estimated_amount_eur",
+      "claim": "Le montant reclame est de 1850 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-at",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X23.json#CLM-EXT-X23/declared_at",
+      "claim": "Le sinistre a ete declare le 2026-11-18.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_at": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "La police POL-EXT-TR-01 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "La police POL-EXT-TR-01 couvre : third_party_liability, collision_damage, theft, fire, glass, vandalism, natural_events.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability",
+          "collision_damage",
+          "theft",
+          "fire",
+          "glass",
+          "vandalism",
+          "natural_events"
+        ],
+        "product": "auto-tous-risques",
+        "contract": "extended",
+        "formula": "tous_risques"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "La franchise de la police POL-EXT-TR-01 est de 300 EUR (par garantie, collision_damage 300 EUR, theft 500 EUR, glass 50 EUR, vandalism 300 EUR, natural_events 380 EUR).",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 300.0,
+        "deductibles": {
+          "collision_damage": 300.0,
+          "theft": 500.0,
+          "glass": 50.0,
+          "vandalism": 300.0,
+          "natural_events": 380.0
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-ceilings",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "Plafonds par garantie : collision_damage 18000 EUR, glass 1500 EUR, vandalism 18000 EUR, natural_events 18000 EUR, theft 18000 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "ceilings": {
+          "collision_damage": 18000.0,
+          "glass": 1500.0,
+          "vandalism": 18000.0,
+          "natural_events": 18000.0,
+          "theft": 18000.0
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-vehicle",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "Vehicule assure : modele fictif VC-01, mis en circulation le 2022-03-15, valeur 18000 EUR, options : assistance_0km.",
+      "confidence": 1.0,
+      "attributes": {
+        "model": "modele fictif VC-01",
+        "value_eur": 18000,
+        "first_registration": "2022-03-15",
+        "options": [
+          "assistance_0km"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "X23-devis.txt#L5",
+      "claim": "Le devis indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "X23-devis.txt#L6",
+      "claim": "Le devis est date du 2026-11-10.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-10"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "X23-devis.txt#L4",
+      "claim": "Le devis porte sur : aile avant gauche et portiere avant gauche (zone 'left').",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "left",
+        "zone_text": "aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-image-x23-damage-left-side-damage",
+      "source_type": "image",
+      "source_ref": "X23-damage-left-side.svg#full-image",
+      "claim": "La photo X23-damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "X23-damage-left-side.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X23.json#CLM-EXT-X23/incident/description",
+      "claim": "La description decrit un evenement 'collision', zone 'left', gravite 'moderate'.",
+      "confidence": 0.846,
+      "attributes": {
+        "text": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "collision",
+        "event_type_prob": 0.9637,
+        "event_type_raw": "collision",
+        "zone": "left",
+        "zone_prob": 0.8868,
+        "zone_raw": "left",
+        "severity": "moderate",
+        "severity_prob": 0.6095,
+        "severity_raw": "moderate",
+        "vague": false,
+        "vague_prob": 0.9234,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.5,
+    "signals": [
+      "Signal de risque 'estimate_before_incident' (+0.50) : Le devis (2026-11-10) est anterieur au sinistre declare (2026-11-17)."
+    ],
+    "details": [
+      {
+        "name": "estimate_before_incident",
+        "weight": 0.5,
+        "evidence_ids": [
+          "ev-form-incident-date",
+          "ev-pdf-estimate-date"
+        ],
+        "explanation": "Le devis (2026-11-10) est anterieur au sinistre declare (2026-11-17)."
+      }
+    ]
+  },
+  "consistency": {
+    "status": "inconsistent",
+    "issues": [
+      "R2: Le devis (2026-11-10) est anterieur au sinistre declare (2026-11-17)."
+    ],
+    "details": [
+      {
+        "rule": "R2",
+        "severity": "strong",
+        "evidence_ids": [
+          "ev-form-incident-date",
+          "ev-pdf-estimate-date"
+        ],
+        "explanation": "Le devis (2026-11-10) est anterieur au sinistre declare (2026-11-17)."
+      }
+    ]
+  }
+}

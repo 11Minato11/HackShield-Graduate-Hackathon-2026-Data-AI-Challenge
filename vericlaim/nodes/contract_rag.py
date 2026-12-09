@@ -14,6 +14,7 @@ policies.json is not searched: it is a direct key lookup (form agent).
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import threading
@@ -26,23 +27,76 @@ from ..schemas import Clause, EvidenceStore
 
 TOKEN = re.compile(r"[a-z0-9]+")
 STOP = {"the", "a", "an", "of", "and", "or", "is", "are", "be", "to", "in", "on", "by", "it", "when", "from",
-        "with", "for", "that", "this", "not", "does", "as", "its", "itself"}
+        "with", "for", "that", "this", "not", "does", "as", "its", "itself",
+        "le", "la", "les", "de", "des", "du", "un", "une", "et", "ou", "en", "au", "aux", "par", "pour", "dans",
+        "sur", "est", "sont", "qui", "que", "a", "l", "d", "s", "son", "sa", "ses", "lorsque", "il", "elle"}
 
 
 def tokenize(text: str) -> list[str]:
     return [t for t in TOKEN.findall(text.lower().replace("_", " ")) if t not in STOP]
 
 
+# The official contract is plain text: its clauses are turned into rules here, by hand, once.
+# Each rule has a ROLE; the arbiter asks for a role, never for a clause number.
+BASE_RULES = {
+    "C-01": [{"role": "coverage", "event": "collision", "coverage": "collision_damage",
+              "if": "le sinistre est une collision", "then": "la garantie collision_damage doit figurer dans la police"},
+             {"role": "period", "if": "le sinistre survient hors de la periode de validite", "then": "non couvert"}],
+    "C-02": [{"role": "exclusion", "events": ["mechanical_failure"],
+              "if": "le sinistre est une panne mecanique sans collision", "then": "non couvert"}],
+    "C-03": [{"role": "evidence", "if": "une piece obligatoire manque ou est illisible", "then": "revue humaine"}],
+    "C-04": [{"role": "fraud_review", "if": "le score de risque atteint 0,5 ou les pieces sont incoherentes",
+              "then": "revue fraude"}],
+    "C-05": [{"role": "deductible", "if": "le sinistre est couvert", "then": "la franchise est deduite"}],
+}
+CONTRACTS = ("base", "extended")
+
+
 @lru_cache(maxsize=4)
-def clause_registry(path: str = str(config.CONTRACT_FILE)) -> dict[str, Clause]:
-    text = Path(path).read_text(encoding="utf-8")
+def clause_registry(contract: str = "base") -> dict[str, Clause]:
+    """{clause_id: Clause} with its rules. "base" = official contract, "extended" = data/extended."""
+    if contract == "extended":
+        data = json.loads(config.EXTENDED_CONTRACT_FILE.read_text(encoding="utf-8"))
+        return {c["id"]: Clause(clause_id=c["id"], title=c["title"], text=c["text"], chapter=c["chapter"],
+                                rules=c.get("rules", [])) for c in data["clauses"]}
+    text = Path(config.CONTRACT_FILE).read_text(encoding="utf-8")
     registry = {}
     for block in re.split(r"^## ", text, flags=re.M)[1:]:
         head, _, body = block.partition("\n")
         m = re.match(r"Clause\s+(C-\d+)\s*-\s*(.+)", head.strip())
         if m:
-            registry[m.group(1)] = Clause(clause_id=m.group(1), title=m.group(2).strip(), text=body.strip())
+            registry[m.group(1)] = Clause(clause_id=m.group(1), title=m.group(2).strip(), text=body.strip(),
+                                          rules=BASE_RULES.get(m.group(1), []))
     return registry
+
+
+def all_clauses() -> dict[str, Clause]:
+    """Every clause of every contract (clause ids do not overlap), for display."""
+    out = {}
+    for contract in CONTRACTS:
+        if contract == "base" or config.EXTENDED_CONTRACT_FILE.exists():
+            out.update(clause_registry(contract))
+    return out
+
+
+def contract_of(store: EvidenceStore) -> str:
+    ev = store.get("ev-policy-coverage")
+    return (ev.attributes.get("contract") if ev else None) or "base"
+
+
+def render_markdown(contract: str = "extended") -> str:
+    """Human-readable version of a contract with its rules (data/extended/contract-extended.md)."""
+    data = json.loads(config.EXTENDED_CONTRACT_FILE.read_text(encoding="utf-8"))
+    lines = [f"# {data['title']}", "", f"> {data['notice']}", ""]
+    chapter = None
+    for c in data["clauses"]:
+        if c["chapter"] != chapter:
+            chapter = c["chapter"]
+            lines += [f"## {chapter}", ""]
+        lines += [f"### Clause {c['id']} - {c['title']}", "", c["text"], ""]
+        for r in c.get("rules", []):
+            lines += [f"- *Regle appliquee par l'arbitre* (`{r['role']}`) : **si** {r['if']}, **alors** {r['then']}.", ""]
+    return "\n".join(lines)
 
 
 class BM25:
@@ -95,16 +149,15 @@ class ContractRetriever:
         return [(cid, round(s, 4)) for cid, s in ranked[:k]]
 
 
-_retriever = None
+_retrievers: dict[str, ContractRetriever] = {}
 _lock = threading.Lock()
 
 
-def get_retriever() -> ContractRetriever:
-    global _retriever
+def get_retriever(contract: str = "base") -> ContractRetriever:
     with _lock:
-        if _retriever is None:
-            _retriever = ContractRetriever(clause_registry())
-        return _retriever
+        if contract not in _retrievers:
+            _retrievers[contract] = ContractRetriever(clause_registry(contract))
+        return _retrievers[contract]
 
 
 def build_query(store: EvidenceStore, consistency_status: str) -> str:
@@ -129,10 +182,44 @@ def build_query(store: EvidenceStore, consistency_status: str) -> str:
     return " ".join(parts) or "claim coverage"
 
 
+EVENT_QUERY_FR = {
+    "collision": "dommages collision choc accident vehicule garantie",
+    "theft": "vol tentative de vol vehicule garantie plainte",
+    "glass": "bris de glace pare-brise vitres garantie plafond",
+    "vandalism": "vandalisme dommages volontaires tiers garantie plainte",
+    "other": "evenements climatiques grele tempete garantie",
+    "mechanical_failure": "panne mecanique usure defaut entretien exclus",
+}
+
+
+def build_query_fr(store: EvidenceStore, consistency_status: str) -> str:
+    """Same idea as `build_query`, in French, for the extended contract (written in French)."""
+    declared = (store.get("ev-form-incident-type") or _none()).attributes.get("incident_type")
+    described = (store.get("ev-form-description") or _none()).attributes.get("event_type")
+    event = declared or (described if described != "unknown" else None)
+    parts = [EVENT_QUERY_FR.get(event, "sinistre garantie")]
+    att = (store.get("ev-form-attachments") or _none()).attributes
+    if att.get("missing") or att.get("unreadable"):
+        parts.append("pieces justificatives manquantes description photographies devis")
+    if consistency_status != "consistent":
+        parts.append("contradictions importantes date description devis examen approfondi fraude")
+    if event in ("theft", "vandalism") and (store.get("ev-form-police-report") or _none()).attributes.get("filed")             is not True:
+        parts.append("depot de plainte recepisse manquant obligation de l'assure")
+    if store.get("ev-form-declared-at"):
+        parts.append("delai de declaration du sinistre jours ouvres")
+    parts.append("periode de validite prise d'effet date d'echeance")
+    parts.append("indemnite franchise deduite plafond de garantie vetuste age du vehicule")
+    return " ".join(parts)
+
+
 def retrieve(store: EvidenceStore, consistency_status: str) -> tuple[str, list[Clause]]:
-    registry = clause_registry()
-    query = build_query(store, consistency_status)
-    hits = get_retriever().search(query)
+    contract = contract_of(store)
+    registry = clause_registry(contract)
+    if contract == "extended":
+        query, k = build_query_fr(store, consistency_status), config.RAG_TOP_K_EXTENDED
+    else:
+        query, k = build_query(store, consistency_status), config.RAG_TOP_K
+    hits = get_retriever(contract).search(query, k=k)
     return query, [registry[cid].model_copy(update={"retrieval_score": s}) for cid, s in hits]
 
 

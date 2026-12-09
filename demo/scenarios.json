@@ -210,6 +210,69 @@
         "route": "automatic",
         "amount": 0
       }
+    },
+    {
+      "id": "S11",
+      "title": "Contrat étendu : vétusté et franchise",
+      "policy_id": "POL-EXT-TR-01",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 1850,
+      "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+      "photos": [
+        "photo-cote-gauche.svg"
+      ],
+      "estimate": "devis-propre.txt",
+      "live_checks": [
+        "Devis lu : 1850 €"
+      ],
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "amount": 1365,
+        "citation": "I-03"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Contrat étendu : vol sans plainte",
+      "policy_id": "POL-EXT-TR-01",
+      "date": "2026-11-17",
+      "type": "theft",
+      "amount": 1600,
+      "description": "Pendant la nuit, des voleurs ont force la serrure de la portiere avant gauche et ont vole l'autoradio.",
+      "photos": [],
+      "estimate": "devis-vol.txt",
+      "police_report": false,
+      "live_checks": [
+        "Compris : vol"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citation": "O-02"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Contrat étendu : vol avec plainte",
+      "policy_id": "POL-EXT-TR-01",
+      "date": "2026-11-17",
+      "type": "theft",
+      "amount": 1600,
+      "description": "Pendant la nuit, des voleurs ont force la serrure de la portiere avant gauche et ont vole l'autoradio.",
+      "photos": [],
+      "estimate": "devis-vol.txt",
+      "police_report": true,
+      "live_checks": [
+        "Compris : vol"
+      ],
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "amount": 1100,
+        "citation": "G-02"
+      }
     }
   ]
 }

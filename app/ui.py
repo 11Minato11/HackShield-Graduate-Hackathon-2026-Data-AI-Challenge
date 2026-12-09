@@ -189,6 +189,20 @@ button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover {{trans
   padding: 10px 12px; font-size: .8rem; color: #5B6474;}}
 .vc-time div.wait {{border-top-color: {AMBER};}}
 .vc-time b {{display: block; font-size: .9rem; color: {INK};}}
+
+/* clause grid */
+.vc-cg {{width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: .84rem;}}
+.vc-cg th {{text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: #7A859A;
+  padding: 0 10px;}}
+.vc-cg td {{background: white; padding: 10px; border-top: 1px solid #E8EDF5; border-bottom: 1px solid #E8EDF5;
+  vertical-align: top;}}
+.vc-cg td:first-child {{border-left: 4px solid {TEAL}; border-radius: 10px 0 0 10px; white-space: nowrap;}}
+.vc-cg td:last-child {{border-right: 1px solid #E8EDF5; border-radius: 0 10px 10px 0;}}
+.vc-cg tr.ko td:first-child {{border-left-color: {RED};}}
+.vc-cg .cid {{font-weight: 800; color: {INDIGO};}} .vc-cg .ttl {{color: #5B6474; font-size: .76rem;}}
+.vc-cg .rule {{color: #7A859A; font-size: .76rem; margin-top: 3px;}}
+.vc-cg .res {{font-weight: 800; white-space: nowrap;}} .vc-cg .ok {{color: {GREEN};}} .vc-cg .no {{color: {RED};}}
+.vc-cg code {{font-size: .72rem; background: #F1F4F9; padding: 1px 5px; border-radius: 5px; color: #0E8C87;}}
 </style>
 """
 
@@ -384,15 +398,30 @@ def eur(x: float) -> str:
     return f"{x:,.0f} €".replace(",", "\u202f")
 
 
+def calculation(path: list[str]) -> str:
+    """Readable amount calculation from the arbiter's last decision_path line."""
+    line = next((p for p in reversed(path) if p.startswith("Decision : couvert, ")), "")
+    if not line:
+        return ""
+    text = line.split("couvert, ", 1)[1].replace(" EUR", " €")
+    text = re.sub(r"min\(devis (\d+), reclame (\d+)\) = (\d+)", r"montant retenu \3 €", text)
+    text = re.sub(r"plafond (\d+)", r"plafond de garantie \1 €", text)
+    text = re.sub(r"vetuste (\d+)% \(-(\d+)\)", r"vétusté \1 % (−\2 €)", text)
+    text = re.sub(r"franchise (\d+)", r"franchise −\1 €", text)
+    text = re.sub(r"^(\d+) - (\d+) = ", r"montant retenu \1 € · franchise −\2 € = ", text)
+    return text.replace(" ; ", " · ")
+
+
 def client_result(d: dict, deductible: float | None) -> None:
     """Client-facing outcome. Never shows fraud scores: those are for the claims handler."""
     route, decision, amount = d["route"], d["decision"], d.get("eligible_amount_eur")
     reason = strip_ids(d.get("explanation", ""))
     if route == "automatic" and decision == "covered" and amount:
         ico, col, bg, title = "✓", "#1E9E6A", "linear-gradient(120deg,#E3F8EF,#EAF6FB)", "Votre sinistre est pris en charge"
-        body = (f"Montant de votre indemnisation, après déduction de votre franchise"
-                f"{' de ' + eur(deductible) if deductible else ''} :")
-        extra = f'<div class="amt" style="color:{col}">{eur(amount)}</div>'
+        body = "Montant de votre indemnisation, calculé selon votre contrat :"
+        calc = calculation(d.get("decision_path", []))
+        extra = (f'<div class="amt" style="color:{col}">{eur(amount)}</div>'
+                 + (f'<p style="margin-top:4px;font-size:.88rem">Calcul : {esc(calc)}</p>' if calc else ""))
         last = ("Indemnisation", False)
     elif route == "automatic" and decision == "covered":
         ico, col, bg, title = "✓", "#2B3A8C", "linear-gradient(120deg,#EEF0FB,#F4F6FB)", "Votre sinistre est couvert"
@@ -418,3 +447,23 @@ def client_result(d: dict, deductible: float | None) -> None:
                 '<div><b>Analyse automatique</b>pièces, récit et contrat vérifiés</div>'
                 f'<div class="{"" if last[1] else "wait"}"><b>{esc(last[0])}</b>'
                 f'{"terminé" if last[1] else "en cours"}</div></div>', unsafe_allow_html=True)
+
+
+def clause_grid(checks: list[dict], clauses: dict) -> None:
+    """One row per contract condition checked by the arbiter."""
+    rows = []
+    for c in checks:
+        cl = clauses.get(c["clause"])
+        rule = next((r for r in (cl.rules if cl else []) if r.get("if")), None)
+        rule_txt = f'<div class="rule">si {esc(rule["if"])} → {esc(rule["then"])}</div>' if rule else ""
+        ok = c["result"]
+        found = {True: badge("trouvée", GREEN), False: badge("non trouvée", "#7A859A"), None: ""}[c.get("found_by_search")]
+        ev = " ".join(f"<code>{esc(e)}</code>" for e in c.get("evidence", []))
+        rows.append(f'<tr class="{"" if ok else "ko"}"><td><span class="cid">{esc(c["clause"])}</span><br>'
+                    f'<span class="ttl">{esc(cl.title if cl else "")}</span></td>'
+                    f'<td>{esc(c["condition"])}{rule_txt}</td>'
+                    f'<td class="res {"ok" if ok else "no"}">{"✓ oui" if ok else "✗ non"}</td>'
+                    f'<td>{esc(c.get("detail", ""))}</td><td>{ev}</td><td>{found}</td></tr>')
+    st.markdown('<table class="vc-cg"><tr><th>Clause</th><th>Condition vérifiée</th><th>Résultat</th>'
+                '<th>Détail</th><th>Preuves</th><th>Recherche</th></tr>' + "".join(rows) + "</table>",
+                unsafe_allow_html=True)

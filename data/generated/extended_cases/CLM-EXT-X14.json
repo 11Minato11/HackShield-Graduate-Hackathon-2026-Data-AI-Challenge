@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-EXT-X14",
+  "policy_id": "POL-EXT-TR-01",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "vandalism",
+    "description": "Ma voiture a ete rayee volontairement sur tout le cote droit pendant la nuit, dans la rue."
+  },
+  "estimated_amount_eur": 1400,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X14-damage-left-side.svg",
+    "files/X14-devis.txt"
+  ],
+  "expected": {
+    "decision": "undetermined",
+    "route": "human_review",
+    "eligible_amount_eur": null,
+    "clauses": [
+      "O-02"
+    ],
+    "what": "vandalisme sans plainte"
+  }
+}

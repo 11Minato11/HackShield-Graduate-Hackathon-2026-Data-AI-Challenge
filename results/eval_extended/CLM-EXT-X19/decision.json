@@ -1,0 +1,58 @@
+{
+  "claim_id": "CLM-EXT-X19",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "V-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "Le sinistre du 2026-03-10 est survenu hors de la periode de validite de la police (2026-07-01 au 2027-06-30) : non couvert (V-01).",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : oui - 2026-03-10 hors [2026-07-01, 2027-06-30]"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "G-01",
+      "condition": "garantie 'collision_damage' souscrite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "presente dans la police",
+      "found_by_search": true
+    },
+    {
+      "clause": "V-01",
+      "condition": "sinistre dans la periode de validite",
+      "result": false,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-policy-period"
+      ],
+      "detail": "2026-03-10 hors [2026-07-01, 2027-06-30]",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-EXT-X10",
+  "policy_id": "POL-EXT-TR-01",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "theft",
+    "description": "Pendant la nuit, des voleurs ont force la serrure de la portiere avant gauche et ont vole l'autoradio.",
+    "police_report": true
+  },
+  "estimated_amount_eur": 1600,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X10-damage-left-side.svg",
+    "files/X10-devis.txt"
+  ],
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "eligible_amount_eur": 1100,
+    "clauses": [
+      "G-02",
+      "I-01"
+    ],
+    "what": "tentative de vol avec plainte, declaree a J+1 : 1600 - franchise vol 500"
+  }
+}

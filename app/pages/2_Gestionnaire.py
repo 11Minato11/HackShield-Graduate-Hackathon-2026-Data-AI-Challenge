@@ -16,7 +16,7 @@ import streamlit as st  # noqa: E402
 import ui  # noqa: E402
 from common import ROUTE_ORDER, load_claim_for, load_json, result_dirs  # noqa: E402
 
-from vericlaim.nodes.contract_rag import clause_registry  # noqa: E402
+from vericlaim.nodes.contract_rag import all_clauses  # noqa: E402
 
 ui.setup("Gestionnaire", ":material/fact_check:")
 ui.hero("File de revue", "Les dossiers a risque et incomplets passent en premier. Chaque decision se lit preuve par "
@@ -40,7 +40,8 @@ ui.kpis([(str(counts["fraud_review"]), "Revue fraude", None), (str(counts["human
          (str(sum(i["reviewed"] for i in items)), "Dossiers traites par un gestionnaire", None)])
 
 table = pd.DataFrame([{
-    "Dossier": i["claim_id"], "Route": ui.ROUTE[i["route"]][0], "Decision": ui.DECISION[i["decision"]][0],
+    "Dossier": i["claim_id"], "Contrat": "étendu" if i.get("contract") == "extended" else "officiel",
+    "Route": ui.ROUTE[i["route"]][0], "Decision": ui.DECISION[i["decision"]][0],
     "Risque": i["fraud_score"], "Montant (EUR)": i["eligible_amount_eur"], "Traite": "✓" if i["reviewed"] else ""}
     for i in items])
 event = st.dataframe(
@@ -48,18 +49,20 @@ event = st.dataframe(
     column_config={"Risque": st.column_config.ProgressColumn("Risque", min_value=0, max_value=1, format="%.2f"),
                    "Montant (EUR)": st.column_config.NumberColumn(format="%.0f")})
 rows = event.selection.rows if event and event.selection else []
-item = items[rows[0]] if rows else items[0]
+wanted = st.query_params.get("claim")     # ?claim=CLM-... opens that file directly
+item = items[rows[0]] if rows else next((i for i in items if i["claim_id"] == wanted), items[0])
 st.caption("Cliquez sur une ligne pour ouvrir le dossier.")
 
 store = load_json(item["dir"] / "evidence-store.json")
 trace = load_json(item["dir"] / "trace.json") if (item["dir"] / "trace.json").exists() else {}
 evidences = {e["evidence_id"]: e for e in store["evidences"]}
-clauses = clause_registry()
+clauses = all_clauses()
 claim = load_claim_for(item["claim_id"])
 files = {a.name: Path(a.path) for a in claim.attachments} if claim else {}
 
 ui.banner(item)
-tab_dec, tab_ev, tab_all, tab_trace = st.tabs(["Decision", "Preuves citees", "Carnet complet", "Trace et actions"])
+tab_dec, tab_cl, tab_ev, tab_all, tab_trace = st.tabs(["Décision", "Contrat appliqué", "Preuves citées",
+                                                       "Carnet complet", "Trace et actions"])
 
 with tab_dec:
     st.markdown("##### Raisonnement de l'arbitre")
@@ -101,6 +104,18 @@ def show_source(ev: dict) -> None:
         else:
             st.image(str(path), width=420)
         st.caption("Encadrement de la zone : disponible quand le modele vision sera branche.")
+
+
+with tab_cl:
+    contract = item.get("contract", "base")
+    st.caption(("Contrat d'origine (5 clauses, C-01 à C-05)" if contract == "base" else
+                "Contrat étendu (24 clauses : garanties, exclusions, obligations, indemnisation)")
+               + " · chaque ligne est une condition d'une clause, vérifiée par l'arbitre avec des preuves. "
+               "« Recherche » indique si la recherche de clauses avait aussi retrouvé cette clause.")
+    if item.get("clause_checks"):
+        ui.clause_grid(item["clause_checks"], clauses)
+    else:
+        st.info("Décision produite avant l'ajout de la grille : retraitez le dossier depuis l'accueil.")
 
 
 with tab_ev:

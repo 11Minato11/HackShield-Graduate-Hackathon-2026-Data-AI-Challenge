@@ -1,0 +1,215 @@
+{
+  "claim_id": "CLM-EXT-X17",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X17.json#/attachments",
+      "claim": "1 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [
+          "X17-damage-front-bumper.svg"
+        ],
+        "documents": [
+          "X17-devis.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X17.json#CLM-EXT-X17/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X17.json#CLM-EXT-X17/incident/type",
+      "claim": "Le type de sinistre declare est 'other'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "other"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X17.json#CLM-EXT-X17/estimated_amount_eur",
+      "claim": "Le montant reclame est de 2400 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 2400.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-at",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X17.json#CLM-EXT-X17/declared_at",
+      "claim": "Le sinistre a ete declare le 2026-11-18.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_at": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TP-01",
+      "claim": "La police POL-EXT-TP-01 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TP-01",
+      "claim": "La police POL-EXT-TP-01 couvre : third_party_liability, theft, fire, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability",
+          "theft",
+          "fire",
+          "glass"
+        ],
+        "product": "auto-tiers-plus",
+        "contract": "extended",
+        "formula": "tiers_plus"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TP-01",
+      "claim": "La franchise de la police POL-EXT-TP-01 est de 400 EUR (par garantie, theft 400 EUR, glass 100 EUR).",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 400.0,
+        "deductibles": {
+          "theft": 400.0,
+          "glass": 100.0
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-ceilings",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TP-01",
+      "claim": "Plafonds par garantie : glass 1200 EUR, theft 9000 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "ceilings": {
+          "glass": 1200.0,
+          "theft": 9000.0
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-vehicle",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TP-01",
+      "claim": "Vehicule assure : modele fictif VC-04, mis en circulation le 2020-01-20, valeur 9000 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "model": "modele fictif VC-04",
+        "value_eur": 9000,
+        "first_registration": "2020-01-20",
+        "options": []
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "X17-devis.txt#L5",
+      "claim": "Le devis indique un montant de 2400 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 2400.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "X17-devis.txt#L6",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "X17-devis.txt#L4",
+      "claim": "Le devis porte sur : toit (zone 'roof').",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "roof",
+        "zone_text": "toit"
+      }
+    },
+    {
+      "evidence_id": "ev-image-x17-damage-front-bumper-damage",
+      "source_type": "image",
+      "source_ref": "X17-damage-front-bumper.svg#full-image",
+      "claim": "La photo X17-damage-front-bumper.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
+      "confidence": 0.0,
+      "attributes": {
+        "file": "X17-damage-front-bumper.svg",
+        "zone": "unknown",
+        "severity": "unknown",
+        "damaged": null,
+        "damage_types": [],
+        "status": "svg_render_unavailable"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X17.json#CLM-EXT-X17/incident/description",
+      "claim": "La description decrit un evenement 'other', zone 'roof', gravite 'unknown'.",
+      "confidence": 0.949,
+      "attributes": {
+        "text": "Un violent orage de grele a cabosse le toit de la voiture garee devant chez moi.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "other",
+        "event_type_prob": 0.9404,
+        "event_type_raw": "other",
+        "zone": "roof",
+        "zone_prob": 0.9419,
+        "zone_raw": "roof",
+        "severity": "unknown",
+        "severity_prob": 0.5411,
+        "severity_raw": "moderate",
+        "vague": false,
+        "vague_prob": 0.9654,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "details": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": []
+  }
+}

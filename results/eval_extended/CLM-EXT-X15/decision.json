@@ -1,0 +1,56 @@
+{
+  "claim_id": "CLM-EXT-X15",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "G-05"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "La police ne comprend pas la garantie 'vandalism' necessaire pour un sinistre 'vandalism'.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 garantie non souscrite : oui - 'vandalism' absente de la police"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "O-02",
+      "condition": "depot de plainte declare",
+      "result": true,
+      "evidence": [
+        "ev-form-police-report"
+      ],
+      "detail": "oui",
+      "found_by_search": false
+    },
+    {
+      "clause": "G-05",
+      "condition": "garantie 'vandalism' souscrite",
+      "result": false,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "absente de la police",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

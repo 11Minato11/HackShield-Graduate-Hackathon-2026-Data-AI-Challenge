@@ -17,6 +17,8 @@ def to_claim(s: dict):
            "incident": {"date": s["date"], "type": s["type"], "description": s["description"]},
            "estimated_amount_eur": s["amount"], "reported_by": "policyholder",
            "attachments": s["photos"] + ([s["estimate"]] if s["estimate"] else [])}
+    if "police_report" in s:
+        raw["incident"]["police_report"] = s["police_report"]
     return parse_claim(raw, DEMO / "files")
 
 

@@ -1,0 +1,116 @@
+{
+  "claim_id": "CLM-EXT-X10",
+  "total_ms": 44.3,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 2.5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.4,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 15.9,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 16.9,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 24.5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.2,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "vol tentative de vol vehicule garantie plainte delai de declaration du sinistre jours ouvres periode de validite prise d'effet date d'echeance indemnite franchise deduite plafond de garantie vetuste age du vehicule",
+  "retrieved_clauses": [
+    {
+      "clause_id": "O-01",
+      "score": 0.7589
+    },
+    {
+      "clause_id": "V-01",
+      "score": 0.6651
+    },
+    {
+      "clause_id": "G-02",
+      "score": 0.641
+    },
+    {
+      "clause_id": "I-02",
+      "score": 0.6323
+    },
+    {
+      "clause_id": "I-01",
+      "score": 0.6209
+    },
+    {
+      "clause_id": "O-02",
+      "score": 0.5632
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": [
+    {
+      "file": "X10-devis.txt",
+      "status": "ok",
+      "amount_eur": 1600.0,
+      "amount_line": 5,
+      "amount_confidence": 0.99,
+      "estimate_date": "2026-11-18",
+      "date_line": 6,
+      "zone_text": "serrure portiere avant gauche, autoradio",
+      "zone": "left",
+      "zone_line": 4
+    }
+  ]
+}

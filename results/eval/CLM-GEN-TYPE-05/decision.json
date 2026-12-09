@@ -24,5 +24,53 @@
     "Q2 exclusion ou garantie absente : non",
     "Q3 hors periode : non",
     "Q4 risque eleve ou incoherence : oui - score 0.45, statut inconsistent"
-  ]
+  ],
+  "clause_checks": [
+    {
+      "clause": "C-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "C-01",
+      "condition": "garantie 'collision_damage' souscrite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "presente dans la police",
+      "found_by_search": true
+    },
+    {
+      "clause": "C-01",
+      "condition": "sinistre dans la periode de validite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-policy-period"
+      ],
+      "detail": "2026-07-08 dans [2026-01-01, 2026-12-31]",
+      "found_by_search": true
+    },
+    {
+      "clause": "C-04",
+      "condition": "pas de contradiction importante entre les pieces",
+      "result": false,
+      "evidence": [
+        "ev-form-amount",
+        "ev-form-description",
+        "ev-form-incident-type"
+      ],
+      "detail": "score 0.45, statut inconsistent",
+      "found_by_search": true
+    }
+  ],
+  "contract": "base"
 }

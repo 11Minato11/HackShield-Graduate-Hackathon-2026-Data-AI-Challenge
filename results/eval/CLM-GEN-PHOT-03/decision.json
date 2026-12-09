@@ -26,5 +26,59 @@
     "Q4 risque eleve ou incoherence : non (score 0.00, statut consistent)",
     "Q5 preuve cle peu fiable : non",
     "Decision : couvert, 2390 - 500 = 1890 EUR"
-  ]
+  ],
+  "clause_checks": [
+    {
+      "clause": "C-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "C-01",
+      "condition": "garantie 'collision_damage' souscrite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "presente dans la police",
+      "found_by_search": true
+    },
+    {
+      "clause": "C-01",
+      "condition": "sinistre dans la periode de validite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-policy-period"
+      ],
+      "detail": "2026-07-23 dans [2026-01-01, 2026-12-31]",
+      "found_by_search": true
+    },
+    {
+      "clause": "C-04",
+      "condition": "pas de contradiction importante entre les pieces",
+      "result": true,
+      "evidence": [],
+      "detail": "score 0.00, statut consistent",
+      "found_by_search": false
+    },
+    {
+      "clause": "C-05",
+      "condition": "franchise deduite",
+      "result": true,
+      "evidence": [
+        "ev-policy-deductible"
+      ],
+      "detail": "500 EUR",
+      "found_by_search": true
+    }
+  ],
+  "contract": "base"
 }

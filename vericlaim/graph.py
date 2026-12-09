@@ -97,10 +97,14 @@ def run_claim(claim: Claim) -> PipelineResult:
     store.fraud = tr.run("fraud", fraud.score, store, store.consistency, default=store.fraud)
     query, retrieved = tr.run("contract_rag", contract_rag.retrieve, store, store.consistency.status,
                               default=("", []))
-    registry = list(contract_rag.clause_registry().values())
+    registry = list(contract_rag.clause_registry(contract_rag.contract_of(store)).values())
 
-    # The arbiter gets the store and the clauses, nothing else.
+    # The arbiter gets the store and the clauses (text + rules) of the policy's contract, nothing else.
     decision = tr.run("arbiter", arbiter.arbitrate, store, registry)
+    if decision is not None:   # did the clause search also find each clause the arbiter applied?
+        found = {c.clause_id for c in retrieved}
+        for chk in decision.clause_checks:
+            chk.found_by_search = chk.clause in found
     if decision is None:   # arbiter crash or invalid citation: safe fallback, observable in the trace
         decision = Decision(claim_id=claim.claim_id, decision="undetermined", route="human_review",
                             fraud_score=store.fraud.score, fraud_risk="unknown", fraud_signals=store.fraud.signals,

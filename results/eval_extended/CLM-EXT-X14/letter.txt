@@ -1,0 +1,15 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-EXT-X14.
+Statut de votre dossier : en cours d'examen (examen par un gestionnaire).
+
+Un gestionnaire va reprendre votre dossier. Il pourra vous demander une piece complementaire.
+
+Elements pris en compte :
+- 1 photo(s) et 1 document(s) exploitables. [ev-form-attachments]
+- Le devis indique un montant de 1400 EUR TTC. [ev-pdf-estimate-amount]
+- Article O-03 de vos conditions generales.
+- Article O-02 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

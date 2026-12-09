@@ -1,6 +1,6 @@
 {
   "claim_id": "CLM-GEN-OUT_-02",
-  "total_ms": 34.9,
+  "total_ms": 36.9,
   "nodes": [
     {
       "node": "validate",
@@ -16,25 +16,25 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.3,
+      "ms": 0.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "vision_agent",
-      "ms": 0.7,
+      "ms": 0.8,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 15.1,
+      "ms": 17.3,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 16.2,
+      "ms": 18.3,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 18.1,
+      "ms": 17.6,
       "status": "ok",
       "error": null
     },

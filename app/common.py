@@ -34,7 +34,8 @@ def warm_up() -> bool:
 
 
 def result_dirs(include_eval: bool = False) -> list[Path]:
-    roots = [config.RESULTS_DIR] + ([config.RESULTS_DIR / "eval"] if include_eval else [])
+    roots = [config.RESULTS_DIR] + ([config.RESULTS_DIR / "eval", config.RESULTS_DIR / "eval_extended"]
+                                    if include_eval else [])
     dirs = []
     for root in roots:
         if root.exists():
@@ -50,6 +51,9 @@ def load_claim_for(claim_id: str):
     portal = config.PORTAL_DIR / claim_id / "claim.json"
     if portal.exists():
         return load_claims_file(portal)[0]
+    extended = config.EXTENDED_CASES_DIR / f"{claim_id}.json"
+    if extended.exists():
+        return load_claims_file(extended)[0]
     try:
         return find_claim(claim_id)
     except KeyError:

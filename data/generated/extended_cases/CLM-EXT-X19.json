@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-EXT-X19",
+  "policy_id": "POL-EXT-TR-04",
+  "declared_at": "2026-03-11T09:00:00Z",
+  "incident": {
+    "date": "2026-03-10",
+    "type": "collision",
+    "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees."
+  },
+  "estimated_amount_eur": 1850,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X19-damage-left-side.svg",
+    "files/X19-devis.txt"
+  ],
+  "expected": {
+    "decision": "not_covered",
+    "route": "automatic",
+    "eligible_amount_eur": 0,
+    "clauses": [
+      "V-01"
+    ],
+    "what": "contrat qui commence le 2026-07-01"
+  }
+}

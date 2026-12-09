@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-EXT-X04",
+  "policy_id": "POL-EXT-TR-05",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "collision",
+    "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees."
+  },
+  "estimated_amount_eur": 1850,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X04-damage-left-side.svg",
+    "files/X04-devis.txt"
+  ],
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "eligible_amount_eur": 865,
+    "clauses": [
+      "G-01",
+      "I-01"
+    ],
+    "what": "jeune conducteur : franchise 800 ; 1850 - 10 % - 800 = 865"
+  }
+}

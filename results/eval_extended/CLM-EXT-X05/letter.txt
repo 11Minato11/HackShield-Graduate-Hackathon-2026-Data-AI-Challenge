@@ -1,0 +1,14 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-EXT-X05.
+Statut de votre dossier : refuse (traitement automatique).
+
+Nous ne pouvons pas prendre ce sinistre en charge au titre de votre contrat.
+
+Elements pris en compte :
+- Le type de sinistre declare est 'collision'. [ev-form-incident-type]
+- La police POL-EXT-TP-01 couvre : third_party_liability, theft, fire, glass. [ev-policy-coverage]
+- Article G-01 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

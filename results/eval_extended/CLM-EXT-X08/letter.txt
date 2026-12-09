@@ -1,0 +1,21 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-EXT-X08.
+Statut de votre dossier : accepte (traitement automatique).
+
+Montant pris en charge : 1000.00 EUR, franchise deduite.
+
+Elements pris en compte :
+- La date du sinistre declaree est le 2026-11-17. [ev-form-incident-date]
+- La police POL-EXT-TP-02 est valide du 2026-01-01 au 2026-12-31. [ev-policy-period]
+- La police POL-EXT-TP-02 couvre : third_party_liability, theft, fire, glass. [ev-policy-coverage]
+- Le devis indique un montant de 1200 EUR TTC. [ev-pdf-estimate-amount]
+- Le montant reclame est de 1200 EUR. [ev-form-amount]
+- La franchise de la police POL-EXT-TP-02 est de 400 EUR (par garantie, theft 400 EUR, glass 0 EUR). [ev-policy-deductible]
+- Plafonds par garantie : glass 1000 EUR, theft 7000 EUR. [ev-policy-ceilings]
+- Article G-04 de vos conditions generales.
+- Article I-01 de vos conditions generales.
+- Article I-02 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

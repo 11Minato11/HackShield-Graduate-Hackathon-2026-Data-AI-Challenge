@@ -1,0 +1,79 @@
+{
+  "claim_id": "CLM-EXT-X20",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-declared-at",
+    "O-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": true,
+  "explanation": "Sinistre declare 9 jours ouvres apres sa survenance (limite : 5, O-01). Un retard ne justifie un refus que s'il a cause un prejudice : le dossier est transmis a un gestionnaire.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : non (score 0.00, statut consistent)",
+    "Q4b declaration tardive : oui - 9 jour(s) ouvre(s), limite 5"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "G-01",
+      "condition": "garantie 'collision_damage' souscrite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "presente dans la police",
+      "found_by_search": true
+    },
+    {
+      "clause": "V-01",
+      "condition": "sinistre dans la periode de validite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-policy-period"
+      ],
+      "detail": "2026-11-17 dans [2026-01-01, 2026-12-31]",
+      "found_by_search": true
+    },
+    {
+      "clause": "F-01",
+      "condition": "pas de contradiction importante entre les pieces",
+      "result": true,
+      "evidence": [],
+      "detail": "score 0.00, statut consistent",
+      "found_by_search": false
+    },
+    {
+      "clause": "O-01",
+      "condition": "declaration dans les 5 jours ouvres",
+      "result": false,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-form-declared-at"
+      ],
+      "detail": "9 jour(s) ouvre(s)",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

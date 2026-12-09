@@ -35,7 +35,7 @@ SEVERITY = {"none": "aucune", "minor": "légère", "moderate": "moyenne", "major
             "unknown": "non déterminée"}
 DEMO_DIR = Path(__file__).resolve().parents[2] / "demo"
 DEFAULTS = {"policy": "POL-SYN-AUTO-001", "incident_date": date(2026, 11, 17), "event": "collision",
-            "amount": 1850.0, "description": ""}
+            "amount": 1850.0, "description": "", "police_report": False}
 
 policies = load_policies()
 ss = st.session_state
@@ -62,7 +62,7 @@ def load_demo() -> None:
         return
     new_claim()
     ss.update(policy=s["policy_id"], incident_date=date.fromisoformat(s["date"]), event=s["type"],
-              amount=float(s["amount"]), description=s["description"])
+              amount=float(s["amount"]), description=s["description"], police_report=bool(s.get("police_report")))
     ss.demo_files = [("photo", n) for n in s["photos"]] + ([("devis", s["estimate"])] if s["estimate"] else [])
 
 
@@ -92,6 +92,8 @@ def submit() -> None:
     raw = {"claim_id": ss.claim_id, "policy_id": ss.policy,
            "incident": {"date": ss.incident_date.isoformat(), "type": ss.event, "description": ss.description},
            "estimated_amount_eur": ss.amount, "reported_by": "policyholder", "attachments": names}
+    if ss.event in ("theft", "vandalism"):
+        raw["incident"]["police_report"] = bool(ss.get("police_report"))
     claim_file = work_dir / "claim.json"
     claim_file.write_text(json.dumps(raw, indent=2, ensure_ascii=False), encoding="utf-8")
     res = run_claim(load_claims_file(claim_file)[0])
@@ -146,6 +148,8 @@ with form_col:
         c1.date_input("Date du sinistre", key="incident_date", format="DD/MM/YYYY")
         c2.selectbox("Type de sinistre", list(EVENTS), format_func=EVENTS.get, key="event")
         c3.number_input("Montant réclamé (€)", min_value=0.0, step=50.0, key="amount")
+        if ss.event in ("theft", "vandalism"):
+            st.checkbox("J'ai déposé plainte (récépissé disponible)", key="police_report")
     with st.container(border=True):
         ui.section(2, "Ce qui s'est passé", "Racontez avec vos mots : lieu, manœuvre, partie touchée")
         st.text_area("Description", label_visibility="collapsed", height=110, key="description",

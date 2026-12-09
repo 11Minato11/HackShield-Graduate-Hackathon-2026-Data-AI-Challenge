@@ -1,10 +1,10 @@
 {
   "claim_id": "CLM-GEN-BELO-04",
-  "total_ms": 41.4,
+  "total_ms": 29.7,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.4,
+      "ms": 0.5,
       "status": "ok",
       "error": null
     },
@@ -16,25 +16,25 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.4,
+      "ms": 0.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "vision_agent",
-      "ms": 0.7,
+      "ms": 1.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 17.3,
+      "ms": 13.3,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 18.2,
+      "ms": 14.4,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 22.4,
+      "ms": 14.2,
       "status": "ok",
       "error": null
     },

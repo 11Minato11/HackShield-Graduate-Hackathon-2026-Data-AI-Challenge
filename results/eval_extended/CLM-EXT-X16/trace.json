@@ -1,0 +1,116 @@
+{
+  "claim_id": "CLM-EXT-X16",
+  "total_ms": 36.6,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 2.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 13.8,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 14.8,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 19.3,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.2,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "evenements climatiques grele tempete garantie delai de declaration du sinistre jours ouvres periode de validite prise d'effet date d'echeance indemnite franchise deduite plafond de garantie vetuste age du vehicule",
+  "retrieved_clauses": [
+    {
+      "clause_id": "O-01",
+      "score": 0.7659
+    },
+    {
+      "clause_id": "V-01",
+      "score": 0.7564
+    },
+    {
+      "clause_id": "G-06",
+      "score": 0.6424
+    },
+    {
+      "clause_id": "I-02",
+      "score": 0.6332
+    },
+    {
+      "clause_id": "I-01",
+      "score": 0.6309
+    },
+    {
+      "clause_id": "I-03",
+      "score": 0.565
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": [
+    {
+      "file": "X16-devis.txt",
+      "status": "ok",
+      "amount_eur": 2400.0,
+      "amount_line": 5,
+      "amount_confidence": 0.99,
+      "estimate_date": "2026-11-18",
+      "date_line": 6,
+      "zone_text": "toit",
+      "zone": "roof",
+      "zone_line": 4
+    }
+  ]
+}

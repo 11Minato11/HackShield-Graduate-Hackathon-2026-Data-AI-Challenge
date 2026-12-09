@@ -32,10 +32,22 @@ def form_evidences(claim: Claim, policy: Policy | None) -> list[Evidence]:
             claim=f"Le montant reclame est de {claim.claimed_amount_eur:.0f} EUR.",
             confidence=1.0, attributes={"amount_eur": claim.claimed_amount_eur}))
 
+    if claim.declared_at:
+        day = str(claim.declared_at)[:10]
+        ev.append(Evidence(
+            evidence_id="ev-form-declared-at", source_type="form", source_ref=_ref(claim, "/declared_at"),
+            claim=f"Le sinistre a ete declare le {day}.", confidence=1.0, attributes={"declared_at": day}))
+    if claim.police_report is not None:
+        ev.append(Evidence(
+            evidence_id="ev-form-police-report", source_type="form", source_ref=_ref(claim, "/incident/police_report"),
+            claim=("L'assure declare avoir depose plainte." if claim.police_report
+                   else "L'assure declare ne pas avoir depose plainte."),
+            confidence=1.0, attributes={"filed": bool(claim.police_report)}))
+
     if policy is None:
         return ev
-    conf = 1.0 if policy.source == "policies.json" else 0.95
-    ref = f"policies.json#{policy.policy_id}" if policy.source == "policies.json" else _ref(claim, "/policy")
+    conf = 1.0 if policy.source != "embedded" else 0.95
+    ref = f"{policy.source}#{policy.policy_id}" if policy.source != "embedded" else _ref(claim, "/policy")
     if policy.effective_from and policy.effective_to:
         ev.append(Evidence(
             evidence_id="ev-policy-period", source_type="contract", source_ref=ref,
@@ -51,10 +63,27 @@ def form_evidences(claim: Claim, policy: Policy | None) -> list[Evidence]:
     ev.append(Evidence(
         evidence_id="ev-policy-coverage", source_type="contract", source_ref=ref,
         claim=f"La police {policy.policy_id} couvre : {', '.join(policy.coverage) or 'aucune garantie'}.",
-        confidence=conf, attributes={"coverage": policy.coverage, "product": policy.product}))
+        confidence=conf, attributes={"coverage": policy.coverage, "product": policy.product,
+                                     "contract": policy.contract, "formula": policy.formula}))
     if policy.deductible_eur is not None:
+        per = "".join(f", {k} {v:.0f} EUR" for k, v in policy.deductibles.items())
         ev.append(Evidence(
             evidence_id="ev-policy-deductible", source_type="contract", source_ref=ref,
-            claim=f"La franchise de la police {policy.policy_id} est de {policy.deductible_eur:.0f} EUR.",
-            confidence=conf, attributes={"deductible_eur": policy.deductible_eur}))
+            claim=(f"La franchise de la police {policy.policy_id} est de {policy.deductible_eur:.0f} EUR"
+                   + (f" (par garantie{per})" if per else "") + "."),
+            confidence=conf, attributes={"deductible_eur": policy.deductible_eur,
+                                         "deductibles": policy.deductibles}))
+    if policy.ceilings:
+        ev.append(Evidence(
+            evidence_id="ev-policy-ceilings", source_type="contract", source_ref=ref,
+            claim="Plafonds par garantie : " + ", ".join(f"{k} {v:.0f} EUR" for k, v in policy.ceilings.items()) + ".",
+            confidence=conf, attributes={"ceilings": policy.ceilings}))
+    if policy.vehicle:
+        v = policy.vehicle
+        ev.append(Evidence(
+            evidence_id="ev-policy-vehicle", source_type="contract", source_ref=ref,
+            claim=(f"Vehicule assure : {v.get('model', '?')}, mis en circulation le {v.get('first_registration', '?')}, "
+                   f"valeur {v.get('value_eur', 0):.0f} EUR" + (f", options : {', '.join(policy.options)}"
+                                                                if policy.options else "") + "."),
+            confidence=conf, attributes={**v, "options": policy.options}))
     return ev

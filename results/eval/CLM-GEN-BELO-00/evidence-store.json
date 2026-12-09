@@ -74,7 +74,9 @@
           "theft",
           "glass"
         ],
-        "product": "auto-premium"
+        "product": "auto-premium",
+        "contract": "base",
+        "formula": null
       }
     },
     {
@@ -84,7 +86,8 @@
       "claim": "La franchise de la police POL-SYN-AUTO-002 est de 500 EUR.",
       "confidence": 1.0,
       "attributes": {
-        "deductible_eur": 500.0
+        "deductible_eur": 500.0,
+        "deductibles": {}
       }
     },
     {

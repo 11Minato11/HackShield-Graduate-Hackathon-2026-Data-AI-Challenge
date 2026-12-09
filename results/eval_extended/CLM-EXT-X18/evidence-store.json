@@ -1,0 +1,209 @@
+{
+  "claim_id": "CLM-EXT-X18",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X18.json#/attachments",
+      "claim": "0 photo(s) et 1 document(s) exploitables.",
+      "confidence": 1.0,
+      "attributes": {
+        "images": [],
+        "documents": [
+          "X18-devis.txt"
+        ],
+        "missing": [],
+        "unreadable": [],
+        "policy_found": true,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X18.json#CLM-EXT-X18/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X18.json#CLM-EXT-X18/incident/type",
+      "claim": "Le type de sinistre declare est 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-amount",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X18.json#CLM-EXT-X18/estimated_amount_eur",
+      "claim": "Le montant reclame est de 3100 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 3100.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-at",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X18.json#CLM-EXT-X18/declared_at",
+      "claim": "Le sinistre a ete declare le 2026-11-18.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_at": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "La police POL-EXT-TR-01 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "La police POL-EXT-TR-01 couvre : third_party_liability, collision_damage, theft, fire, glass, vandalism, natural_events.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability",
+          "collision_damage",
+          "theft",
+          "fire",
+          "glass",
+          "vandalism",
+          "natural_events"
+        ],
+        "product": "auto-tous-risques",
+        "contract": "extended",
+        "formula": "tous_risques"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "La franchise de la police POL-EXT-TR-01 est de 300 EUR (par garantie, collision_damage 300 EUR, theft 500 EUR, glass 50 EUR, vandalism 300 EUR, natural_events 380 EUR).",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 300.0,
+        "deductibles": {
+          "collision_damage": 300.0,
+          "theft": 500.0,
+          "glass": 50.0,
+          "vandalism": 300.0,
+          "natural_events": 380.0
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-ceilings",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "Plafonds par garantie : collision_damage 18000 EUR, glass 1500 EUR, vandalism 18000 EUR, natural_events 18000 EUR, theft 18000 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "ceilings": {
+          "collision_damage": 18000.0,
+          "glass": 1500.0,
+          "vandalism": 18000.0,
+          "natural_events": 18000.0,
+          "theft": 18000.0
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-vehicle",
+      "source_type": "contract",
+      "source_ref": "policies-extended.json#POL-EXT-TR-01",
+      "claim": "Vehicule assure : modele fictif VC-01, mis en circulation le 2022-03-15, valeur 18000 EUR, options : assistance_0km.",
+      "confidence": 1.0,
+      "attributes": {
+        "model": "modele fictif VC-01",
+        "value_eur": 18000,
+        "first_registration": "2022-03-15",
+        "options": [
+          "assistance_0km"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "X18-devis.txt#L5",
+      "claim": "Le devis indique un montant de 3100 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 3100.0,
+        "status": "ok"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "X18-devis.txt#L6",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "X18-devis.txt#L4",
+      "claim": "Le devis porte sur : moteur - boite de vitesses (zone 'unknown').",
+      "confidence": 0.5,
+      "attributes": {
+        "zone": "unknown",
+        "zone_text": "moteur - boite de vitesses"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "CLM-EXT-X18.json#CLM-EXT-X18/incident/description",
+      "claim": "La description decrit un evenement 'mechanical_failure', zone 'unknown', gravite 'major'.",
+      "confidence": 0.949,
+      "attributes": {
+        "text": "Sur l'autoroute le moteur a fait un bruit metallique puis la voiture a perdu toute puissance. Le garagiste dit que la boite de vitesses est cassee.",
+        "model": "minilm-multihead",
+        "status": "ok",
+        "event_type": "mechanical_failure",
+        "event_type_prob": 0.9545,
+        "event_type_raw": "mechanical_failure",
+        "zone": "unknown",
+        "zone_prob": 0.9297,
+        "zone_raw": "unknown",
+        "severity": "major",
+        "severity_prob": 0.9632,
+        "severity_raw": "major",
+        "vague": "unknown",
+        "vague_prob": 0.5477,
+        "vague_raw": "false"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "details": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": [],
+    "details": []
+  }
+}

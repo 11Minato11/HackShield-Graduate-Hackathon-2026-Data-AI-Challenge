@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-EXT-X24",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "unknown",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-attachments",
+    "O-03"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": true,
+  "explanation": "Dossier incomplet (piece manquante : estimate). Une piece manquante ne prouve pas une fraude : le dossier est transmis a un gestionnaire (O-03).",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : oui - piece manquante : estimate"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": false,
+      "evidence": [
+        "ev-form-attachments"
+      ],
+      "detail": "piece manquante : estimate",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

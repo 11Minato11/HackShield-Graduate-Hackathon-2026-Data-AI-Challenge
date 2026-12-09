@@ -1,0 +1,14 @@
+{
+  "contract": "data/extended/contract-extended.json (24 clauses, 13 with a rule)",
+  "policies": "data/extended/policies-extended.json (8 policies)",
+  "n_cases": 24,
+  "decision_accuracy": 1.0,
+  "route_accuracy": 1.0,
+  "amount_accuracy": 1.0,
+  "required_clauses_cited_rate": 1.0,
+  "invalid_citations": 0,
+  "clause_search_recall_at_6": 1.0,
+  "cited_clauses_also_found_by_search": 0.958,
+  "all_checked_clauses_found_by_search": 0.65,
+  "errors": []
+}

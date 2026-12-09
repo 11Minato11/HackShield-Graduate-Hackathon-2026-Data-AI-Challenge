@@ -1,0 +1,118 @@
+{
+  "claim_id": "CLM-EXT-X02",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1600.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-policy-coverage",
+    "ev-pdf-estimate-amount",
+    "ev-form-amount",
+    "ev-policy-deductible",
+    "G-01",
+    "I-01"
+  ],
+  "confidence": 0.998,
+  "needs_human_review": false,
+  "explanation": "Sinistre 'collision' du 2026-11-17 couvert : survenu pendant la periode de la police et coherent avec les pieces (G-01). Montant eligible : 1850 EUR moins la franchise de 250 EUR (I-01) = 1600 EUR.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : non (score 0.00, statut consistent)",
+    "Q4b declaration tardive : non - 1 jour(s) ouvre(s), limite 5",
+    "Q5 preuve cle peu fiable : non",
+    "Decision : couvert, 1850 - 250 = 1600 EUR"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "G-01",
+      "condition": "garantie 'collision_damage' souscrite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "presente dans la police",
+      "found_by_search": true
+    },
+    {
+      "clause": "V-01",
+      "condition": "sinistre dans la periode de validite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-policy-period"
+      ],
+      "detail": "2026-11-17 dans [2026-01-01, 2026-12-31]",
+      "found_by_search": true
+    },
+    {
+      "clause": "F-01",
+      "condition": "pas de contradiction importante entre les pieces",
+      "result": true,
+      "evidence": [],
+      "detail": "score 0.00, statut consistent",
+      "found_by_search": false
+    },
+    {
+      "clause": "O-01",
+      "condition": "declaration dans les 5 jours ouvres",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-form-declared-at"
+      ],
+      "detail": "1 jour(s) ouvre(s)",
+      "found_by_search": true
+    },
+    {
+      "clause": "I-02",
+      "condition": "montant dans le plafond 'collision_damage' (32000 EUR)",
+      "result": true,
+      "evidence": [
+        "ev-pdf-estimate-amount",
+        "ev-policy-ceilings"
+      ],
+      "detail": "1850 <= 32000",
+      "found_by_search": true
+    },
+    {
+      "clause": "I-03",
+      "condition": "abattement pour vetuste",
+      "result": true,
+      "evidence": [
+        "ev-policy-vehicle",
+        "ev-form-incident-date"
+      ],
+      "detail": "option valeur a neuf : 0 %",
+      "found_by_search": true
+    },
+    {
+      "clause": "I-01",
+      "condition": "franchise deduite (garantie 'collision_damage')",
+      "result": true,
+      "evidence": [
+        "ev-policy-deductible"
+      ],
+      "detail": "250 EUR",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

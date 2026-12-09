@@ -1,0 +1,109 @@
+{
+  "claim_id": "CLM-EXT-X08",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1000.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-policy-coverage",
+    "ev-pdf-estimate-amount",
+    "ev-form-amount",
+    "ev-policy-deductible",
+    "ev-policy-ceilings",
+    "G-04",
+    "I-01",
+    "I-02"
+  ],
+  "confidence": 0.999,
+  "needs_human_review": false,
+  "explanation": "Sinistre 'glass' du 2026-11-17 couvert (G-04). Montant retenu 1200 EUR, plafonne a 1000 EUR (I-02), moins la franchise de 0 EUR (I-01) = 1000 EUR.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : non (score 0.00, statut consistent)",
+    "Q4b declaration tardive : non - 1 jour(s) ouvre(s), limite 5",
+    "Q5 preuve cle peu fiable : non",
+    "Decision : couvert, min(devis 1200, reclame 1200) = 1200 ; plafond 1000 ; franchise 0 = 1000 EUR"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "G-04",
+      "condition": "garantie 'glass' souscrite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "presente dans la police",
+      "found_by_search": true
+    },
+    {
+      "clause": "V-01",
+      "condition": "sinistre dans la periode de validite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-policy-period"
+      ],
+      "detail": "2026-11-17 dans [2026-01-01, 2026-12-31]",
+      "found_by_search": true
+    },
+    {
+      "clause": "F-01",
+      "condition": "pas de contradiction importante entre les pieces",
+      "result": true,
+      "evidence": [],
+      "detail": "score 0.00, statut consistent",
+      "found_by_search": false
+    },
+    {
+      "clause": "O-01",
+      "condition": "declaration dans les 5 jours ouvres",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-form-declared-at"
+      ],
+      "detail": "1 jour(s) ouvre(s)",
+      "found_by_search": true
+    },
+    {
+      "clause": "I-02",
+      "condition": "montant dans le plafond 'glass' (1000 EUR)",
+      "result": false,
+      "evidence": [
+        "ev-pdf-estimate-amount",
+        "ev-policy-ceilings"
+      ],
+      "detail": "1200 ramene a 1000",
+      "found_by_search": true
+    },
+    {
+      "clause": "I-01",
+      "condition": "franchise deduite (garantie 'glass')",
+      "result": true,
+      "evidence": [
+        "ev-policy-deductible"
+      ],
+      "detail": "0 EUR",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-EXT-X08",
+  "policy_id": "POL-EXT-TP-02",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "glass",
+    "description": "Un gravillon projete par un camion a fissure le pare-brise sur l'autoroute."
+  },
+  "estimated_amount_eur": 1200,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X08-damage-front-bumper.svg",
+    "files/X08-devis.txt"
+  ],
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "eligible_amount_eur": 1000,
+    "clauses": [
+      "G-04",
+      "I-02",
+      "I-01"
+    ],
+    "what": "plafond glace 1000, franchise glace 0"
+  }
+}

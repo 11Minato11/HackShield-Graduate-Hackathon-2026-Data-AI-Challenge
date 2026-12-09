@@ -105,7 +105,14 @@ class Policy(BaseModel):
     effective_to: date | None = None
     coverage: list[str] = []
     deductible_eur: float | None = None
-    source: Literal["policies.json", "embedded"] = "policies.json"
+    source: Literal["policies.json", "policies-extended.json", "embedded"] = "policies.json"
+    # extended (realistic) policies only; empty for the official ones
+    contract: str = "base"                     # which clause set applies: "base" or "extended"
+    formula: str | None = None                 # tiers / tiers_plus / tous_risques
+    deductibles: dict[str, float] = {}         # deductible per coverage
+    ceilings: dict[str, float] = {}            # ceiling per coverage
+    vehicle: dict[str, Any] = {}               # model, value_eur, first_registration
+    options: list[str] = []
 
 
 class Claim(BaseModel):
@@ -120,6 +127,7 @@ class Claim(BaseModel):
     claimed_amount_eur: float | None = None
     location: str | None = None
     declared_at: str | None = None
+    police_report: bool | None = None          # complaint filed (theft / vandalism), extended contract
     reported_by: str | None = None
     attachments: list[Attachment] = []
     embedded_policy: Policy | None = None
@@ -188,10 +196,22 @@ class EvidenceStore(BaseModel):
 # --------------------------------------------------------------------------- contract
 
 class Clause(BaseModel):
-    clause_id: str                 # C-01
+    clause_id: str                 # C-01, G-01...
     title: str
     text: str
+    chapter: str | None = None
+    rules: list[dict[str, Any]] = []   # machine-readable "if ... then ..." used by the arbiter (role + parameters)
     retrieval_score: float | None = None
+
+
+class ClauseCheck(BaseModel):
+    """One contract condition checked by the arbiter."""
+    clause: str
+    condition: str
+    result: bool                   # True = condition met (in the customer's favour or rule satisfied)
+    evidence: list[str] = []
+    detail: str = ""
+    found_by_search: bool | None = None
 
 
 # --------------------------------------------------------------------------- output
@@ -209,5 +229,7 @@ class Decision(BaseModel):
     needs_human_review: bool
     explanation: str
     decision_path: list[str] = []          # which questions Q1..Q5 were asked, and their answers
+    clause_checks: list[ClauseCheck] = []  # each contract condition checked, with its evidence
+    contract: str = "base"
 
     model_config = ConfigDict(use_enum_values=True)

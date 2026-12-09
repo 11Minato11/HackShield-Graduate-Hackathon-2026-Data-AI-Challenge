@@ -54,10 +54,11 @@ python -m vericlaim.run --file chemin/claim.json
 
 streamlit run app/Accueil.py               # application : client / gestionnaire / évaluation
 
-pytest -q                                  # 29 tests
+pytest -q                                  # 82 tests
 
 python eval/generate_cases.py              # 66 dossiers perturbés à réponse connue (dev/test)
 python eval/evaluate.py                    # -> results/metrics.json, results/eval_cases.csv
+python eval/extended_eval.py                # contrat étendu : 24 dossiers -> results/metrics_extended.json
 ```
 
 Sorties par dossier : `results/<claim_id>/evidence-store.json` (conforme à
@@ -102,13 +103,29 @@ test 50 %**. Les poids et seuils se règlent sur dev uniquement.
   dev (F1 0,29), les autres étant rattrapés par la règle « contradiction forte ». Les deux signaux forts ont été
   portés à 0,50 : le score seul atteint désormais F1 = 1,00 sur dev, et le seuil de 0,5 est le meilleur du balayage
   (0,35 à 0,50 équivalents). Le jeu de test n'a pas été utilisé pour ce réglage et ses résultats sont inchangés.
-- **Exploitation** : latence moyenne **40 ms**, p95 **45 ms** par dossier (CPU), démarrage à froid ~16 s
+- **Exploitation** : latence moyenne **42 ms**, p95 **58 ms** par dossier (CPU), démarrage à froid ~16 s
   (chargement des modèles), aucun agent en échec, **0 € par dossier** (tout est local, aucun appel d'API).
 - **Comportement dégradé** (CLM-SYN-001) : sans photo ou sans devis → revue humaine (C-03) ; sans modèle de
   description → décision inchangée (le type déclaré fait foi, seul le contrôle croisé est perdu).
 - **Encodeur de description** (validation, 164 ex.) : F1 event_type 0,96, zone 0,99, gravité 0,85, vague 0,99
   ([comparaison MiniLM / XLM-R](results/description_encoder/comparison.md)).
 - 6 cas `photo_no_damage` attendent le modèle vision et sont rapportés à part.
+
+### Contrat étendu : simulation réaliste ([results/metrics_extended.json](results/metrics_extended.json))
+
+Pour simuler un vrai contrat auto, l'équipe a écrit un **contrat fictif de 24 clauses** et **8 polices**
+réalistes ([data/extended/](data/extended/README.md)) : formules tiers / tiers+ / tous risques, franchise **par
+garantie**, plafonds, vétusté selon l'âge du véhicule, option valeur à neuf, dépôt de plainte obligatoire pour un
+vol ou un vandalisme, délai de déclaration (5 jours ouvrés, 2 pour un vol). Le contrat fourni n'est pas modifié :
+les dossiers officiels restent jugés avec lui, avec des résultats identiques.
+
+| n | Exactitude décision | Exactitude routage | Montant exact | Clauses attendues citées | Citations invalides | Rappel@6 recherche |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 24 | 100 % | 100 % | 100 % | 100 % | 0 | 1,00 |
+
+Exemple (`CLM-EXT-X03`, vieux véhicule) : `min(devis 2900, réclamé 2900) = 2900 ; plafond 2500 (I-02) ;
+vétusté 30 % −750 (I-03) ; franchise −300 (I-01) = 1450 EUR`. Ces 24 dossiers ont été écrits en même temps que
+les règles : ils vérifient que chaque clause est appliquée comme prévu, pas une performance en conditions réelles.
 
 ## 5. Architecture
 
@@ -131,11 +148,18 @@ Dossier ─► Validation ─► ┌ Agent formulaire (lecture directe) ──�
 | Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) | **à brancher** (voir [training/vision/README.md](training/vision/README.md)) | oui |
 | Cohérence | [consistency.py](vericlaim/nodes/consistency.py) | règles R1–R7 | non |
 | Risque | [fraud.py](vericlaim/nodes/fraud.py) | signaux pondérés explicables | non |
-| RAG | [contract_rag.py](vericlaim/nodes/contract_rag.py) | BM25 + MiniLM, confirmation par règle | oui (pré-entraîné) |
-| Arbitre | [arbiter.py](vericlaim/nodes/arbiter.py) | `arbitrate(store, clauses)`, questions Q1→Q5 | non |
+| Recherche de clauses | [contract_rag.py](vericlaim/nodes/contract_rag.py) | BM25 + MiniLM ; requête construite à partir des preuves | oui (pré-entraîné) |
+| Arbitre | [arbiter.py](vericlaim/nodes/arbiter.py) | `arbitrate(store, clauses)`, questions Q1→Q5 ; applique les **règles** des clauses par rôle, sans aucun numéro de clause en dur | non |
 | Lettre | [letter.py](vericlaim/nodes/letter.py) | template ; SLM local optionnel validé | optionnel |
 | Orchestration | [graph.py](vericlaim/graph.py) | graphe fixe, agents en parallèle, trace par nœud | non |
 | Application | [app/](app/) | Streamlit : client (vérification en direct), gestionnaire, évaluation | non |
+
+**Clauses = texte + règle.** Chaque clause porte une règle lisible par la machine : un rôle (`coverage`,
+`exclusion`, `period`, `evidence`, `complaint_required`, `late_declaration`, `fraud_review`, `deductible`,
+`ceiling`, `depreciation`), ses paramètres et la phrase « si … alors … ». L'arbitre demande au contrat « quelle
+clause joue ce rôle ? » : le même code applique le contrat officiel (C-01 à C-05) et le contrat étendu. Chaque
+condition vérifiée est enregistrée dans `decision.clause_checks` (clause, condition, résultat, preuves, et si la
+recherche de clauses l'avait aussi retrouvée) et affichée dans l'onglet **Contrat appliqué** de l'espace gestionnaire.
 
 **Déterministe** : validation, regex, comparaisons, score, décision, montant, vérification des citations.
 **Probabiliste** : encodeur de description, embeddings du RAG, vision (à venir), SLM optionnel.
@@ -147,6 +171,8 @@ Dossier ─► Validation ─► ┌ Agent formulaire (lecture directe) ──�
 | `data/synthetic-dataset/`, `data/sample-claim/` | kit fourni (synthétique) | dossiers, polices, contrat, corrigés |
 | `training/descriptions/*.psv` | rédigées par l'équipe (664 phrases FR/EN, étiquettes fixées) + 141 copies sans accents | fine-tuning de l'encodeur |
 | `data/generated/cases/` | `eval/generate_cases.py` (perturbations à réponse connue) | évaluation dev / test |
+| `data/extended/` | rédigé par l'équipe (fictif) : 24 clauses, 8 polices | simulation d'un contrat réaliste |
+| `demo/` | rédigé par l'équipe : 13 scénarios et leurs fichiers | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
 | VehiDE (Kaggle, Apache 2.0) | téléchargement local, **jamais poussé** | vision (à venir) |
 
 Aucune donnée personnelle réelle. Les descriptions officielles ne sont jamais utilisées pour l'entraînement
@@ -154,7 +180,7 @@ Aucune donnée personnelle réelle. Les descriptions officielles ne sont jamais 
 
 ## 7. Modifications apportées au kit de départ
 
-Ajouts : `vericlaim/` (pipeline), `app/`, `training/`, `eval/`, `tests/`, `results/`, `requirements.txt`,
+Ajouts : `vericlaim/` (pipeline), `app/`, `training/`, `eval/`, `tests/`, `results/`, `demo/`, `data/extended/`, `requirements.txt`,
 `PLAN_HACKATHON.md`. `README.md` d'origine renommé en `CHALLENGE.md`. `.gitignore` complété (`models/`, images
 VehiDE, saisies du portail). Données fournies non modifiées.
 

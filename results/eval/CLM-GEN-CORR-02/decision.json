@@ -15,5 +15,18 @@
   "explanation": "Dossier incomplet (piece manquante : estimate; piece illisible : CLM-GEN-CORR-02-estimate.pdf). Une piece manquante ne prouve pas une fraude : le dossier est transmis a un gestionnaire (C-03).",
   "decision_path": [
     "Q1 piece manquante ou illisible : oui - piece manquante : estimate; piece illisible : CLM-GEN-CORR-02-estimate.pdf"
-  ]
+  ],
+  "clause_checks": [
+    {
+      "clause": "C-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": false,
+      "evidence": [
+        "ev-form-attachments"
+      ],
+      "detail": "piece manquante : estimate; piece illisible : CLM-GEN-CORR-02-estimate.pdf",
+      "found_by_search": true
+    }
+  ],
+  "contract": "base"
 }

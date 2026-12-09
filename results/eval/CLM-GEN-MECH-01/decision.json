@@ -17,5 +17,29 @@
   "decision_path": [
     "Q1 piece manquante ou illisible : non",
     "Q2 exclusion : oui - panne mecanique sans collision"
-  ]
+  ],
+  "clause_checks": [
+    {
+      "clause": "C-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "C-02",
+      "condition": "evenement 'mechanical_failure' non exclu",
+      "result": false,
+      "evidence": [
+        "ev-form-incident-type"
+      ],
+      "detail": "'mechanical_failure' est exclu",
+      "found_by_search": true
+    }
+  ],
+  "contract": "base"
 }

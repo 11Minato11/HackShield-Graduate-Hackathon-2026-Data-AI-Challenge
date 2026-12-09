@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-EXT-X11",
+  "policy_id": "POL-EXT-TR-01",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "theft",
+    "description": "Pendant la nuit, des voleurs ont force la serrure de la portiere avant gauche et ont vole l'autoradio.",
+    "police_report": false
+  },
+  "estimated_amount_eur": 1600,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X11-damage-left-side.svg",
+    "files/X11-devis.txt"
+  ],
+  "expected": {
+    "decision": "undetermined",
+    "route": "human_review",
+    "eligible_amount_eur": null,
+    "clauses": [
+      "O-02"
+    ],
+    "what": "vol sans depot de plainte : piece manquante"
+  }
+}

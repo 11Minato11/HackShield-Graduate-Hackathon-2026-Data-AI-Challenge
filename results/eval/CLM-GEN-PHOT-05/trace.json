@@ -1,16 +1,16 @@
 {
   "claim_id": "CLM-GEN-PHOT-05",
-  "total_ms": 38.7,
+  "total_ms": 41.4,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.6,
+      "ms": 0.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "form_agent",
-      "ms": 0.1,
+      "ms": 0.2,
       "status": "ok",
       "error": null
     },
@@ -22,19 +22,19 @@
     },
     {
       "node": "vision_agent",
-      "ms": 0.8,
+      "ms": 1.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 18.9,
+      "ms": 20.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 19.9,
+      "ms": 21.7,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 17.8,
+      "ms": 18.7,
       "status": "ok",
       "error": null
     },

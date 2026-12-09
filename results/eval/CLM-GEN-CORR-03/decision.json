@@ -16,5 +16,19 @@
   "explanation": "Dossier incomplet (piece manquante : photo; piece illisible : CLM-GEN-CORR-03-photo.png). Une piece manquante ne prouve pas une fraude : le dossier est transmis a un gestionnaire (C-03).",
   "decision_path": [
     "Q1 piece manquante ou illisible : oui - piece manquante : photo; piece illisible : CLM-GEN-CORR-03-photo.png"
-  ]
+  ],
+  "clause_checks": [
+    {
+      "clause": "C-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": false,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "piece manquante : photo; piece illisible : CLM-GEN-CORR-03-photo.png",
+      "found_by_search": true
+    }
+  ],
+  "contract": "base"
 }

@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-EXT-X22",
+  "policy_id": "POL-EXT-TR-01",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "collision",
+    "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees."
+  },
+  "estimated_amount_eur": 5200,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X22-damage-left-side.svg",
+    "files/X22-devis.txt"
+  ],
+  "expected": {
+    "decision": "undetermined",
+    "route": "fraud_review",
+    "eligible_amount_eur": null,
+    "clauses": [
+      "F-01"
+    ],
+    "what": "montant reclame gonfle"
+  }
+}

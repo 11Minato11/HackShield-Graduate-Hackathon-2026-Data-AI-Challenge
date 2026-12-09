@@ -1,0 +1,15 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-EXT-X23.
+Statut de votre dossier : en cours d'examen (examen approfondi par un enqueteur).
+
+Votre dossier necessite des verifications complementaires avant toute decision. Cette etape est habituelle et ne prejuge pas de la suite donnee a votre demande.
+
+Elements pris en compte :
+- La date du sinistre declaree est le 2026-11-17. [ev-form-incident-date]
+- Le devis est date du 2026-11-10. [ev-pdf-estimate-date]
+- Article G-01 de vos conditions generales.
+- Article F-01 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

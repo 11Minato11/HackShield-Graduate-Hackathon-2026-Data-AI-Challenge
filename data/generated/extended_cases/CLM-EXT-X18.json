@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-EXT-X18",
+  "policy_id": "POL-EXT-TR-01",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "mechanical_failure",
+    "description": "Sur l'autoroute le moteur a fait un bruit metallique puis la voiture a perdu toute puissance. Le garagiste dit que la boite de vitesses est cassee."
+  },
+  "estimated_amount_eur": 3100,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X18-devis.txt"
+  ],
+  "expected": {
+    "decision": "not_covered",
+    "route": "automatic",
+    "eligible_amount_eur": 0,
+    "clauses": [
+      "E-01"
+    ],
+    "what": "panne : exclusion E-01"
+  }
+}

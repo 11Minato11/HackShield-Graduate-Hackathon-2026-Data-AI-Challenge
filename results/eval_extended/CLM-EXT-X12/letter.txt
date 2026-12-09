@@ -1,0 +1,14 @@
+Madame, Monsieur,
+
+Nous avons examine votre declaration de sinistre CLM-EXT-X12.
+Statut de votre dossier : en cours d'examen (examen par un gestionnaire).
+
+Un gestionnaire va reprendre votre dossier. Il pourra vous demander une piece complementaire.
+
+Elements pris en compte :
+- La date du sinistre declaree est le 2026-11-17. [ev-form-incident-date]
+- Le sinistre a ete declare le 2026-11-23. [ev-form-declared-at]
+- Article O-01 de vos conditions generales.
+
+Nous restons a votre disposition.
+Le service sinistres

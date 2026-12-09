@@ -1,0 +1,45 @@
+{
+  "claim_id": "CLM-EXT-X18",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "E-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "Panne mecanique sans collision : exclue de la garantie dommages collision (E-01). Aucune indemnite n'est due.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion : oui - panne mecanique sans collision"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "E-01",
+      "condition": "evenement 'mechanical_failure' non exclu",
+      "result": false,
+      "evidence": [
+        "ev-form-incident-type"
+      ],
+      "detail": "'mechanical_failure' est exclu",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

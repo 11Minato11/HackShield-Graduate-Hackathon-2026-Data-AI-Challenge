@@ -1,0 +1,73 @@
+{
+  "claim_id": "CLM-EXT-X22",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.5,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "Signal de risque 'amount_mismatch' (+0.50) : Montant reclame 5200 EUR contre 1850 EUR au devis (ecart 181%)."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-amount",
+    "ev-pdf-estimate-amount",
+    "G-01",
+    "F-01"
+  ],
+  "confidence": 0.995,
+  "needs_human_review": true,
+  "explanation": "Contradictions importantes entre les pieces (score de risque 0.50). Le dossier est transmis a un enqueteur ; un signal de risque n'est pas une preuve de fraude (F-01). R1: Montant reclame 5200 EUR contre 1850 EUR au devis (ecart 181%).",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : oui - score 0.50, statut inconsistent"
+  ],
+  "clause_checks": [
+    {
+      "clause": "O-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": true,
+      "evidence": [
+        "ev-form-attachments",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "completes",
+      "found_by_search": false
+    },
+    {
+      "clause": "G-01",
+      "condition": "garantie 'collision_damage' souscrite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "detail": "presente dans la police",
+      "found_by_search": true
+    },
+    {
+      "clause": "V-01",
+      "condition": "sinistre dans la periode de validite",
+      "result": true,
+      "evidence": [
+        "ev-form-incident-date",
+        "ev-policy-period"
+      ],
+      "detail": "2026-11-17 dans [2026-01-01, 2026-12-31]",
+      "found_by_search": true
+    },
+    {
+      "clause": "F-01",
+      "condition": "pas de contradiction importante entre les pieces",
+      "result": false,
+      "evidence": [
+        "ev-form-amount",
+        "ev-pdf-estimate-amount"
+      ],
+      "detail": "score 0.50, statut inconsistent",
+      "found_by_search": true
+    }
+  ],
+  "contract": "extended"
+}

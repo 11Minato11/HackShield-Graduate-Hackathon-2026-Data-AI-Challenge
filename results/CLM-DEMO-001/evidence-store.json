@@ -44,6 +44,16 @@
       }
     },
     {
+      "evidence_id": "ev-form-declared-at",
+      "source_type": "form",
+      "source_ref": "claim.json#CLM-DEMO-001/declared_at",
+      "claim": "Le sinistre a ete declare le 2026-11-18.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_at": "2026-11-18"
+      }
+    },
+    {
       "evidence_id": "ev-policy-period",
       "source_type": "contract",
       "source_ref": "claim.json#CLM-DEMO-001/policy",
@@ -64,7 +74,9 @@
         "coverage": [
           "collision_damage"
         ],
-        "product": null
+        "product": null,
+        "contract": "base",
+        "formula": null
       }
     },
     {
@@ -74,7 +86,8 @@
       "claim": "La franchise de la police POL-SYN-001 est de 300 EUR.",
       "confidence": 0.95,
       "attributes": {
-        "deductible_eur": 300.0
+        "deductible_eur": 300.0,
+        "deductibles": {}
       }
     },
     {

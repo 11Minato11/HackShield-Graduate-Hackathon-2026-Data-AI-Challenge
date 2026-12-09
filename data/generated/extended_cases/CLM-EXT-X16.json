@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-EXT-X16",
+  "policy_id": "POL-EXT-TR-01",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "other",
+    "description": "Un violent orage de grele a cabosse le toit de la voiture garee devant chez moi."
+  },
+  "estimated_amount_eur": 2400,
+  "reported_by": "policyholder",
+  "attachments": [
+    "files/X16-damage-front-bumper.svg",
+    "files/X16-devis.txt"
+  ],
+  "expected": {
+    "decision": "covered",
+    "route": "automatic",
+    "eligible_amount_eur": 1780,
+    "clauses": [
+      "G-06",
+      "I-03",
+      "I-01"
+    ],
+    "what": "grele : 2400 - 10 % (240) - franchise climat 380 = 1780"
+  }
+}

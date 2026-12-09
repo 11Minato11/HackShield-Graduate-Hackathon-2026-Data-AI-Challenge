@@ -1,0 +1,103 @@
+{
+  "claim_id": "CLM-EXT-X24",
+  "total_ms": 38.1,
+  "nodes": [
+    {
+      "node": "validate",
+      "ms": 0.9,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "form_agent",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "doc_agent",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 0.8,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 15.5,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 16.6,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "fraud",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "contract_rag",
+      "ms": 20.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "arbiter",
+      "ms": 0.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "letter",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "rag_query": "dommages collision choc accident vehicule garantie pieces justificatives manquantes description photographies devis delai de declaration du sinistre jours ouvres periode de validite prise d'effet date d'echeance indemnite franchise deduite plafond de garantie vetuste age du vehicule",
+  "retrieved_clauses": [
+    {
+      "clause_id": "G-01",
+      "score": 0.7258
+    },
+    {
+      "clause_id": "I-02",
+      "score": 0.7018
+    },
+    {
+      "clause_id": "O-03",
+      "score": 0.7
+    },
+    {
+      "clause_id": "O-01",
+      "score": 0.6894
+    },
+    {
+      "clause_id": "V-01",
+      "score": 0.6879
+    },
+    {
+      "clause_id": "I-03",
+      "score": 0.6458
+    }
+  ],
+  "schema_errors": [],
+  "letter_generator": "template",
+  "letter_attempts": [],
+  "estimate_extractions": []
+}

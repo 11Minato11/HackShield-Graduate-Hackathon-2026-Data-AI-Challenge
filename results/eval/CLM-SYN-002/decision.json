@@ -17,5 +17,18 @@
   "explanation": "Dossier incomplet (piece manquante : estimate). Une piece manquante ne prouve pas une fraude : le dossier est transmis a un gestionnaire (C-03).",
   "decision_path": [
     "Q1 piece manquante ou illisible : oui - piece manquante : estimate"
-  ]
+  ],
+  "clause_checks": [
+    {
+      "clause": "C-03",
+      "condition": "pieces obligatoires fournies et lisibles",
+      "result": false,
+      "evidence": [
+        "ev-form-attachments"
+      ],
+      "detail": "piece manquante : estimate",
+      "found_by_search": true
+    }
+  ],
+  "contract": "base"
 }

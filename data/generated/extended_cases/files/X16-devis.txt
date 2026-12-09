@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-X16
+Vehicule: modele fictif
+Zone: toit
+Montant total TTC: 2400 EUR
+Date du devis: 2026-11-18

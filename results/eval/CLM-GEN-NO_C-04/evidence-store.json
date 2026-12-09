@@ -72,7 +72,9 @@
         "coverage": [
           "third_party_liability"
         ],
-        "product": "auto-basic"
+        "product": "auto-basic",
+        "contract": "base",
+        "formula": null
       }
     },
     {
@@ -82,7 +84,8 @@
       "claim": "La franchise de la police POL-SYN-AUTO-004 est de 0 EUR.",
       "confidence": 1.0,
       "attributes": {
-        "deductible_eur": 0.0
+        "deductible_eur": 0.0,
+        "deductibles": {}
       }
     },
     {
