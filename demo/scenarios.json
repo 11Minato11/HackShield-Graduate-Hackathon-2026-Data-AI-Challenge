@@ -14,9 +14,9 @@
       ],
       "estimate": "devis-propre.txt",
       "live_checks": [
-        "Date comprise dans la periode",
-        "Compris : collision, zone cote gauche",
-        "Devis lu : 1850 EUR"
+        "Date comprise dans la période",
+        "Compris : collision, zone côté gauche",
+        "Devis lu : 1850 €"
       ],
       "expected": {
         "decision": "covered",
@@ -37,7 +37,7 @@
       ],
       "estimate": "devis-propre.txt",
       "live_checks": [
-        "Le montant reclame (7400 EUR) differe du devis (1850 EUR)"
+        "Le montant réclamé (7400 €) diffère du devis (1850 €)"
       ],
       "expected": {
         "decision": "undetermined",
@@ -57,7 +57,7 @@
       ],
       "estimate": "devis-antidate.txt",
       "live_checks": [
-        "Devis lu : 1850 EUR, date 2026-11-10"
+        "Devis lu : 1850 €, daté du 2026-11-10"
       ],
       "expected": {
         "decision": "undetermined",
@@ -99,7 +99,7 @@
       "estimate": "devis-propre.txt",
       "live_checks": [
         "photo-corrompue.png : fichier illisible",
-        "Ajoutez au moins une photo"
+        "Ajoutez au moins une photo des dégâts"
       ],
       "expected": {
         "decision": "undetermined",
@@ -118,7 +118,7 @@
       "photos": [],
       "estimate": "devis-panne.txt",
       "live_checks": [
-        "Compris : panne mecanique"
+        "Compris : panne mécanique"
       ],
       "expected": {
         "decision": "not_covered",
@@ -140,7 +140,7 @@
       ],
       "estimate": "devis-panne.txt",
       "live_checks": [
-        "Votre recit evoque plutot : panne mecanique"
+        "Votre récit évoque plutôt : panne mécanique"
       ],
       "expected": {
         "decision": "undetermined",
@@ -160,7 +160,7 @@
       ],
       "estimate": "devis-propre.txt",
       "live_checks": [
-        "Date hors de la periode de votre contrat"
+        "Date hors de la période de votre contrat"
       ],
       "expected": {
         "decision": "not_covered",
@@ -181,8 +181,8 @@
       ],
       "estimate": "devis-propre.txt",
       "live_checks": [
-        "Votre recit semble incertain",
-        "Precisez la zone touchee"
+        "Votre récit semble incertain",
+        "Précisez la zone touchée"
       ],
       "expected": {
         "decision": "undetermined",
@@ -202,8 +202,8 @@
       ],
       "estimate": "devis-petit-montant.txt",
       "live_checks": [
-        "Devis lu : 240 EUR",
-        "Precisez la zone touchee"
+        "Devis lu : 240 €",
+        "Précisez la zone touchée"
       ],
       "expected": {
         "decision": "covered",

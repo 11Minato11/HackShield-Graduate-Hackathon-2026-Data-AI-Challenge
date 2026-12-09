@@ -8,8 +8,15 @@ import re
 
 import streamlit as st
 
-NAVY = "#14325C"
-BLUE = "#1D4E89"
+INK = "#0B1F3A"
+INDIGO = "#2B3A8C"
+TEAL = "#12B3A8"
+AMBER = "#F5A524"
+GREEN = "#1E9E6A"
+RED = "#E5484D"
+VIOLET = "#7B5CC4"
+BG = "#F4F6FB"
+NAVY, BLUE = INK, INDIGO  # kept for the other pages
 ROUTE = {
     "automatic": ("Automatique", "#1E8E5A", "#E8F6EE"),
     "human_review": ("Revue humaine", "#C26A12", "#FDF1E4"),
@@ -18,64 +25,170 @@ ROUTE = {
 DECISION = {
     "covered": ("Couvert", "#1E8E5A"),
     "not_covered": ("Non couvert", "#5B6474"),
-    "undetermined": ("Non determine", "#C26A12"),
+    "undetermined": ("Non déterminé", "#C26A12"),
 }
-RISK = {"low": ("Faible", "#1E8E5A"), "medium": ("Moyen", "#C26A12"), "high": ("Eleve", "#B83227"),
-        "unknown": ("Inconnu", "#5B6474")}
+RISK = {"low": ("Faible", "#1E8E5A"), "medium": ("Moyen", "#C26A12"), "high": ("Élevé", "#B83227"),
+        "unknown": ("Non évalué", "#5B6474")}
 
 CSS = f"""
 <style>
-.block-container {{padding-top: 1.6rem; max-width: 1250px;}}
-h1, h2, h3 {{color: {NAVY}; letter-spacing: -0.01em;}}
-[data-testid="stSidebar"] {{background: {NAVY};}}
-[data-testid="stSidebar"] * {{color: #E9EEF6 !important;}}
-.vc-hero {{background: linear-gradient(120deg, {NAVY} 0%, {BLUE} 100%); color: white; border-radius: 14px;
-          padding: 26px 30px; margin-bottom: 18px;}}
-.vc-hero h1 {{color: white; margin: 0 0 6px 0; font-size: 2rem;}}
-.vc-hero p {{color: #D8E3F2; margin: 0; font-size: 1.02rem;}}
-.vc-kpis {{display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 6px 0 14px;}}
-.vc-kpi {{background: white; border: 1px solid #E3E8F0; border-radius: 12px; padding: 14px 16px;
-         box-shadow: 0 1px 2px rgba(20,50,92,.05);}}
-.vc-kpi .v {{font-size: 1.65rem; font-weight: 700; color: {NAVY}; line-height: 1.1;}}
-.vc-kpi .l {{font-size: .82rem; color: #5B6474; margin-top: 4px;}}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+html, body, [class*="st-"], .stMarkdown, button, input, textarea, select {{
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif !important;}}
+[data-testid="stIconMaterial"], [data-testid="stExpanderIcon"], span[translate="no"], .material-symbols-rounded {{
+  font-family: 'Material Symbols Rounded' !important;}}
+header[data-testid="stHeader"] {{background: transparent;}}
+.stApp {{background:
+  radial-gradient(1100px 500px at 100% -10%, rgba(18,179,168,.10), transparent 60%),
+  radial-gradient(900px 500px at -10% 10%, rgba(43,58,140,.10), transparent 60%), {BG};}}
+.block-container {{padding-top: 3.4rem; max-width: 1280px;}}
+h1, h2, h3, h4, h5 {{color: {INK}; letter-spacing: -0.02em; font-weight: 800 !important;}}
+@keyframes vcUp {{from {{opacity: 0; transform: translateY(10px);}} to {{opacity: 1; transform: none;}}}}
+@keyframes vcPop {{0% {{transform: scale(.4); opacity: 0;}} 70% {{transform: scale(1.12);}} 100% {{transform: scale(1); opacity: 1;}}}}
+
+/* sidebar */
+[data-testid="stSidebar"] {{background: linear-gradient(185deg, {INK} 0%, #14275E 60%, #0F3B57 100%);}}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *, [data-testid="stSidebarNav"] *,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{color: #E6ECF7 !important;}}
+[data-testid="stSidebarNav"] a[aria-current="page"] {{background: linear-gradient(90deg, rgba(18,179,168,.35), rgba(18,179,168,.05)) !important;
+  border-left: 3px solid {TEAL};}}
+[data-testid="stSidebar"] button {{background: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.28) !important;}}
+[data-testid="stSidebar"] button:hover {{background: rgba(18,179,168,.35) !important; border-color: {TEAL} !important;}}
+[data-testid="stSidebar"] button * {{color: white !important;}}
+.vc-brand {{display: flex; align-items: center; gap: 12px; margin: 4px 0 2px;}}
+.vc-brand .name {{font-size: 1.35rem; font-weight: 800; color: white !important; letter-spacing: -0.02em;}}
+.vc-brand .name span {{color: {TEAL} !important;}}
+.vc-brand .tag {{font-size: .76rem; color: #A9B8D3 !important;}}
+
+/* hero */
+.vc-hero {{position: relative; overflow: hidden; border-radius: 22px; padding: 30px 34px; margin-bottom: 20px;
+  background: linear-gradient(120deg, {INK} 0%, {INDIGO} 52%, #0E8C87 100%); color: white;
+  box-shadow: 0 18px 40px -18px rgba(11,31,58,.55); animation: vcUp .45s ease-out;}}
+.vc-hero::before {{content: ""; position: absolute; width: 380px; height: 380px; right: -90px; top: -160px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(245,165,36,.35), transparent 65%);}}
+.vc-hero::after {{content: ""; position: absolute; width: 300px; height: 300px; left: 35%; bottom: -200px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(18,179,168,.45), transparent 65%);}}
+.vc-hero .in {{position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px;}}
+.vc-hero .eyebrow {{display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;}}
+.vc-hero h1 {{color: white !important; margin: 0 0 8px; font-size: 2.3rem; line-height: 1.1;}}
+.vc-hero p {{color: #DCE6F5; margin: 0; font-size: 1.02rem; max-width: 720px;}}
+.vc-hero svg {{flex-shrink: 0; filter: drop-shadow(0 10px 20px rgba(0,0,0,.25));}}
+
+/* cards: bordered containers */
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]),
+div[data-testid="stVerticalBlock"][class*="border"] {{
+  background: rgba(255,255,255,.92); border: 1px solid #E4E9F2 !important; border-radius: 18px !important;
+  box-shadow: 0 1px 2px rgba(11,31,58,.04), 0 12px 28px -16px rgba(11,31,58,.18); animation: vcUp .4s ease-out;}}
+.vc-sec {{display: flex; align-items: center; gap: 12px; margin: 2px 0 10px;}}
+.vc-sec .n {{width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 800; background: linear-gradient(135deg, {INDIGO}, {TEAL}); box-shadow: 0 6px 14px -6px {TEAL};}}
+.vc-sec b {{display: block; color: {INK}; font-size: 1.05rem;}}
+.vc-sec small {{color: #7A859A; font-size: .8rem;}}
+
+/* inputs and buttons */
+div[data-baseweb="input"], div[data-baseweb="select"] > div, div[data-baseweb="textarea"], .stDateInput div[data-baseweb="input"] {{
+  background: #F6F8FC !important; border-color: #E1E7F1 !important; border-radius: 12px !important;}}
+[data-testid="stFileUploaderDropzone"] {{background: linear-gradient(180deg, #F7FAFF, #F1F6FD) !important;
+  border: 1.5px dashed #B9C7E0 !important; border-radius: 14px !important;}}
+button[kind="primary"], [data-testid="stBaseButton-primary"] {{
+  background: linear-gradient(120deg, {INDIGO} 0%, {TEAL} 100%) !important; border: 0 !important; border-radius: 12px !important;
+  box-shadow: 0 10px 22px -10px {TEAL}; transition: transform .15s, box-shadow .15s; font-weight: 700 !important;}}
+button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover {{transform: translateY(-1px);
+  box-shadow: 0 14px 26px -10px {TEAL};}}
+[data-testid="stProgress"] div[role="progressbar"] > div > div {{background: linear-gradient(90deg, {INDIGO}, {TEAL}, {AMBER}) !important;}}
+
+/* kpis, badges, banner */
+.vc-kpis {{display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 6px 0 16px;}}
+.vc-kpi {{position: relative; overflow: hidden; background: white; border: 1px solid #E4E9F2; border-radius: 16px; padding: 16px 18px;
+  box-shadow: 0 10px 24px -18px rgba(11,31,58,.35); animation: vcUp .4s ease-out;}}
+.vc-kpi::before {{content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient({TEAL}, {INDIGO});}}
+.vc-kpi .v {{font-size: 1.75rem; font-weight: 800; color: {INK}; line-height: 1.1;}}
+.vc-kpi .l {{font-size: .82rem; color: #5B6474; margin-top: 4px; font-weight: 600;}}
 .vc-kpi .s {{font-size: .75rem; color: #8A93A3;}}
-.vc-badge {{display: inline-block; padding: 3px 11px; border-radius: 999px; font-weight: 600; font-size: .82rem;}}
-.vc-banner {{border-radius: 12px; padding: 18px 22px; margin: 8px 0 14px; display: flex; gap: 18px;
-            align-items: center; flex-wrap: wrap;}}
-.vc-banner .t {{font-size: 1.35rem; font-weight: 700;}}
+.vc-badge {{display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: .8rem;}}
+.vc-banner {{border-radius: 18px; padding: 18px 22px; margin: 8px 0 14px; display: flex; gap: 16px;
+  align-items: center; flex-wrap: wrap; box-shadow: 0 12px 26px -18px rgba(11,31,58,.35); animation: vcUp .35s ease-out;}}
+.vc-banner .t {{font-size: 1.35rem; font-weight: 800;}}
 .vc-banner .m {{color: #3A4354; font-size: .95rem;}}
+
+/* pipeline, decision path */
 .vc-flow {{display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px;}}
-.vc-step {{flex: 1; min-width: 118px; background: white; border: 1px solid #E3E8F0; border-radius: 10px;
-          padding: 10px 10px; text-align: center; font-size: .8rem; color: #3A4354;}}
-.vc-step b {{display: block; color: {NAVY}; font-size: .86rem; margin-bottom: 2px;}}
-.vc-step.ai {{border-top: 3px solid #7B5CC4;}}
-.vc-step.rule {{border-top: 3px solid {BLUE};}}
+.vc-step {{flex: 1; min-width: 118px; background: white; border: 1px solid #E4E9F2; border-radius: 14px;
+  padding: 11px 10px; text-align: center; font-size: .78rem; color: #4A5468; box-shadow: 0 8px 18px -16px rgba(11,31,58,.4);}}
+.vc-step b {{display: block; color: {INK}; font-size: .88rem; margin-bottom: 2px;}}
+.vc-step.ai {{border-top: 3px solid {VIOLET}; background: linear-gradient(180deg, #F6F2FE, white 45%);}}
+.vc-step.rule {{border-top: 3px solid {TEAL}; background: linear-gradient(180deg, #EEFAF9, white 45%);}}
 .vc-arrow {{align-self: center; color: #9AA4B5; font-weight: 700;}}
 .vc-q {{display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0;}}
-.vc-q div {{flex: 1; min-width: 150px; border-radius: 10px; padding: 9px 11px; font-size: .8rem; border: 1px solid #E3E8F0;}}
-.vc-q .ok {{background: #F3F8F5; color: #2E5E45;}}
-.vc-q .hit {{background: #FBEAE8; border-color: #E9B6B0; color: #7A221A; font-weight: 600;}}
+.vc-q div {{flex: 1; min-width: 150px; border-radius: 12px; padding: 10px 12px; font-size: .8rem; border: 1px solid #E4E9F2;}}
+.vc-q .ok {{background: #F1FAF6; color: #2E5E45;}}
+.vc-q .hit {{background: #FDECEC; border-color: #F2B8B8; color: #8A1F1F; font-weight: 600;}}
 .vc-q .skip {{background: #F6F7F9; color: #9AA4B5;}}
-.vc-q .end {{background: #E8F6EE; border-color: #A9D9BF; color: #1E6B45; font-weight: 600;}}
+.vc-q .end {{background: linear-gradient(135deg, #E6F8F6, #EEF0FB); border-color: #A9DDD8; color: {INK}; font-weight: 700;}}
 .vc-q b {{display: block; font-size: .9rem;}}
-.vc-ev {{border: 1px solid #E3E8F0; border-left: 4px solid {BLUE}; border-radius: 10px; padding: 10px 14px;
-        margin-bottom: 8px; background: white;}}
-.vc-ev .id {{font-family: ui-monospace, Consolas, monospace; font-size: .78rem; color: {BLUE};}}
+
+/* evidence, clauses, signals */
+.vc-ev {{border: 1px solid #E4E9F2; border-left: 4px solid {TEAL}; border-radius: 12px; padding: 10px 14px;
+  margin-bottom: 8px; background: white;}}
+.vc-ev .id {{font-family: ui-monospace, Consolas, monospace; font-size: .78rem; color: #0E8C87;}}
 .vc-ev .c {{font-size: .92rem; color: #1B2433; margin: 2px 0;}}
 .vc-ev .meta {{font-size: .75rem; color: #8A93A3;}}
-.vc-ev.clause {{border-left-color: #7B5CC4;}}
-.vc-ev.clause .id {{color: #7B5CC4;}}
+.vc-ev.clause {{border-left-color: {VIOLET};}}
+.vc-ev.clause .id {{color: {VIOLET};}}
 .vc-bar {{margin: 7px 0;}}
 .vc-bar .lbl {{display: flex; justify-content: space-between; font-size: .82rem; color: #3A4354;}}
 .vc-bar .track {{background: #EEF1F6; border-radius: 6px; height: 9px; margin-top: 3px;}}
 .vc-bar .fill {{height: 9px; border-radius: 6px;}}
-.vc-check {{display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 9px;
-           margin-bottom: 6px; font-size: .88rem;}}
-.vc-check.ok {{background: #F0F8F3;}} .vc-check.warn {{background: #FDF4E7;}}
-.vc-check.err {{background: #FBEAE8;}} .vc-check.info {{background: #EEF3FA;}}
-.vc-letter {{background: #FFFDF8; border: 1px solid #ECE4D3; border-radius: 10px; padding: 18px 22px;
-            font-family: Georgia, serif; font-size: .93rem; white-space: pre-wrap; color: #2B2B2B;}}
+
+/* live checks */
+.vc-check {{display: flex; gap: 11px; align-items: flex-start; padding: 9px 12px; border-radius: 12px;
+  margin-bottom: 7px; font-size: .87rem; background: white; border: 1px solid #E8EDF5; animation: vcUp .3s ease-out;}}
+.vc-check b {{flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: .75rem; color: white;}}
+.vc-check.ok b {{background: {GREEN};}} .vc-check.warn b {{background: {AMBER};}}
+.vc-check.err b {{background: {RED};}} .vc-check.info b {{background: #6C8EBF;}}
+.vc-check.warn {{background: #FFF9EE; border-color: #F7DFB0;}} .vc-check.err {{background: #FFF3F3; border-color: #F5C6C6;}}
+.vc-letter {{background: #FFFDF8; border: 1px solid #ECE4D3; border-radius: 14px; padding: 20px 24px;
+  font-family: Georgia, serif !important; font-size: .93rem; white-space: pre-wrap; color: #2B2B2B;}}
 .vc-muted {{color: #8A93A3; font-size: .8rem;}}
+
+/* form stepper, checklist */
+.vc-steps {{display: flex; gap: 10px; margin: 0 0 18px;}}
+.vc-steps div {{flex: 1; padding: 11px 14px; font-size: .86rem; font-weight: 600; color: #7A859A; background: white;
+  border: 1px solid #E4E9F2; border-radius: 14px; display: flex; align-items: center;
+  box-shadow: 0 8px 18px -16px rgba(11,31,58,.4); transition: all .25s;}}
+.vc-steps .n {{display: inline-flex; width: 26px; height: 26px; border-radius: 50%; align-items: center;
+  justify-content: center; font-size: .78rem; font-weight: 800; margin-right: 10px; background: #EEF1F6; color: #5B6474;}}
+.vc-steps .done {{color: #106B5E; background: linear-gradient(135deg, #E9F9F6, #FFFFFF); border-color: #B5E6DF;}}
+.vc-steps .done .n {{background: linear-gradient(135deg, {GREEN}, {TEAL}); color: white;}}
+.vc-steps .todo .n {{background: linear-gradient(135deg, {INDIGO}, #4C5FD5); color: white;}}
+.vc-list {{background: white; border: 1px solid #E4E9F2; border-radius: 16px; padding: 14px 16px; margin: 10px 0 12px;
+  box-shadow: 0 10px 24px -18px rgba(11,31,58,.35);}}
+.vc-list .ttl {{font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7A859A; margin-bottom: 4px;}}
+.vc-list .row {{display: flex; justify-content: space-between; font-size: .88rem; padding: 6px 0;
+  border-bottom: 1px dashed #EEF1F6;}}
+.vc-list .row:last-child {{border-bottom: 0;}}
+.vc-list .y {{color: {GREEN}; font-weight: 700;}} .vc-list .x {{color: #C27A0E; font-weight: 700;}}
+
+/* client result */
+.vc-result {{position: relative; overflow: hidden; border-radius: 22px; padding: 30px 34px; margin: 4px 0 18px;
+  display: flex; gap: 26px; align-items: center; animation: vcUp .45s ease-out;
+  box-shadow: 0 22px 44px -24px rgba(11,31,58,.45);}}
+.vc-result::after {{content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.7), transparent 70%);}}
+.vc-result .ico {{font-size: 2.2rem; width: 76px; height: 76px; border-radius: 50%; display: flex; position: relative; z-index: 1;
+  align-items: center; justify-content: center; color: white; flex-shrink: 0; animation: vcPop .6s ease-out;}}
+.vc-result > div:last-child {{position: relative; z-index: 1;}}
+.vc-result h2 {{margin: 0 0 6px; font-size: 1.6rem;}}
+.vc-result p {{margin: 0; color: #3A4354;}}
+.vc-result .amt {{font-size: 2.8rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #0F7A55, {TEAL}); -webkit-background-clip: text; background-clip: text; color: transparent !important;}}
+.vc-time {{display: flex; gap: 10px; margin: 0 0 16px;}}
+.vc-time div {{flex: 1; background: white; border: 1px solid #E4E9F2; border-top: 4px solid {GREEN}; border-radius: 12px;
+  padding: 10px 12px; font-size: .8rem; color: #5B6474;}}
+.vc-time div.wait {{border-top-color: {AMBER};}}
+.vc-time b {{display: block; font-size: .9rem; color: {INK};}}
 </style>
 """
 
@@ -84,16 +197,45 @@ def setup(title: str, icon: str = ":material/shield:") -> None:
     st.set_page_config(page_title=f"VeriClaim - {title}", page_icon=icon, layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
     with st.sidebar:
-        st.markdown("### VeriClaim")
-        st.caption("Sinistres auto : decisions explicables et tracables")
+        st.markdown(f'<div class="vc-brand">{LOGO}<div><div class="name">Veri<span>Claim</span></div>'
+                    '<div class="tag">Sinistres auto explicables</div></div></div>', unsafe_allow_html=True)
 
 
 def esc(text) -> str:
     return html.escape(str(text))
 
 
-def hero(title: str, subtitle: str) -> None:
-    st.markdown(f'<div class="vc-hero"><h1>{esc(title)}</h1><p>{esc(subtitle)}</p></div>', unsafe_allow_html=True)
+LOGO = ('<svg width="40" height="40" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#12B3A8"/><stop offset="1" stop-color="#4C5FD5"/></linearGradient></defs>'
+        '<path d="M20 3 34 8v10c0 9-6 16-14 19C12 34 6 27 6 18V8z" fill="url(#lg)"/>'
+        '<path d="m13 20 5 5 9-10" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" '
+        'stroke-linejoin="round"/></svg>')
+
+ART = ('<svg width="210" height="130" viewBox="0 0 210 130" aria-hidden="true">'
+       '<defs><linearGradient id="car" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/>'
+       '<stop offset="1" stop-color="#CFE3F7"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">'
+       '<stop offset="0" stop-color="#F5A524"/><stop offset="1" stop-color="#F07A3A"/></linearGradient></defs>'
+       '<ellipse cx="92" cy="112" rx="78" ry="8" fill="rgba(0,0,0,.18)"/>'
+       '<path d="M22 92c0-9 6-14 14-16l18-4 18-20c4-4 9-6 15-6h34c7 0 12 3 16 8l14 18 14 3c8 2 12 8 12 15v8'
+       'c0 4-3 6-6 6H28c-4 0-6-3-6-6z" fill="url(#car)"/>'
+       '<path d="M78 54c3-3 6-5 10-5h20v22H62zM114 49h14c5 0 8 2 11 6l11 16h-36z" fill="#2B3A8C" opacity=".55"/>'
+       '<circle cx="56" cy="104" r="13" fill="#0B1F3A"/><circle cx="56" cy="104" r="6" fill="#9FB3D1"/>'
+       '<circle cx="142" cy="104" r="13" fill="#0B1F3A"/><circle cx="142" cy="104" r="6" fill="#9FB3D1"/>'
+       '<path d="M176 8 200 17v17c0 15-10 26-24 31-14-5-24-16-24-31V17z" fill="url(#sh)"/>'
+       '<path d="m165 35 8 8 15-17" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" '
+       'stroke-linejoin="round"/></svg>')
+
+
+def hero(title: str, subtitle: str, eyebrow: str | None = None) -> None:
+    eb = f'<span class="eyebrow">{esc(eyebrow)}</span>' if eyebrow else ""
+    st.markdown(f'<div class="vc-hero"><div class="in"><div>{eb}<h1>{esc(title)}</h1><p>{esc(subtitle)}</p></div>'
+                f'{ART}</div></div>', unsafe_allow_html=True)
+
+
+def section(n: int | str, title: str, subtitle: str = "") -> None:
+    sub = f"<small>{esc(subtitle)}</small>" if subtitle else ""
+    st.markdown(f'<div class="vc-sec"><div class="n">{esc(n)}</div><div><b>{esc(title)}</b>{sub}</div></div>',
+                unsafe_allow_html=True)
 
 
 def kpis(items: list[tuple[str, str, str | None]]) -> None:
@@ -120,6 +262,8 @@ def decision_badge(decision: str) -> str:
 
 def risk_badge(risk: str, score: float) -> str:
     label, color = RISK[risk]
+    if risk == "unknown":
+        return badge(f"Risque non évalué (score {score:.2f})", color)
     return badge(f"Risque {label.lower()} - {score:.2f}", color)
 
 
@@ -131,16 +275,16 @@ def banner(d: dict) -> None:
         f'<div class="vc-banner" style="background:{bg};border:1px solid {color}40">'
         f'<div class="t" style="color:{color}">{esc(d["claim_id"])}</div>'
         f'{decision_badge(d["decision"])} {route_badge(d["route"])} {risk_badge(d["fraud_risk"], d["fraud_score"])}'
-        f'<div class="m">Montant eligible : <b>{amount}</b> &nbsp;|&nbsp; confiance {d["confidence"]:.2f}</div>'
+        f'<div class="m">Montant éligible : <b>{amount}</b> &nbsp;|&nbsp; confiance {d["confidence"]:.2f}</div>'
         "</div>", unsafe_allow_html=True)
 
 
 def pipeline(trace: list[dict] | None = None) -> None:
-    steps = [("Validation", "rule", "pieces, police"), ("Formulaire", "rule", "lecture directe"),
-             ("Description", "ai", "MiniLM 4 tetes"), ("Devis", "rule", "regex"),
-             ("Photos", "ai", "vision (a brancher)"), ("Coherence", "rule", "R1 a R7"),
-             ("Risque", "rule", "signaux ponderes"), ("Contrat", "ai", "RAG BM25 + embeddings"),
-             ("Arbitre", "rule", "Q1 a Q5, aveugle"), ("Lettre", "rule", "template / SLM")]
+    steps = [("Validation", "rule", "pièces, police"), ("Formulaire", "rule", "lecture directe"),
+             ("Description", "ai", "MiniLM 4 têtes"), ("Devis", "rule", "regex"),
+             ("Photos", "ai", "vision (à brancher)"), ("Cohérence", "rule", "R1 à R7"),
+             ("Risque", "rule", "signaux pondérés"), ("Contrat", "ai", "RAG BM25 + embeddings"),
+             ("Arbitre", "rule", "Q1 à Q5, aveugle"), ("Lettre", "rule", "template / SLM")]
     ms = {}
     for t in trace or []:
         ms[t["node"]] = t["ms"]
@@ -151,18 +295,18 @@ def pipeline(trace: list[dict] | None = None) -> None:
         timing = f'<div class="vc-muted">{ms[key]:.0f} ms</div>' if key in ms else ""
         parts.append(f'<div class="vc-step {kind}"><b>{name}</b>{sub}{timing}</div>')
     st.markdown('<div class="vc-flow">' + '<span class="vc-arrow">›</span>'.join(parts) + "</div>"
-                '<div class="vc-muted">Bordure violette : modele d\'IA (lit ou classe) - bordure bleue : regle '
-                "deterministe (decide).</div>", unsafe_allow_html=True)
+                '<div class="vc-muted">Bordure violette : modèle d\'IA (lit ou classe) - bordure bleue : règle '
+                "déterministe (décide).</div>", unsafe_allow_html=True)
 
 
 def decision_path(path: list[str]) -> None:
     """Q1..Q5 as a horizontal track; the decisive question is highlighted."""
-    names = {"Q1": "Pieces", "Q2": "Exclusion", "Q3": "Periode", "Q4": "Risque", "Q5": "Fiabilite"}
+    names = {"Q1": "Pièces", "Q2": "Exclusion", "Q3": "Période", "Q4": "Risque", "Q5": "Fiabilité"}
     boxes, decided = [], False
     for q in ["Q1", "Q2", "Q3", "Q4", "Q5"]:
         line = next((p for p in path if p.startswith(q)), None)
         if line is None:
-            boxes.append(f'<div class="skip"><b>{q} {names[q]}</b>non examinee</div>')
+            boxes.append(f'<div class="skip"><b>{q} {names[q]}</b>non examinée</div>')
             continue
         detail = line.split(":", 1)[1].strip() if ":" in line else line
         hit = detail.startswith("oui")
@@ -171,7 +315,7 @@ def decision_path(path: list[str]) -> None:
                      f"{esc(detail[:110])}</div>")
     final = next((p for p in path if p.startswith("Decision")), None)
     if final:
-        boxes.append(f'<div class="end"><b>Decision</b>{esc(final.split(":", 1)[1].strip())}</div>')
+        boxes.append(f'<div class="end"><b>Décision</b>{esc(final.split(":", 1)[1].strip())}</div>')
     st.markdown('<div class="vc-q">' + "".join(boxes) + "</div>", unsafe_allow_html=True)
 
 
@@ -187,13 +331,13 @@ def evidence_card(ev: dict) -> None:
 
 def clause_card(cid: str, title: str, text: str) -> None:
     st.markdown(f'<div class="vc-ev clause"><span class="id">{esc(cid)} - {esc(title)}</span>'
-                f'<div class="c">{esc(text)}</div><div class="meta">contrat synthetique</div></div>',
+                f'<div class="c">{esc(text)}</div><div class="meta">contrat synthétique</div></div>',
                 unsafe_allow_html=True)
 
 
 def signal_bars(signals: list[dict], score: float) -> None:
     if not signals:
-        st.markdown('<div class="vc-check ok">✓ Aucun signal de risque detecte.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="vc-check ok">✓ Aucun signal de risque détecté.</div>', unsafe_allow_html=True)
         return
     rows = []
     for s in signals:
@@ -202,11 +346,11 @@ def signal_bars(signals: list[dict], score: float) -> None:
                     f'<b>+{w:.2f}</b></div><div class="track"><div class="fill" '
                     f'style="width:{min(100, w * 100):.0f}%;background:#D0614F"></div></div></div>')
     color = "#B83227" if score >= 0.5 else "#C26A12" if score >= 0.3 else "#1E8E5A"
-    rows.append(f'<div class="vc-bar"><div class="lbl"><b>Score total (plafonne a 1)</b><b style="color:{color}">'
+    rows.append(f'<div class="vc-bar"><div class="lbl"><b>Score total (plafonné à 1)</b><b style="color:{color}">'
                 f'{score:.2f}</b></div><div class="track"><div class="fill" style="width:{score * 100:.0f}%;'
                 f'background:{color}"></div></div></div>')
     st.markdown("".join(rows), unsafe_allow_html=True)
-    st.caption("Un signal de risque n'est pas une preuve de fraude (C-04) : il declenche un examen humain.")
+    st.caption("Un signal de risque n'est pas une preuve de fraude (C-04) : il déclenche un examen humain.")
 
 
 def check(kind: str, text: str) -> None:
@@ -220,3 +364,57 @@ def letter(text: str) -> None:
 
 def strip_ids(text: str) -> str:
     return re.sub(r"\s*\[ev-[a-z0-9-]+\]", "", text)
+
+
+def steps(states: list[tuple[str, bool]]) -> None:
+    """Horizontal form progress: (label, complete)."""
+    cells = "".join(f'<div class="{"done" if ok else "todo"}"><span class="n">{"✓" if ok else i}</span>{esc(lbl)}</div>'
+                    for i, (lbl, ok) in enumerate(states, 1))
+    st.markdown(f'<div class="vc-steps">{cells}</div>', unsafe_allow_html=True)
+
+
+def checklist(items: list[tuple[str, bool, str]]) -> None:
+    """(label, ok, status text) rows."""
+    rows = "".join(f'<div class="row"><span>{esc(lbl)}</span><span class="{"y" if ok else "x"}">'
+                   f'{"✓" if ok else "•"} {esc(txt)}</span></div>' for lbl, ok, txt in items)
+    st.markdown(f'<div class="vc-list"><div class="ttl">Votre dossier</div>{rows}</div>', unsafe_allow_html=True)
+
+
+def eur(x: float) -> str:
+    return f"{x:,.0f} €".replace(",", "\u202f")
+
+
+def client_result(d: dict, deductible: float | None) -> None:
+    """Client-facing outcome. Never shows fraud scores: those are for the claims handler."""
+    route, decision, amount = d["route"], d["decision"], d.get("eligible_amount_eur")
+    reason = strip_ids(d.get("explanation", ""))
+    if route == "automatic" and decision == "covered" and amount:
+        ico, col, bg, title = "✓", "#1E9E6A", "linear-gradient(120deg,#E3F8EF,#EAF6FB)", "Votre sinistre est pris en charge"
+        body = (f"Montant de votre indemnisation, après déduction de votre franchise"
+                f"{' de ' + eur(deductible) if deductible else ''} :")
+        extra = f'<div class="amt" style="color:{col}">{eur(amount)}</div>'
+        last = ("Indemnisation", False)
+    elif route == "automatic" and decision == "covered":
+        ico, col, bg, title = "✓", "#2B3A8C", "linear-gradient(120deg,#EEF0FB,#F4F6FB)", "Votre sinistre est couvert"
+        body = ("Le montant des réparations ne dépasse pas votre franchise"
+                f"{' (' + eur(deductible) + ')' if deductible else ''} : aucune indemnité n'est versée.")
+        extra, last = "", ("Dossier clôturé", True)
+    elif route == "automatic":
+        ico, col, bg, title = "✗", "#5B6474", "linear-gradient(120deg,#F1F3F7,#FAFBFD)", "Votre sinistre n'est pas couvert par votre contrat"
+        body, extra, last = reason, "", ("Dossier clôturé", True)
+    elif route == "human_review":
+        ico, col, bg, title = "⏳", "#D98A0B", "linear-gradient(120deg,#FFF4DF,#FFF9F0)", "Votre dossier est transmis à un gestionnaire"
+        body = "Un gestionnaire va l'examiner et pourra vous demander une pièce complémentaire."
+        extra, last = (f'<p style="margin-top:8px"><b>Motif :</b> {esc(reason)}</p>' if reason else ""), \
+            ("Examen par un gestionnaire", False)
+    else:  # fraud_review: neutral wording for the customer
+        ico, col, bg, title = "⏳", "#D98A0B", "linear-gradient(120deg,#FFF4DF,#FFF9F0)", "Votre dossier nécessite un examen complémentaire"
+        body = "Certains éléments doivent être vérifiés par un gestionnaire. Il reviendra vers vous rapidement."
+        extra, last = "", ("Examen par un gestionnaire", False)
+    st.markdown(f'<div class="vc-result" style="background:{bg};border:1px solid {col}40">'
+                f'<div class="ico" style="background:{col};box-shadow:0 12px 24px -10px {col}">{ico}</div><div><h2 style="color:{col}">{esc(title)}</h2>'
+                f'<p>{esc(body)}</p>{extra}</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="vc-time"><div><b>Déclaration reçue</b>dossier ' + esc(d["claim_id"]) + '</div>'
+                '<div><b>Analyse automatique</b>pièces, récit et contrat vérifiés</div>'
+                f'<div class="{"" if last[1] else "wait"}"><b>{esc(last[0])}</b>'
+                f'{"terminé" if last[1] else "en cours"}</div></div>', unsafe_allow_html=True)

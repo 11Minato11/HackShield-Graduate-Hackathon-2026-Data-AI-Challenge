@@ -1,11 +1,11 @@
 [theme]
 base = "light"
-primaryColor = "#1D4E89"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6FA"
+primaryColor = "#2B3A8C"
+backgroundColor = "#F4F6FB"
+secondaryBackgroundColor = "#EEF2F8"
 textColor = "#1B2433"
 font = "sans serif"
-baseRadius = "0.6rem"
+baseRadius = "0.75rem"
 
 [browser]
 gatherUsageStats = false

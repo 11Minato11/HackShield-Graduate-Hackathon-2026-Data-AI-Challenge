@@ -11,14 +11,26 @@ python -m streamlit run app/Accueil.py --server.address localhost
 
 Ouvrir http://localhost:8501, puis **Espace client** dans le menu.
 
-## Deroulement d'un scenario
+## Le plus rapide : le mode démonstration
 
-1. Recharger la page (F5) pour repartir d'un formulaire vide.
+Dans l'**Espace client**, la barre latérale contient un **Mode démonstration** :
+choisir un scénario puis cliquer sur **Charger le scénario**. Le formulaire est rempli
+et les fichiers de `demo/files/` sont joints automatiquement. Il reste à lire les messages
+de vérification et à cliquer sur **Envoyer ma déclaration**.
+
+Le client voit un message simple (pris en charge, non couvert, transmis à un gestionnaire).
+Il ne voit jamais de score de fraude : un dossier en revue fraude lui est présenté comme
+« examen complémentaire ». La décision détaillée (route, risque, preuves) est dans l'**Espace gestionnaire**.
+
+## Deroulement manuel d'un scenario
+
+1. Cliquer sur **Nouvelle déclaration** (ou F5) pour repartir d'un formulaire vide.
 2. Remplir le contrat, la date, le type et le montant.
 3. Copier la description du scenario.
 4. Deposer les photos et le devis indiques.
 5. Verifier les messages de la colonne **Verification en direct**.
-6. Cliquer sur **Envoyer ma declaration** et comparer le bandeau avec le resultat attendu.
+6. Cliquer sur **Envoyer ma déclaration**. Le message client doit correspondre au résultat attendu ;
+   la route exacte (Automatique, Revue humaine, Revue fraude) se lit dans l'Espace gestionnaire.
 7. Le dossier apparait aussi dans **Espace gestionnaire**, avec les preuves citees et la trace.
 
 > Le modele de vision n'est pas encore branche : les photos sont seulement controlees (lisibles, floues).
@@ -54,9 +66,9 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Date comprise dans la periode
-- Compris : collision, zone cote gauche
-- Devis lu : 1850 EUR
+- Date comprise dans la période
+- Compris : collision, zone côté gauche
+- Devis lu : 1850 €
 
 Resultat attendu : **Couvert**, route **Automatique**, montant 1550 EUR.
 
@@ -77,7 +89,7 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Le montant reclame (7400 EUR) differe du devis (1850 EUR)
+- Le montant réclamé (7400 €) diffère du devis (1850 €)
 
 Resultat attendu : **Indetermine**, route **Revue fraude**.
 
@@ -98,7 +110,7 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Devis lu : 1850 EUR, date 2026-11-10
+- Devis lu : 1850 €, daté du 2026-11-10
 
 Resultat attendu : **Indetermine**, route **Revue fraude**.
 
@@ -141,7 +153,7 @@ Description :
 Messages attendus pendant la saisie :
 
 - photo-corrompue.png : fichier illisible
-- Ajoutez au moins une photo
+- Ajoutez au moins une photo des dégâts
 
 Resultat attendu : **Indetermine**, route **Revue humaine**, clause C-03 citee.
 
@@ -162,7 +174,7 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Compris : panne mecanique
+- Compris : panne mécanique
 
 Resultat attendu : **Non couvert**, route **Automatique**, montant 0 EUR, clause C-02 citee.
 
@@ -183,7 +195,7 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Votre recit evoque plutot : panne mecanique
+- Votre récit évoque plutôt : panne mécanique
 
 Resultat attendu : **Indetermine**, route **Revue humaine**.
 
@@ -204,7 +216,7 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Date hors de la periode de votre contrat
+- Date hors de la période de votre contrat
 
 Resultat attendu : **Non couvert**, route **Automatique**, montant 0 EUR.
 
@@ -225,8 +237,8 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Votre recit semble incertain
-- Precisez la zone touchee
+- Votre récit semble incertain
+- Précisez la zone touchée
 
 Resultat attendu : **Indetermine**, route **Revue humaine**.
 
@@ -247,8 +259,8 @@ Description :
 
 Messages attendus pendant la saisie :
 
-- Devis lu : 240 EUR
-- Precisez la zone touchee
+- Devis lu : 240 €
+- Précisez la zone touchée
 
 Resultat attendu : **Couvert**, route **Automatique**, montant 0 EUR.
 

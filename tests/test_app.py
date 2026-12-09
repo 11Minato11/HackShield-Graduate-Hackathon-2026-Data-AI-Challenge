@@ -47,34 +47,66 @@ def test_home_processes_reference_claims():
     assert "CLM-SYN-001" in html(at)
 
 
+def button(at: AppTest, label: str):
+    return next(b for b in at.button if b.label == label)
+
+
 def client(description: str, event: str = "collision") -> AppTest:
     at = page("pages/1_Client.py")
-    at.selectbox[1].set_value(event)
-    at.text_area[0].input(description).run()
+    at.selectbox(key="event").set_value(event)
+    at.text_area(key="description").input(description).run()
     assert not at.exception
     return at
 
 
 def test_client_asks_for_zone():
     at = client("Un choc sur la voiture en me garant, je ne sais pas trop ou.")
-    assert "Precisez la zone" in html(at)
+    assert "Précisez la zone" in html(at)
 
 
 def test_client_flags_type_contradiction():
     at = client("Sur l'autoroute le moteur a fait un bruit metallique puis la voiture a perdu toute "
                 "puissance. Le garagiste dit que la boite de vitesses est cassee.")
-    assert "Votre recit evoque plutot" in html(at)
+    assert "évoque plutôt : panne mécanique" in html(at)
 
 
 def test_client_clean_description_understood():
     at = client("En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture.")
     text = html(at)
-    assert "Compris : collision, zone cote gauche" in text
+    assert "Compris : collision, zone côté gauche" in text
     assert "Ajoutez le devis du garagiste" in text
 
 
-def test_client_incomplete_submission_goes_to_human_review():
+def test_client_incomplete_submission_goes_to_a_handler():
     at = client("En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture.")
-    at.button[0].click().run()
+    button(at, "Envoyer ma déclaration").click().run()
     assert not at.exception
-    assert "Revue humaine" in html(at)
+    text = html(at)
+    assert "transmis à un gestionnaire" in text
+    assert "Risque" not in text  # the customer never sees fraud scores
+
+
+def test_client_demo_scenario_end_to_end():
+    """Sidebar demo mode: load S01 (files attached from demo/files), send, get the payout."""
+    at = page("pages/1_Client.py")
+    at.selectbox(key="demo_choice").set_value("S01")
+    button(at, "Charger le scénario").click().run()
+    assert "Fichiers de démonstration joints" in at.info[0].value
+    assert "Devis lu : 1850 €" in html(at)
+    button(at, "Envoyer ma déclaration").click().run()
+    assert not at.exception
+    text = html(at)
+    assert "Votre sinistre est pris en charge" in text
+    assert "1 550 €" in text
+    button(at, "Nouvelle déclaration").click().run()
+    assert "Déclarer un sinistre" in html(at)
+
+
+def test_client_fraud_review_is_worded_neutrally():
+    at = page("pages/1_Client.py")
+    at.selectbox(key="demo_choice").set_value("S02")
+    button(at, "Charger le scénario").click().run()
+    button(at, "Envoyer ma déclaration").click().run()
+    text = html(at)
+    assert "examen complémentaire" in text
+    assert "fraude" not in text.lower()
