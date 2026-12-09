@@ -224,6 +224,8 @@ def main() -> None:
 
     out_dir = MODELS_DIR / short
     out_dir.mkdir(parents=True, exist_ok=True)
+    # ship the encoder architecture with the weights, so inference works offline
+    (out_dir / "encoder_config.json").write_text(model.encoder.config.to_json_string(), encoding="utf-8")
     best_f1, best_epoch, history, t_start = -1.0, 0, [], time.time()
     for epoch in range(1, epochs + 1):
         model.train()

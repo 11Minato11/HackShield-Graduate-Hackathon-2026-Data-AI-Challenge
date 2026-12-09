@@ -19,17 +19,31 @@ Python 3.11 recommandé.
 
 ```bash
 pip install -r requirements.txt
+python scripts/download_models.py      # installe les modèles (une seule fois)
 ```
 
-### Modèle de description (MiniLM fine-tuné, non versionné car ~490 Mo)
+Les poids des modèles dépassent la limite de 100 Mo de GitHub : ils sont publiés en **zip dans la Release
+[`models-v1`](https://github.com/11Minato11/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/releases/tag/models-v1)**
+du dépôt. Le script lit [models.json](models.json), télécharge chaque zip, vérifie son empreinte SHA-256 et
+l'installe dans `models/` :
+
+| Modèle | Fichier | Taille | État |
+| --- | --- | ---: | --- |
+| Description (MiniLM fine-tuné, 4 têtes) | `minilm-description-encoder.zip` | 221 Mo | disponible |
+| Vision (CNN VehiDE) | `vision-vehide-cnn.zip` | – | à venir (la chaîne tourne sans) |
+| Base RAG (MiniLM multilingue) | Hugging Face | 470 Mo | téléchargé automatiquement |
+| Générateur de texte (optionnel) | `ollama pull gemma3:4b` | 3,3 Go | **à installer soi-même** ([Ollama](https://ollama.com/download)), puis `LLM_MODEL=ollama/gemma3:4b` |
+
+**Sans aucun modèle, la chaîne fonctionne quand même** : l'agent concerné répond `unknown` (confiance 0) et les
+autres agents décident. Pour réentraîner le modèle de description au lieu de le télécharger :
 
 ```bash
 python training/build_descriptions.py                       # construit le dataset (1 s)
 python training/train_description_encoder.py --model minilm # ~75 s sur GPU (RTX 4060), ~10-15 min sur CPU
 ```
 
-Le modèle est écrit dans `models/description_encoder/minilm/`. **Sans ce modèle, la chaîne fonctionne quand même** :
-l'agent description répond `unknown` (confiance 0) et les autres agents décident.
+Publier un nouveau modèle (mainteneurs) : `python scripts/package_models.py <nom>` crée `dist/<fichier>.zip` et
+met à jour `models.json`, puis `gh release upload models-v1 dist/<fichier>.zip`.
 
 ## 2. Lancer
 

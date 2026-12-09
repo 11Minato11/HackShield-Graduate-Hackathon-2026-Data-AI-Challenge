@@ -1,0 +1,31 @@
+{
+  "release_base_url": "https://github.com/11Minato11/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/releases/download/models-v1",
+  "models": [
+    {
+      "name": "description-minilm",
+      "description": "MiniLM multilingue fine-tune, 4 tetes (event_type, zone, severity, vague)",
+      "asset": "minilm-description-encoder.zip",
+      "target": "models/description_encoder/minilm",
+      "status": "available",
+      "sha256": "159df8a1baad4cc08ed122d1cdad5d080924af3c459fb1abdb8302bfc013d060",
+      "size_mb": 221.2
+    },
+    {
+      "name": "vision-vehide-cnn",
+      "description": "CNN fine-tune sur VehiDE (types de degats + gravite) - a realiser par le coequipier vision",
+      "asset": "vision-vehide-cnn.zip",
+      "target": "models/vision/vehide_cnn",
+      "status": "pending",
+      "sha256": null,
+      "size_mb": null
+    }
+  ],
+  "huggingface": [
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  ],
+  "ollama": {
+    "model": "gemma3:4b",
+    "optional": true,
+    "usage": "LLM_MODEL=ollama/gemma3:4b active la redaction de la lettre par le SLM (sinon template)"
+  }
+}

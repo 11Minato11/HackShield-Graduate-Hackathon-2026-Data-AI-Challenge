@@ -42,4 +42,15 @@ Attendu : `vision_model_plugged: true` dans `results/metrics.json`, et les cas `
 `human_review` (règle R7). Ajouter dans le rapport : F1 par classe du CNN, accuracy de CLIP sur les 50 photos
 étiquetées, et la limite « gauche/droite » de CLIP (effet miroir) ainsi que le *domain shift* photo réelle → dessin SVG.
 
+## Publier le modèle (les poids ne vont pas dans Git)
+
+1. Mettre les poids et ce qu'il faut pour les charger dans `models/vision/vehide_cnn/`.
+2. `python scripts/package_models.py vision-vehide-cnn` → crée `dist/vision-vehide-cnn.zip` et passe l'entrée
+   `vision-vehide-cnn` de [models.json](../../models.json) à `available` (avec son empreinte SHA-256).
+3. `gh release upload models-v1 dist/vision-vehide-cnn.zip` (ou glisser le zip dans la Release `models-v1` sur GitHub).
+4. Commiter `models.json` : `python scripts/download_models.py` installera alors la vision chez tout le monde.
+
+CLIP n'a pas besoin d'être zippé : il se télécharge depuis Hugging Face. Ajouter
+`"openai/clip-vit-base-patch32"` à la liste `huggingface` de `models.json`.
+
 **Ne jamais pousser les images VehiDE ni les poids** (`data/vehide/*` et `models/` sont dans `.gitignore`).

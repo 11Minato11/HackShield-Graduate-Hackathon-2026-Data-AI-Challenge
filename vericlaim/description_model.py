@@ -22,13 +22,17 @@ HEADS = {
 
 
 class MultiHeadEncoder(nn.Module):
-    def __init__(self, encoder_name: str, dropout: float = 0.1, pretrained: bool = True):
+    def __init__(self, encoder_name: str, dropout: float = 0.1, pretrained: bool = True,
+                 encoder_config: dict | None = None):
         super().__init__()
         from transformers import AutoConfig, AutoModel
 
         if pretrained:
             self.encoder = AutoModel.from_pretrained(encoder_name)
-        else:  # inference: architecture only, weights come from model.pt
+        elif encoder_config:  # inference, fully offline: architecture shipped with the model
+            cfg = dict(encoder_config)
+            self.encoder = AutoModel.from_config(AutoConfig.for_model(cfg.pop("model_type"), **cfg))
+        else:  # inference: architecture fetched from the Hugging Face cache, weights from model.pt
             self.encoder = AutoModel.from_config(AutoConfig.from_pretrained(encoder_name))
         hidden = self.encoder.config.hidden_size
         self.dropout = nn.Dropout(dropout)
@@ -53,8 +57,12 @@ class DescriptionPredictor:
         self.max_len = cfg.get("max_len", 96)
         self.encoder_name = cfg["encoder"]
         self.tokenizer = AutoTokenizer.from_pretrained(model_dir)
-        self.model = MultiHeadEncoder(cfg["encoder"], pretrained=False)
+        enc_cfg_file = model_dir / "encoder_config.json"
+        enc_cfg = json.loads(enc_cfg_file.read_text(encoding="utf-8")) if enc_cfg_file.exists() else None
+        self.model = MultiHeadEncoder(cfg["encoder"], pretrained=False, encoder_config=enc_cfg)
+        # weights may be stored in fp16 (release zip): copy_ casts them back to fp32 for CPU inference
         self.model.load_state_dict(torch.load(model_dir / "model.pt", map_location="cpu"))
+        self.model.float()
         self.model.eval()
 
     @torch.no_grad()
