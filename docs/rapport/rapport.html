@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VeriClaim — Rapport technique</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+  :root { --ink:#1b2340; --muted:#5b6478; --line:#dfe3ec; --indigo:#2b3a8c; --teal:#13827a; --red:#b83227; --soft:#f4f6fb; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 26pt; margin: 0 0 6pt; letter-spacing: -0.5px; }
+  h2 { font-size: 15pt; color: var(--indigo); margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid var(--indigo); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 13pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul { margin: 0 0 7pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9pt; break-inside: avoid; }
+  th { background: var(--soft); text-align: left; font-weight: 600; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 5pt; vertical-align: top; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  td.id { white-space: nowrap; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: var(--soft); padding: 0 2pt; border-radius: 2px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; background: var(--soft); border: 1px solid var(--line); padding: 6pt 8pt; border-radius: 4px; white-space: pre-wrap; break-inside: avoid; margin: 4pt 0 10pt; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .band { background: linear-gradient(135deg, #1b2a6b, #13827a); color: #fff; padding: 26pt 26pt 22pt; border-radius: 10px; }
+  .band .tag { font-size: 9pt; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; }
+  .band p { font-size: 12.5pt; opacity: .95; margin-top: 8pt; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 8pt 0 10pt; }
+  .kpi { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 6px; padding: 7pt 8pt; break-inside: avoid; }
+  .kpi b { display: block; font-size: 17pt; line-height: 1.1; }
+  .kpi span { font-size: 8.4pt; color: var(--muted); }
+  .principle { border-left: 4px solid var(--indigo); background: var(--soft); padding: 8pt 11pt; margin: 8pt 0 10pt; border-radius: 0 6px 6px 0; }
+  .note { font-size: 8.8pt; color: var(--muted); }
+  .meta td { border: none; padding: 2pt 8pt 2pt 0; font-size: 10pt; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 3pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; align-items: start; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 8pt 0 4pt; font-size: 8.4pt; break-inside: avoid; }
+  .flow .col { display: flex; flex-direction: column; justify-content: center; gap: 4pt; }
+  .box { border: 1.5px solid var(--indigo); border-radius: 6px; padding: 4pt 6pt; background: #fff; text-align: center; }
+  .box.ai { border-color: var(--teal); background: #eefaf8; }
+  .box.rule { border-color: var(--indigo); background: #f1f3fb; }
+  .arrow { display: flex; align-items: center; padding: 0 3pt; color: var(--muted); font-size: 11pt; }
+  .legend { font-size: 8.2pt; color: var(--muted); margin-bottom: 8pt; }
+  .legend i { display: inline-block; width: 9pt; height: 9pt; border-radius: 2px; vertical-align: -1pt; margin: 0 3pt 0 8pt; }
+  .pb { break-before: page; }
+  .ok { color: var(--teal); font-weight: 600; } .ko { color: var(--red); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div>
+    <div class="band">
+      <div class="tag">HackShield Graduate Hackathon 2026 · Challenge Data &amp; AI</div>
+      <h1>VeriClaim</h1>
+      <p>Traitement explicable et traçable des sinistres automobiles : des modèles lisent les pièces,
+      des règles décident, chaque conclusion cite ses preuves.</p>
+    </div>
+
+    <h2 style="margin-top:22pt">Résumé</h2>
+    <p>VeriClaim reçoit un dossier de sinistre auto (formulaire, description libre, photos, devis) et rend une
+    décision : <b>couvert</b>, <b>non couvert</b> ou <b>transmis à un humain</b> (revue humaine ou revue fraude).
+    Quatre agents lisent chacun une pièce et écrivent des preuves identifiées dans un carnet commun
+    (l'<i>EvidenceStore</i>). Des règles comparent ensuite les pièces entre elles, calculent un score de risque
+    explicable et appliquent le contrat clause par clause. L'arbitre ne voit jamais les pièces brutes, et chaque
+    citation est vérifiée avant d'émettre la décision.</p>
+
+    <div class="kpis">
+      <div class="kpi"><b>4 / 4</b><span>cas officiels conformes au corrigé</span></div>
+      <div class="kpi"><b>100 %</b><span>décisions exactes sur le jeu de test (33 dossiers)</span></div>
+      <div class="kpi"><b>0</b><span>citation invalide sur 94 dossiers évalués</span></div>
+      <div class="kpi"><b>0,74 s</b><span>par dossier, 0 € (tout est local)</span></div>
+    </div>
+  </div>
+
+  <div>
+    <table class="meta">
+      <tr><td><b>Équipe</b></td><td>Mohammadia Shields</td></tr>
+      <tr><td><b>Membres</b></td><td>Othmane Boudi · Yassine Saidi</td></tr>
+      <tr><td><b>Dépôt</b></td><td>github.com/11Minato11/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge,
+        branche <code>BRANCH_Mohammadia_Shields</code></td></tr>
+      <tr><td><b>Date</b></td><td>10 décembre 2026</td></tr>
+    </table>
+    <p class="note">Toutes les données utilisées sont synthétiques ou publiques. Aucune donnée personnelle, aucune clé
+    d'API et aucune image de jeu de données tiers n'est présente dans le dépôt.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 1 TEAM -->
+<h2>1. Équipe et répartition du travail</h2>
+<table>
+  <tr><th style="width:22%">Membre</th><th>Responsabilités principales</th></tr>
+  <tr><td><b>Othmane Boudi</b></td><td>Extraction : validation du dossier, agent formulaire, agent devis, encodeur de
+    description (jeu de données, fine-tuning, évaluation). Règles de cohérence entre les pièces (R1 à R7).</td></tr>
+  <tr><td><b>Yassine Saidi</b></td><td>Vision : CLIP zéro-shot sur les illustrations, couche apprise pour les photos
+    réelles, CNN fine-tuné sur VehiDE (types de dégâts et gravité), rendu sécurisé des SVG, évaluation de la vision.</td></tr>
+  <tr><td><b>Ensemble</b></td><td>Architecture générale (agents, carnet de preuves, arbitre aveugle), logique de
+    décision et recherche des clauses du contrat.</td></tr>
+</table>
+
+<!-- ============================================================ 2 PROBLEM -->
+<h2>2. Le problème et notre approche</h2>
+<p>Un gestionnaire de sinistres doit recouper des pièces hétérogènes : un formulaire, un récit libre, des photos et
+un devis. Les erreurs viennent rarement d'une seule pièce. Elles viennent d'un écart entre deux pièces : un montant
+réclamé très supérieur au devis, un devis daté d'avant l'accident, une photo sans dégât pour un choc déclaré, un
+récit qui décrit une panne alors que le formulaire déclare une collision.</p>
+
+<div class="principle"><b>Principe : les modèles lisent, les règles décident.</b> Chaque modèle d'IA transforme une
+pièce en preuves (valeur, confiance, source). La décision, le score de risque et le montant sont calculés par des
+règles déterministes et auditables. Quand une lecture n'est pas assez sûre, elle vaut « inconnu », ce qui ne crée
+jamais de contradiction mais peut envoyer le dossier à un humain.</div>
+
+<p>Trois choix en découlent :</p>
+<ul>
+  <li><b>Traçabilité par construction.</b> Toute conclusion cite des identifiants de preuves
+    (<code>ev-pdf-estimate-amount</code>) et de clauses (<code>C-05</code>). Un validateur rejette toute citation
+    inexistante avant que la décision ne sorte.</li>
+  <li><b>Arbitre aveugle.</b> La fonction de décision <code>arbitrate(store, clauses)</code> ne reçoit que le carnet
+    de preuves et les clauses, jamais un fichier. Un test vérifie que la décision est identique quand les fichiers
+    bruts sont supprimés.</li>
+  <li><b>L'humain dans la boucle.</b> Un score de risque élevé ne prouve rien : il envoie le dossier à un enquêteur.
+    Le client ne voit jamais de score ; un dossier en revue fraude lui est présenté comme un « examen complémentaire ».</li>
+</ul>
+
+<p><b>Niveau visé.</b> La fiche de projet propose trois niveaux d'ambition. VeriClaim correspond au <b>niveau
+avancé</b> : chaîne multimodale complète (formulaire, texte libre, photos, devis), arbitre aveugle aux pièces brutes,
+portail de revue pour le gestionnaire et tableau de bord d'évaluation. Comme le conseille la fiche, nous avons
+restreint le périmètre à l'automobile et gardé la rigueur de l'évaluation. Deux écarts sont assumés : la
+déclaration audio n'est pas traitée, et l'interface est faite en Streamlit plutôt qu'en Next.js.</p>
+
+<!-- ============================================================ 3 ARCHITECTURE -->
+<div style="break-inside:avoid">
+<h2>3. Architecture</h2>
+<div class="legend"><i style="background:#eefaf8;border:1.5px solid #13827a"></i>modèle d'IA
+  <i style="background:#f1f3fb;border:1.5px solid #2b3a8c"></i>règle déterministe</div>
+<div class="flow">
+  <div class="col"><div class="box rule">Dossier<br>(JSON + pièces)</div></div>
+  <div class="arrow">→</div>
+  <div class="col"><div class="box rule">Validation<br>fichiers, schéma</div></div>
+  <div class="arrow">→</div>
+  <div class="col">
+    <div class="box rule">Agent formulaire</div>
+    <div class="box ai">Agent description<br>MiniLM fine-tuné</div>
+    <div class="box rule">Agent devis<br>regex, pdfplumber</div>
+    <div class="box ai">Agent vision<br>CLIP + couche + CNN</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="col"><div class="box rule"><b>EvidenceStore</b><br>preuves identifiées</div></div>
+  <div class="arrow">→</div>
+  <div class="col">
+    <div class="box rule">Cohérence R1–R7</div>
+    <div class="box rule">Score de risque</div>
+    <div class="box ai">Recherche de clauses<br>BM25 + MiniLM</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="col"><div class="box rule"><b>Arbitre aveugle</b><br>Q1 → Q5</div>
+    <div class="box rule">Validateur de citations</div></div>
+  <div class="arrow">→</div>
+  <div class="col"><div class="box rule">Décision<br>+ lettre</div></div>
+</div>
+<p class="note" style="margin-bottom:10pt">Les quatre agents de lecture tournent en parallèle. Si un agent échoue, son échec est enregistré dans la trace
+et la chaîne continue avec les preuves disponibles.</p>
+</div>
+
+<table>
+  <tr><th style="width:18%">Étape</th><th>Technique</th><th style="width:30%">Sortie</th></tr>
+  <tr><td>Validation</td><td>schéma Pydantic, contrôle de lisibilité de chaque fichier (OpenCV, pdfplumber)</td><td>pièce manquante ou illisible → preuve dédiée</td></tr>
+  <tr><td>Formulaire</td><td>lecture directe des champs et de la police d'assurance</td><td>date, type, montant, période, garanties, franchise</td></tr>
+  <tr><td>Description</td><td>MiniLM multilingue fine-tuné, 4 têtes ; seuil 0,6 sinon « inconnu »</td><td>type d'événement, zone, gravité, récit vague</td></tr>
+  <tr><td>Devis</td><td>expressions régulières et dictionnaire de pièces</td><td>montant, date, zone réparée</td></tr>
+  <tr><td>Vision</td><td>voir section 4.2</td><td>abîmé / intact, vue, types de dégâts, gravité, netteté</td></tr>
+  <tr><td>Cohérence</td><td>7 règles comparant les preuves deux à deux</td><td>incohérences avec gravité et preuves</td></tr>
+  <tr><td>Risque</td><td>somme pondérée de signaux, plafonnée à 1</td><td>score, signaux expliqués</td></tr>
+  <tr><td>Clauses</td><td>recherche hybride BM25 + embeddings ; requête construite à partir des preuves</td><td>clauses candidates</td></tr>
+  <tr><td>Arbitre</td><td>questions ordonnées Q1 → Q5, clauses choisies par leur rôle</td><td>décision, route, montant, citations</td></tr>
+  <tr><td>Lettre</td><td>modèle de texte ; petit modèle local (Ollama) en option, validé</td><td>explication au client</td></tr>
+</table>
+
+<h3>Le carnet de preuves (EvidenceStore)</h3>
+<p>Chaque preuve a un identifiant stable, une source (fichier et emplacement), une phrase lisible, une confiance et
+des attributs structurés. Le schéma est publié dans <code>contracts/evidence-store.schema.json</code> et chaque
+carnet produit est validé contre lui (0 erreur de schéma sur les 70 dossiers évalués).</p>
+<pre>{ "evidence_id": "ev-pdf-estimate-amount", "source_type": "pdf", "source_ref": "repair-estimate.txt#L5",
+  "claim": "Le devis indique un montant de 1850 EUR TTC.", "confidence": 0.99,
+  "attributes": { "amount_eur": 1850.0, "status": "ok" } }</pre>
+
+<h3>L'arbitre : des clauses choisies par leur rôle</h3>
+<p>Chaque clause du contrat porte, en plus de son texte, une règle lisible par la machine : un rôle
+(<code>coverage</code>, <code>exclusion</code>, <code>period</code>, <code>evidence</code>, <code>fraud_review</code>,
+<code>deductible</code>, <code>ceiling</code>, <code>depreciation</code>…), ses paramètres et la phrase « si … alors … ».
+L'arbitre ne contient aucun numéro de clause : il demande au contrat quelle clause joue chaque rôle. Le même code
+applique donc le contrat officiel (5 clauses) et un contrat étendu de 24 clauses que nous avons écrit pour simuler
+un contrat réaliste.</p>
+<table>
+  <tr><th style="width:8%">Ordre</th><th>Question</th><th style="width:34%">Si oui</th></tr>
+  <tr><td>Q1</td><td>Une pièce obligatoire manque ou est illisible ? Plainte absente pour un vol ?</td><td>indéterminé → revue humaine</td></tr>
+  <tr><td>Q2</td><td>Événement exclu ou garantie non souscrite ?</td><td>non couvert → automatique</td></tr>
+  <tr><td>Q3</td><td>Sinistre hors de la période du contrat ?</td><td>non couvert → automatique</td></tr>
+  <tr><td>Q4</td><td>Score de risque ≥ 0,5, ou dossier incohérent (une incohérence forte ou au moins deux) ?</td><td>indéterminé → revue fraude</td></tr>
+  <tr><td>Q5</td><td>Preuve clé de confiance &lt; 0,7, ou ambiguïté ?</td><td>indéterminé → revue humaine</td></tr>
+  <tr><td>sinon</td><td colspan="2">couvert : min(devis, réclamé), plafond, vétusté, moins la franchise de la garantie concernée</td></tr>
+</table>
+<p>L'exclusion (Q2) passe avant la fraude (Q4) : si rien n'est dû, il n'y a rien à enquêter. Le risque affiché tient
+compte de cette exposition, et les signaux bruts restent visibles dans la décision.</p>
+
+<!-- ============================================================ 4 AI MODELS -->
+<h2>4. Les modèles d'IA</h2>
+
+<h3>4.1 Encodeur de description (Othmane Boudi)</h3>
+<p>Un seul encodeur multilingue (<code>paraphrase-multilingual-MiniLM-L12-v2</code>, 118 M paramètres) avec quatre
+têtes de classification : type d'événement, zone du véhicule, gravité, récit vague. Il permet de comparer le récit du
+client au type déclaré (R4), à la zone du devis (R5) et au montant (R6).</p>
+<ul>
+  <li><b>Données :</b> 664 phrases françaises et anglaises écrites et étiquetées par l'équipe, plus 141 copies sans
+    accents (fautes de frappe courantes). Les descriptions des dossiers officiels ne sont jamais utilisées :
+    un contrôle automatique anti-fuite le vérifie.</li>
+  <li><b>Choix du modèle :</b> MiniLM comparé à XLM-RoBERTa. XLM-R gagne 1 point de F1 moyen mais il est 2,5 fois
+    plus lent et 2,3 fois plus lourd ; MiniLM est retenu.</li>
+</ul>
+<table>
+  <tr><th>Tête (validation, 164 phrases)</th><th class="n">Exactitude</th><th class="n">F1 macro</th><th class="n">Couverture au seuil 0,6</th></tr>
+  <tr><td>Type d'événement</td><td class="n">0,96</td><td class="n">0,96</td><td class="n">92 %</td></tr>
+  <tr><td>Zone</td><td class="n">0,99</td><td class="n">0,99</td><td class="n">98 %</td></tr>
+  <tr><td>Gravité</td><td class="n">0,82</td><td class="n">0,85</td><td class="n">84 %</td></tr>
+  <tr><td>Récit vague</td><td class="n">0,99</td><td class="n">0,99</td><td class="n">100 %</td></tr>
+</table>
+<p class="note">Latence CPU 20 ms par description. Limite : les phrases d'entraînement et de validation ont le même
+auteur, donc ces scores sont optimistes (voir section 8).</p>
+
+<h3>4.2 Vision : trois modèles selon le type d'image (Yassine Saidi)</h3>
+<p>Les photos du kit fourni sont des illustrations SVG ; les clients réels envoient des photos. Un seul modèle ne
+convient pas aux deux : l'agent vision choisit donc le modèle selon le type d'image.</p>
+<table>
+  <tr><th style="width:20%">Image</th><th style="width:30%">Modèle</th><th>Rôle</th></tr>
+  <tr><td>Dessin SVG</td><td>CLIP ViT-B/32 zéro-shot</td><td>abîmé / intact (maximum sur 9 tuiles, pour ne pas diluer un petit dégât) et vue avant / arrière / côté</td></tr>
+  <tr><td>Photo réelle</td><td>CLIP figé + couche linéaire apprise</td><td>abîmé / intact</td></tr>
+  <tr><td>Photo réelle abîmée</td><td>EfficientNet-B0 fine-tuné sur VehiDE</td><td>7 types de dégâts (multi-label) et gravité</td></tr>
+</table>
+<p>Avant l'analyse, le texte des SVG est supprimé : dans les dossiers synthétiques, il donne la réponse (« aucun
+dommage notable »). Le rendu se fait sans JavaScript et sans accès réseau. Une photo floue (variance du laplacien
+trop faible) est signalée « à reprendre ».</p>
+
+<table>
+  <tr><th>Modèle</th><th>Jeu de test (jamais utilisé pour le réglage)</th><th>Résultat</th></tr>
+  <tr><td>CLIP zéro-shot</td><td>36 dessins dans d'autres couleurs et styles que les 12 dessins de réglage</td><td>exactitude 0,72 ; précision « abîmé » 1,00 ; rappel 0,63</td></tr>
+  <tr><td>CLIP + couche apprise</td><td>457 photos réelles (split de validation des auteurs du jeu Kaggle) + 300 photos VehiDE</td><td>exactitude <b>0,945</b> (CLIP zéro-shot : 0,438) ; rappel 0,91 sur VehiDE</td></tr>
+  <tr><td>CNN VehiDE</td><td>2 322 photos du split de test officiel VehiDE</td><td>F1 macro <b>0,76</b> ; gravité exacte 70 % (classe majoritaire : 35 %)</td></tr>
+</table>
+<p>F1 du CNN par type de dégât : vitre brisée 0,91 · pièce manquante 0,81 · optique cassée 0,79 · rayure 0,77 ·
+bosse 0,72 · déchirure 0,67 · perforation 0,65. Le CNN a été entraîné en 11 minutes sur une RTX 4060 ; l'époque et
+les seuils par classe ont été choisis sur 10 % du train, le test n'a été lu qu'une fois.</p>
+<p><b>Pourquoi une couche apprise sur les photos.</b> Les prompts de CLIP avaient été réglés sur des dessins. Sur de
+vraies photos, CLIP répondait « intact » pour des voitures abîmées (exactitude 0,44, moins que le hasard). Plutôt que
+de réentraîner CLIP, nous gardons ses représentations et apprenons une régression logistique sur 1 830 photos
+étiquetées ; la régularisation est choisie par validation croisée sur le train seul.</p>
+
+<figure><img src="img/evaluation-vision.png" style="width:82%"><figcaption>Tableau d'évaluation de l'application : les trois modèles de vision.</figcaption></figure>
+
+<h3>4.3 Recherche de clauses</h3>
+<p>La requête n'est pas le texte du client : elle est construite à partir des preuves (type d'événement, zone,
+signaux). La recherche combine BM25 (mots exacts) et les embeddings MiniLM multilingues (sens). Rappel@3 = 1,00 sur
+le contrat officiel ; rappel@6 = 1,00 sur le contrat étendu de 24 clauses. La recherche propose des clauses ;
+l'arbitre applique celles dont le rôle correspond, et chaque vérification est enregistrée avec l'indication « retrouvée
+aussi par la recherche ».</p>
+
+<!-- ============================================================ 5 CONSISTENCY & FRAUD -->
+<h2>5. Cohérence et score de risque</h2>
+<p>Les règles ne lisent que le carnet de preuves. Une valeur inconnue ou peu sûre ne crée jamais d'incohérence.</p>
+<table>
+  <tr><th style="width:7%">Règle</th><th>Contrôle</th><th style="width:12%">Gravité</th><th>Signal de risque</th><th class="n">Poids</th></tr>
+  <tr><td>R1</td><td>montant réclamé vs devis, écart &gt; 10 %</td><td>forte</td><td>montant incohérent</td><td class="n">0,50</td></tr>
+  <tr><td>R2</td><td>devis daté d'avant le sinistre</td><td>forte</td><td>devis antérieur</td><td class="n">0,50</td></tr>
+  <tr><td>R4</td><td>type déclaré vs type décrit dans le récit</td><td>moyenne</td><td>type incohérent</td><td class="n">0,30</td></tr>
+  <tr><td>R5</td><td>zone du récit vs zone du devis vs vue des photos</td><td>moyenne</td><td>zone incohérente</td><td class="n">0,25</td></tr>
+  <tr><td>R7</td><td>toutes les photos intactes alors qu'un choc est déclaré</td><td>moyenne</td><td>photo sans dégât</td><td class="n">0,20</td></tr>
+  <tr><td>R6</td><td>gravité décrite vs montant réclamé</td><td>faible</td><td>gravité / montant</td><td class="n">0,15</td></tr>
+  <tr><td>—</td><td>récit vague (encodeur)</td><td>—</td><td>récit vague</td><td class="n">0,10</td></tr>
+</table>
+<p>Score = somme des poids des signaux déclenchés, plafonnée à 1. Chaque signal garde ses preuves et une explication
+en clair. Le vocabulaire est toujours « signal de risque », jamais « fraude avérée ». La règle R3 (période du
+contrat) est une question de couverture, traitée par l'arbitre.</p>
+
+<p><b>Réglage du seuil, sur le jeu dev uniquement.</b> Avec les poids de départ (0,45 et 0,30 pour les deux signaux
+forts), un seul signal fort ne pouvait pas atteindre le seuil de 0,5 : le score seul ne repérait qu'un dossier
+suspect sur six en dev. Nous avons porté ces deux poids à 0,50. Le balayage du seuil sur dev donne alors :</p>
+<table>
+  <tr><th>Seuil</th><th class="n">0,20</th><th class="n">0,25</th><th class="n">0,30</th><th class="n">0,35 à 0,50</th><th class="n">0,55</th><th class="n">0,70</th></tr>
+  <tr><td>F1 fraude (dev)</td><td class="n">0,67</td><td class="n">0,80</td><td class="n">0,80</td><td class="n"><b>1,00</b></td><td class="n">0,29</td><td class="n">0,00</td></tr>
+</table>
+<p>Le seuil retenu est 0,5, la valeur la plus haute du plateau, pour limiter les envois en revue fraude. Le jeu de
+test n'a pas servi à ce réglage.</p>
+
+<figure><img src="img/gestionnaire-decision.png" style="width:86%"><figcaption>Espace gestionnaire, dossier CLM-SYN-003 :
+raisonnement de l'arbitre (Q4 déclenchée), explication, signaux de risque pondérés et incohérences entre pièces.</figcaption></figure>
+
+<!-- ============================================================ 6 EVALUATION -->
+<h2>6. Évaluation</h2>
+<h3>6.1 Les quatre dossiers officiels</h3>
+<table>
+  <tr><th>Dossier</th><th>Ce que le système relève</th><th>Décision</th><th>Route</th><th>Risque</th><th class="n">Montant</th><th>Clauses</th></tr>
+  <tr><td class="id">CLM-SYN-001</td><td>montants égaux, devis postérieur, dans la période, collision couverte</td><td>couvert</td><td>automatique</td><td>faible (0,00)</td><td class="n">1 550 €</td><td>C-01, C-05</td></tr>
+  <tr><td class="id">CLM-SYN-002</td><td>devis absent</td><td>indéterminé</td><td>revue humaine</td><td>—</td><td class="n">—</td><td>C-03</td></tr>
+  <tr><td class="id">CLM-SYN-003</td><td>9 800 € réclamés pour 1 850 € au devis ; devis antérieur au sinistre ; récit vague</td><td>indéterminé</td><td>revue fraude</td><td>élevé (1,00)</td><td class="n">—</td><td>C-01, C-04</td></tr>
+  <tr><td class="id">CLM-SYN-004</td><td>panne mécanique exclue ; police responsabilité civile seule</td><td>non couvert</td><td>automatique</td><td>faible</td><td class="n">0 €</td><td>C-02</td></tr>
+</table>
+<p>Les quatre décisions sont conformes au corrigé <code>expected-results.json</code>, et toutes les citations existent.</p>
+
+<h3>6.2 Protocole</h3>
+<p>Quatre dossiers ne suffisent pas à mesurer un système. Nous avons généré 66 dossiers à réponse connue en
+perturbant les dossiers officiels, une perturbation à la fois : montant gonflé, devis antidaté, sinistre hors
+période, panne mécanique, garantie absente, pièce supprimée, fichier illisible, franchise supérieure au devis, type
+contradictoire, photo sans dégât. Ils sont répartis en <b>dev (33)</b> pour le réglage et <b>test (33)</b> pour la
+mesure. Le corrigé de chaque cas découle de la perturbation et non de la sortie du système.</p>
+
+<table>
+  <tr><th>Jeu</th><th class="n">n</th><th class="n">Décision exacte</th><th class="n">Route exacte</th><th class="n">Montant exact</th><th class="n">Revue humaine</th><th class="n">Fraude P / R / F1</th><th class="n">Citations invalides</th></tr>
+  <tr><td>Officiel</td><td class="n">4</td><td class="n">100 %</td><td class="n">100 %</td><td class="n">100 %</td><td class="n">50 %</td><td class="n">1,00 / 1,00 / 1,00</td><td class="n">0</td></tr>
+  <tr><td>Dev</td><td class="n">33</td><td class="n">100 %</td><td class="n">100 %</td><td class="n">100 %</td><td class="n">55 %</td><td class="n">1,00 / 1,00 / 1,00</td><td class="n">0</td></tr>
+  <tr><td><b>Test</b></td><td class="n">33</td><td class="n"><b>100 %</b></td><td class="n"><b>97,0 %</b></td><td class="n">100 %</td><td class="n">55 %</td><td class="n"><b>0,86 / 1,00 / 0,92</b></td><td class="n"><b>0</b></td></tr>
+  <tr><td>Contrat étendu</td><td class="n">24</td><td class="n">100 %</td><td class="n">100 %</td><td class="n">100 %</td><td class="n">—</td><td class="n">—</td><td class="n">0</td></tr>
+</table>
+
+<div class="two">
+<div>
+<p><b>Matrice de routage, jeu de test</b> (lignes : attendu)</p>
+<table>
+  <tr><th></th><th class="n">automatique</th><th class="n">humaine</th><th class="n">fraude</th></tr>
+  <tr><td>automatique</td><td class="n">15</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>revue humaine</td><td class="n">0</td><td class="n">11</td><td class="n ko">1</td></tr>
+  <tr><td>revue fraude</td><td class="n">0</td><td class="n">0</td><td class="n">6</td></tr>
+</table>
+</div>
+<div>
+<p><b>Autres mesures (70 dossiers)</b></p>
+<ul>
+  <li>Précision du routage automatique : 100 % (aucun dossier à revoir n'est passé en automatique).</li>
+  <li>Citations existantes : 100 % ; décisions sans citation valide : 0.</li>
+  <li>Erreurs de schéma : 0. Échecs d'agent : 0.</li>
+  <li>Clauses attendues citées : 100 %.</li>
+</ul>
+</div>
+</div>
+
+<h3>6.3 Analyse des erreurs</h3>
+<ul>
+  <li><b>Faux positif fraude (test), <code>CLM-GEN-TYPE-05</code>.</b> Une collision est déclarée mais le récit décrit
+    une panne. Deux signaux se déclenchent : type incohérent (0,30) et gravité / montant (0,15). Le score reste sous
+    le seuil (0,45), mais un dossier est marqué « incohérent » dès qu'il a une incohérence forte ou deux incohérences
+    quelconques : il part
+    en revue fraude au lieu de la revue humaine attendue. Le client n'est pas lésé (un humain examine le dossier
+    dans les deux cas). Nous ne l'avons <b>pas</b> corrigé : ce serait régler le système sur le jeu de test.</li>
+  <li><b>Erreur de vision (dessins).</b> Un dégât rouge sur le pare-chocs avant faisait lire à CLIP une vue arrière :
+    il confondait la tache avec des feux arrière. Correction, choisie sur dev : la vue n'est retenue qu'au-delà d'une
+    probabilité de 0,6, sinon elle vaut « inconnue » et ne crée aucune incohérence.</li>
+</ul>
+
+<h3>6.4 Robustesse et exploitation</h3>
+<table>
+  <tr><th style="width:40%">Situation (dossier CLM-SYN-001)</th><th>Comportement</th></tr>
+  <tr><td>Photo retirée</td><td>revue humaine, cite C-03 (pièces obligatoires)</td></tr>
+  <tr><td>Devis retiré</td><td>revue humaine, cite C-03</td></tr>
+  <tr><td>Fichier illisible ou image corrompue</td><td>preuve « illisible », revue humaine, aucun plantage</td></tr>
+  <tr><td>Modèle de description indisponible</td><td>décision inchangée (couvert, 1 550 €) : le type déclaré fait foi, seul le contrôle croisé est perdu</td></tr>
+  <tr><td>Citation inventée par l'arbitre ou par le modèle de rédaction</td><td>rejetée par le validateur ; décision refusée → revue humaine, ou retour au modèle de texte pour la lettre</td></tr>
+</table>
+<table>
+  <tr><th>Latence moyenne</th><th>Latence p95</th><th>Démarrage à froid</th><th>Coût par dossier</th><th>Tests automatiques</th></tr>
+  <tr><td>0,74 s</td><td>0,97 s</td><td>~48 s (chargement des modèles)</td><td>0 € d'API (tout tourne en local sur CPU)</td><td>84, tous réussis</td></tr>
+</table>
+
+<!-- ============================================================ 7 APP -->
+<h2>7. L'application</h2>
+<p>Une application Streamlit montre le système à ses trois publics :</p>
+<ul>
+  <li><b>Espace client :</b> déclaration avec vérification en direct (dates, type compris, devis lu, photo) et réponse
+    simple : pris en charge avec le calcul, non couvert avec la clause, ou transmis à un gestionnaire.</li>
+  <li><b>Espace gestionnaire :</b> file de revue triée par urgence ; pour chaque dossier, le raisonnement de l'arbitre,
+    les clauses appliquées, la sortie de chaque agent, les preuves citées et la trace.</li>
+  <li><b>Évaluation :</b> les chiffres de ce rapport, recalculés à partir des fichiers de résultats.</li>
+</ul>
+<div class="two">
+  <figure><img src="img/client.png"><figcaption>Espace client : dossier propre pris en charge (1 850 € − 300 € de franchise).</figcaption></figure>
+  <figure><img src="img/gestionnaire-file.png"><figcaption>Espace gestionnaire : file de revue, dossiers à risque en premier.</figcaption></figure>
+</div>
+<p>Quatorze scénarios de test (dossier propre, montant gonflé, devis antidaté, photo corrompue, exclusion, vol avec
+et sans plainte, photo sans dégât…) se chargent en un clic dans le mode démonstration
+(<code>demo/SCENARIOS.md</code>).</p>
+
+<!-- ============================================================ 8 LIMITS -->
+<h2>8. Limites et risques</h2>
+<ul>
+  <li><b>Données synthétiques.</b> Les dossiers, contrats et cas d'évaluation sont fictifs et générés par nous : ils
+    mesurent le respect des règles, pas la performance sur de vrais dossiers clients. Un test sur des dossiers réels
+    anonymisés est la prochaine étape.</li>
+  <li><b>Encodeur évalué par ses auteurs.</b> Les phrases d'entraînement et de validation ont le même auteur : les
+    scores de validation sont optimistes. La gravité est la tête la plus faible (F1 0,85).</li>
+  <li><b>Vision.</b> Sur les dessins, CLIP rate encore un dégât sur trois (rappel 0,63), surtout orange ou à
+    l'arrière. Sur les photos réelles, la vue n'est pas apprise faute de photos étiquetées : la règle R5 ne lit que
+    les dessins. CLIP ne distingue pas gauche et droite sur un profil.</li>
+  <li><b>Contrat officiel limité.</b> Ses 5 clauses ne décrivent ni le vol, ni le bris de glace, ni le vandalisme :
+    ces dossiers partent en revue humaine. Le contrat étendu montre que l'arbitre sait les traiter dès que le contrat
+    les décrit.</li>
+  <li><b>Biais et équité.</b> Un signal de risque peut toucher plus souvent les clients qui écrivent peu (récit
+    « vague »). C'est pourquoi son poids est le plus faible (0,10) et pourquoi aucun score ne refuse un dossier :
+    il ne fait que l'envoyer à un humain.</li>
+  <li><b>Licences.</b> VehiDE est sous licence Apache 2.0. Le jeu Kaggle <code>car-damage-detection</code> n'indique
+    pas de licence : il n'a servi qu'à l'entraînement local et n'est pas redistribué. Aucune image n'est dans le dépôt.</li>
+</ul>
+
+<!-- ============================================================ 9 REPRO -->
+<h2>9. Reproduire les résultats</h2>
+<pre>pip install -r requirements.txt
+python scripts/download_models.py          # modèles de la Release models-v1, empreinte vérifiée
+python -m vericlaim.run --all              # 4 dossiers officiels -> results/&lt;dossier&gt;/
+python eval/generate_cases.py              # 66 dossiers perturbés (dev / test)
+python eval/evaluate.py                    # -> results/metrics.json
+python eval/extended_eval.py               # contrat étendu -> results/metrics_extended.json
+pytest -q                                  # 84 tests
+streamlit run app/Accueil.py               # application</pre>
+<p>Pour chaque dossier, le système écrit le carnet de preuves (<code>evidence-store.json</code>), la décision
+(<code>decision.json</code>), la trace par étape (<code>trace.json</code>) et la lettre au client. Le README du dépôt
+contient un parcours d'évaluation en 10 minutes qui suit le guide de notation.</p>
+
+<h3>Annexe : décision produite pour CLM-SYN-001 (extrait de <code>results/example-decision.json</code>)</h3>
+<pre>{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": ["ev-form-incident-date", "ev-policy-period", "ev-policy-coverage",
+                "ev-pdf-estimate-amount", "ev-form-amount", "ev-policy-deductible", "C-01", "C-05"],
+  "confidence": 0.998,
+  "needs_human_review": false,
+  "explanation": "Sinistre 'collision' du 2026-11-17 couvert : survenu pendant la periode de la police
+                  et coherent avec les pieces (C-01). Montant eligible : 1850 EUR moins la franchise
+                  de 300 EUR (C-05) = 1550 EUR.",
+  "decision_path": [
+    "Q1 piece manquante ou illisible : non",
+    "Q2 exclusion ou garantie absente : non",
+    "Q3 hors periode : non",
+    "Q4 risque eleve ou incoherence : non (score 0.00, statut consistent)",
+    "Q5 preuve cle peu fiable : non",
+    "Decision : couvert, 1850 - 300 = 1550 EUR"
+  ]
+}</pre>
+
+</body>
+</html>

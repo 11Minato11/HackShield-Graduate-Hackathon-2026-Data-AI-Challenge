@@ -144,8 +144,8 @@ test 50 %**. Les poids et seuils se règlent sur dev uniquement.
 | Jeu | n | Exactitude décision | Exactitude routage | Taux de revue humaine | Fraude P / R / F1 | Citations invalides | Rappel@3 RAG |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
 | Officiel | 4 | 100 % | 100 % | 50 % | 1,00 / 1,00 / 1,00 | 0 | 1,00 |
-| Dev | 30 | 100 % | 100 % | 50 % | 1,00 / 1,00 / 1,00 | 0 | 1,00 |
-| **Test** | 30 | **100 %** | **96,7 %** | 50 % | **0,86 / 1,00 / 0,92** | **0** | 1,00 |
+| Dev | 33 | 100 % | 100 % | 55 % | 1,00 / 1,00 / 1,00 | 0 | 1,00 |
+| **Test** | 33 | **100 %** | **97,0 %** | 55 % | **0,86 / 1,00 / 0,92** | **0** | 1,00 |
 
 - **Faux positif (test)** : `CLM-GEN-TYPE-05`, une collision déclarée dont le récit décrit une panne. Les signaux
   « type incohérent » et « gravité / montant » font 2 incohérences : le dossier part en revue fraude au lieu de la
