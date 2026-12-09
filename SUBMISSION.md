@@ -21,7 +21,7 @@
 - [x] presentation de 5 a 8 minutes ;
   → [docs/presentation/VeriClaim_Presentation.pdf](docs/presentation/VeriClaim_Presentation.pdf) (11 diapositives, environ 7 minutes, démo comprise) ; rapport écrit : [docs/rapport/VeriClaim_Rapport.pdf](docs/rapport/VeriClaim_Rapport.pdf).
 - [x] aucune donnee personnelle ni secret dans le depot.
-  → données synthétiques ou fictives ; aucune clé, aucun fichier `.env`, aucune image VehiDE ou Kaggle dans le dépôt ni dans son historique (vérifié).
+  → données synthétiques ou fictives ; seuls les e-mails des membres figurent dans le rapport, comme l'exigent les organisateurs ; aucune clé, aucun fichier `.env`, aucune image VehiDE ou Kaggle dans le dépôt ni dans son historique (vérifié).
 
 ## Format de demonstration
 
