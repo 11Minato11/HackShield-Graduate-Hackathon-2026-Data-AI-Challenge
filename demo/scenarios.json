@@ -1,0 +1,215 @@
+{
+  "_comment": "Scenarios de test de l'application. Chaque scenario reproduit une saisie de l'Espace client. Les fichiers sont dans demo/files/. Guide humain : demo/SCENARIOS.md. Test automatique : tests/test_demo_scenarios.py.",
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Dossier propre",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 1850,
+      "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+      "photos": [
+        "photo-cote-gauche.svg"
+      ],
+      "estimate": "devis-propre.txt",
+      "live_checks": [
+        "Date comprise dans la periode",
+        "Compris : collision, zone cote gauche",
+        "Devis lu : 1850 EUR"
+      ],
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "amount": 1550
+      }
+    },
+    {
+      "id": "S02",
+      "title": "Montant gonfle",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 7400,
+      "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+      "photos": [
+        "photo-cote-gauche.svg"
+      ],
+      "estimate": "devis-propre.txt",
+      "live_checks": [
+        "Le montant reclame (7400 EUR) differe du devis (1850 EUR)"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review"
+      }
+    },
+    {
+      "id": "S03",
+      "title": "Devis anterieur au sinistre",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 1850,
+      "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+      "photos": [
+        "photo-cote-gauche.svg"
+      ],
+      "estimate": "devis-antidate.txt",
+      "live_checks": [
+        "Devis lu : 1850 EUR, date 2026-11-10"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "Devis manquant",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 1850,
+      "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+      "photos": [
+        "photo-cote-gauche.svg"
+      ],
+      "estimate": null,
+      "live_checks": [
+        "Ajoutez le devis du garagiste"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citation": "C-03"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "Photo corrompue",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 1850,
+      "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+      "photos": [
+        "photo-corrompue.png"
+      ],
+      "estimate": "devis-propre.txt",
+      "live_checks": [
+        "photo-corrompue.png : fichier illisible",
+        "Ajoutez au moins une photo"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citation": "C-03"
+      }
+    },
+    {
+      "id": "S06",
+      "title": "Panne mecanique (exclusion)",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-19",
+      "type": "mechanical_failure",
+      "amount": 3100,
+      "description": "Sur l'autoroute le moteur a fait un bruit metallique puis la voiture a perdu toute puissance. Le garagiste dit que la boite de vitesses est cassee.",
+      "photos": [],
+      "estimate": "devis-panne.txt",
+      "live_checks": [
+        "Compris : panne mecanique"
+      ],
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "amount": 0,
+        "citation": "C-02"
+      }
+    },
+    {
+      "id": "S07",
+      "title": "Type contradictoire",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-19",
+      "type": "collision",
+      "amount": 3100,
+      "description": "Sur l'autoroute le moteur a fait un bruit metallique puis la voiture a perdu toute puissance. Le garagiste dit que la boite de vitesses est cassee.",
+      "photos": [
+        "photo-avant.svg"
+      ],
+      "estimate": "devis-panne.txt",
+      "live_checks": [
+        "Votre recit evoque plutot : panne mecanique"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review"
+      }
+    },
+    {
+      "id": "S08",
+      "title": "Hors periode du contrat",
+      "policy_id": "POL-SYN-AUTO-003",
+      "date": "2026-03-10",
+      "type": "collision",
+      "amount": 1850,
+      "description": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. La portiere avant gauche et l'aile sont enfoncees.",
+      "photos": [
+        "photo-cote-gauche.svg"
+      ],
+      "estimate": "devis-propre.txt",
+      "live_checks": [
+        "Date hors de la periode de votre contrat"
+      ],
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "amount": 0
+      }
+    },
+    {
+      "id": "S09",
+      "title": "Recit vague",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 1850,
+      "description": "Je ne sais pas trop, je crois que quelqu'un a peut-etre touche la voiture pendant la nuit, je n'ai rien vu.",
+      "photos": [
+        "photo-cote-gauche.svg"
+      ],
+      "estimate": "devis-propre.txt",
+      "live_checks": [
+        "Votre recit semble incertain",
+        "Precisez la zone touchee"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Montant sous la franchise",
+      "policy_id": "POL-SYN-AUTO-002",
+      "date": "2026-11-17",
+      "type": "collision",
+      "amount": 240,
+      "description": "En reculant dans le garage, j'ai touche le mur avec le pare-chocs arriere. Petite rayure.",
+      "photos": [
+        "photo-avant.svg"
+      ],
+      "estimate": "devis-petit-montant.txt",
+      "live_checks": [
+        "Devis lu : 240 EUR",
+        "Precisez la zone touchee"
+      ],
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "amount": 0
+      }
+    }
+  ]
+}

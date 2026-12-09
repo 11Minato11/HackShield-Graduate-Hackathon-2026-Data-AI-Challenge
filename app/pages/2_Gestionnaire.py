@@ -13,106 +13,134 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from common import DECISION_LABEL, ROUTE_LABEL, ROUTE_ORDER, badge, load_claim_for, load_json, result_dirs  # noqa: E402
+import ui  # noqa: E402
+from common import ROUTE_ORDER, load_claim_for, load_json, result_dirs  # noqa: E402
 
 from vericlaim.nodes.contract_rag import clause_registry  # noqa: E402
 
-st.set_page_config(page_title="Espace gestionnaire", page_icon=":material/fact_check:", layout="wide")
-st.title("File de revue")
+ui.setup("Gestionnaire", ":material/fact_check:")
+ui.hero("File de revue", "Les dossiers a risque et incomplets passent en premier. Chaque decision se lit preuve par "
+                         "preuve.")
 
 include_eval = st.toggle("Inclure les dossiers d'evaluation generes", value=False)
 items = []
 for d in result_dirs(include_eval):
     dec = load_json(d / "decision.json")
-    review = load_json(d / "review.json") if (d / "review.json").exists() else None
-    items.append({"dir": d, **dec, "review": review})
+    dec["dir"] = d
+    dec["reviewed"] = (d / "review.json").exists()
+    items.append(dec)
 if not items:
-    st.info("Aucun resultat : lancez `python -m vericlaim.run --all` ou le bouton de la page d'accueil.")
+    st.info("Aucun resultat : traitez les dossiers de reference depuis l'accueil.")
     st.stop()
 items.sort(key=lambda x: (ROUTE_ORDER[x["route"]], -x["fraud_score"]))
 
-table = pd.DataFrame([{"Dossier": i["claim_id"], "Route": ROUTE_LABEL[i["route"]],
-                       "Decision": DECISION_LABEL[i["decision"]], "Score de risque": i["fraud_score"],
-                       "Montant": i["eligible_amount_eur"], "Traite": "oui" if i["review"] else ""} for i in items])
-st.dataframe(table, hide_index=True, width="stretch")
+counts = {r: sum(i["route"] == r for i in items) for r in ui.ROUTE}
+ui.kpis([(str(counts["fraud_review"]), "Revue fraude", None), (str(counts["human_review"]), "Revue humaine", None),
+         (str(counts["automatic"]), "Traites automatiquement", None),
+         (str(sum(i["reviewed"] for i in items)), "Dossiers traites par un gestionnaire", None)])
 
-choice = st.selectbox("Ouvrir un dossier", [i["claim_id"] for i in items])
-item = next(i for i in items if i["claim_id"] == choice)
+table = pd.DataFrame([{
+    "Dossier": i["claim_id"], "Route": ui.ROUTE[i["route"]][0], "Decision": ui.DECISION[i["decision"]][0],
+    "Risque": i["fraud_score"], "Montant (EUR)": i["eligible_amount_eur"], "Traite": "✓" if i["reviewed"] else ""}
+    for i in items])
+event = st.dataframe(
+    table, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
+    column_config={"Risque": st.column_config.ProgressColumn("Risque", min_value=0, max_value=1, format="%.2f"),
+                   "Montant (EUR)": st.column_config.NumberColumn(format="%.0f")})
+rows = event.selection.rows if event and event.selection else []
+item = items[rows[0]] if rows else items[0]
+st.caption("Cliquez sur une ligne pour ouvrir le dossier.")
+
 store = load_json(item["dir"] / "evidence-store.json")
 trace = load_json(item["dir"] / "trace.json") if (item["dir"] / "trace.json").exists() else {}
 evidences = {e["evidence_id"]: e for e in store["evidences"]}
 clauses = clause_registry()
-claim = load_claim_for(choice)
+claim = load_claim_for(item["claim_id"])
 files = {a.name: Path(a.path) for a in claim.attachments} if claim else {}
 
-st.divider()
-st.markdown(f"## {choice} - {DECISION_LABEL[item['decision']]} - {badge(item['route'])}")
-m1, m2, m3, m4 = st.columns(4)
-m1.metric("Montant eligible", f"{item['eligible_amount_eur']:.0f} EUR" if item["eligible_amount_eur"] is not None else "-")
-m2.metric("Score de risque", f"{item['fraud_score']:.2f}", item["fraud_risk"], delta_color="off")
-m3.metric("Confiance", f"{item['confidence']:.2f}")
-m4.metric("Coherence", store["consistency"]["status"])
-st.write(item["explanation"])
+ui.banner(item)
+tab_dec, tab_ev, tab_all, tab_trace = st.tabs(["Decision", "Preuves citees", "Carnet complet", "Trace et actions"])
 
-with st.expander("Raisonnement de l'arbitre (questions Q1 a Q5)", expanded=True):
-    for step in item.get("decision_path", []):
-        st.markdown(f"- {step}")
-if store["fraud"]["details"]:
-    st.markdown("**Signaux de risque** (un signal n'est pas une preuve de fraude, C-04)")
-    st.dataframe(pd.DataFrame([{"Signal": s["name"], "Poids": s["weight"], "Preuves": ", ".join(s["evidence_ids"]),
-                                "Explication": s["explanation"]} for s in store["fraud"]["details"]]),
-                 hide_index=True, width="stretch")
+with tab_dec:
+    st.markdown("##### Raisonnement de l'arbitre")
+    ui.decision_path(item.get("decision_path", []))
+    st.markdown("##### Explication")
+    st.write(item["explanation"])
+    left, right = st.columns(2)
+    with left:
+        st.markdown("##### Signaux de risque")
+        ui.signal_bars(store["fraud"].get("details", []), store["fraud"]["score"])
+    with right:
+        st.markdown("##### Coherence entre les pieces")
+        status = store["consistency"]["status"]
+        ui.check({"consistent": "ok", "ambiguous": "warn", "inconsistent": "err"}[status],
+                 {"consistent": "Pieces coherentes entre elles.", "ambiguous": "Incoherence non concluante.",
+                  "inconsistent": "Contradictions importantes."}[status])
+        for issue in store["consistency"]["issues"]:
+            ui.check("warn", issue)
 
 
 def show_source(ev: dict) -> None:
-    ref = ev.get("source_ref", "")
-    name, _, anchor = ref.partition("#")
+    name, _, anchor = ev.get("source_ref", "").partition("#")
     path = files.get(name)
-    if ev["source_type"] == "pdf" and path and path.exists():
+    if not (path and path.exists()):
+        return
+    if ev["source_type"] == "pdf" and path.suffix == ".txt":
         line = int(anchor[1:]) if anchor.startswith("L") and anchor[1:].isdigit() else None
-        text = path.read_text(encoding="utf-8", errors="replace") if path.suffix == ".txt" else ""
-        for i, l in enumerate(text.splitlines(), 1):
-            st.markdown(f":orange-background[**{l}**]" if i == line else f"`{l}`")
-    elif ev["source_type"] == "image" and path and path.exists():
+        rows = []
+        for i, text in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            style = "background:#FFF1C9;font-weight:700;" if i == line else ""
+            rows.append(f'<div style="{style}padding:2px 6px;font-family:Consolas,monospace;font-size:.82rem">'
+                        f"{ui.esc(text)}</div>")
+        st.markdown('<div style="border:1px solid #E3E8F0;border-radius:8px;padding:6px">' + "".join(rows)
+                    + "</div>", unsafe_allow_html=True)
+    elif ev["source_type"] == "image":
         if path.suffix.lower() == ".svg":
-            st.markdown(path.read_text(encoding="utf-8"), unsafe_allow_html=True)
+            st.markdown(f'<div style="max-width:420px">{path.read_text(encoding="utf-8")}</div>',
+                        unsafe_allow_html=True)
         else:
             st.image(str(path), width=420)
         st.caption("Encadrement de la zone : disponible quand le modele vision sera branche.")
 
 
-st.markdown("### Citations")
-for cid in item["citations"]:
-    if cid in evidences:
-        ev = evidences[cid]
-        with st.expander(f"{cid} - {ev['claim']} (confiance {ev['confidence']:.2f})"):
-            st.caption(f"Source : {ev['source_type']} - {ev['source_ref']}")
-            show_source(ev)
-            st.json(ev["attributes"], expanded=False)
-    elif cid in clauses:
-        with st.expander(f"{cid} - {clauses[cid].title}"):
-            st.write(clauses[cid].text)
-    else:
-        st.error(f"{cid} : citation introuvable")
+with tab_ev:
+    st.caption("Chaque element ci-dessous est cite par la decision et a ete verifie automatiquement.")
+    for cid in item["citations"]:
+        if cid in evidences:
+            ev = evidences[cid]
+            ui.evidence_card(ev)
+            if ev["source_type"] in ("pdf", "image"):
+                with st.expander(f"Voir la source de {cid}"):
+                    show_source(ev)
+        elif cid in clauses:
+            ui.clause_card(cid, clauses[cid].title, clauses[cid].text)
+        else:
+            ui.check("err", f"{cid} : citation introuvable")
 
-with st.expander("Toutes les preuves du carnet"):
-    st.dataframe(pd.DataFrame([{"evidence_id": e["evidence_id"], "source": e["source_type"], "affirmation": e["claim"],
-                                "confiance": e["confidence"]} for e in store["evidences"]]),
-                 hide_index=True, width="stretch")
-if trace:
-    with st.expander("Trace d'execution"):
-        st.dataframe(pd.DataFrame(trace["nodes"]), hide_index=True)
-        st.caption(f"Requete RAG : {trace.get('rag_query')} -> {trace.get('retrieved_clauses')}")
+with tab_all:
+    for ev in store["evidences"]:
+        ui.evidence_card(ev)
 
-st.markdown("### Action du gestionnaire")
-with st.form("review"):
-    action = st.radio("Action", ["Valider la decision", "Corriger la decision", "Demander une piece au client"],
-                      horizontal=True)
-    new_decision = st.selectbox("Decision corrigee", ["covered", "not_covered", "undetermined"])
-    comment = st.text_area("Commentaire / piece demandee")
-    if st.form_submit_button("Enregistrer"):
-        (item["dir"] / "review.json").write_text(json.dumps({
-            "action": action, "corrected_decision": new_decision if action.startswith("Corriger") else None,
-            "comment": comment, "at": datetime.now().isoformat(timespec="seconds")}, indent=2, ensure_ascii=False),
-            encoding="utf-8")
-        st.success("Action enregistree (review.json).")
+with tab_trace:
+    if trace:
+        st.markdown("##### Execution")
+        ui.pipeline(trace["nodes"])
+        st.caption(f"Requete RAG construite a partir des preuves : {trace.get('rag_query')}")
+        st.caption("Clauses retrouvees : " + ", ".join(f"{c['clause_id']} ({c['score']:.2f})"
+                                                       for c in trace.get("retrieved_clauses", [])))
+    st.markdown("##### Action du gestionnaire")
+    if item["reviewed"]:
+        r = load_json(item["dir"] / "review.json")
+        ui.check("info", f"Deja traite le {r['at']} : {r['action']}. {r.get('comment') or ''}")
+    with st.form("review"):
+        action = st.radio("Action", ["Valider la decision", "Corriger la decision", "Demander une piece au client"],
+                          horizontal=True)
+        new_decision = st.selectbox("Decision corrigee", ["covered", "not_covered", "undetermined"],
+                                    format_func=lambda x: ui.DECISION[x][0])
+        comment = st.text_area("Commentaire / piece demandee")
+        if st.form_submit_button("Enregistrer", type="primary"):
+            (item["dir"] / "review.json").write_text(json.dumps({
+                "action": action, "corrected_decision": new_decision if action.startswith("Corriger") else None,
+                "comment": comment, "at": datetime.now().isoformat(timespec="seconds")}, indent=2,
+                ensure_ascii=False), encoding="utf-8")
+            st.success("Action enregistree.")
