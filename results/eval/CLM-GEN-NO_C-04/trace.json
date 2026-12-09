@@ -1,10 +1,10 @@
 {
   "claim_id": "CLM-GEN-NO_C-04",
-  "total_ms": 44.1,
+  "total_ms": 824.9,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.6,
+      "ms": 0.5,
       "status": "ok",
       "error": null
     },
@@ -16,25 +16,25 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.6,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "vision_agent",
-      "ms": 1.1,
+      "ms": 1.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 18.3,
+      "ms": 23.1,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 785.7,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 19.4,
+      "ms": 788.0,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 23.3,
+      "ms": 14.4,
       "status": "ok",
       "error": null
     },

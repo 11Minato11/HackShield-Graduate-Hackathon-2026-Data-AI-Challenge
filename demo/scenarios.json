@@ -136,7 +136,7 @@
       "amount": 3100,
       "description": "Sur l'autoroute le moteur a fait un bruit metallique puis la voiture a perdu toute puissance. Le garagiste dit que la boite de vitesses est cassee.",
       "photos": [
-        "photo-avant.svg"
+        "photo-cote-gauche.svg"
       ],
       "estimate": "devis-panne.txt",
       "live_checks": [
@@ -198,7 +198,7 @@
       "amount": 240,
       "description": "En reculant dans le garage, j'ai touche le mur avec le pare-chocs arriere. Petite rayure.",
       "photos": [
-        "photo-avant.svg"
+        "photo-arriere-rayure.svg"
       ],
       "estimate": "devis-petit-montant.txt",
       "live_checks": [
@@ -272,6 +272,26 @@
         "route": "automatic",
         "amount": 1100,
         "citation": "G-02"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Photo sans dégât (vision)",
+      "policy_id": "POL-SYN-AUTO-001",
+      "date": "2026-11-22",
+      "type": "collision",
+      "amount": 1400,
+      "description": "En sortant du parking j'ai percute un plot en beton avec l'avant. Le pare-chocs avant est enfonce et fissure.",
+      "photos": [
+        "photo-avant.svg"
+      ],
+      "estimate": "devis-avant.txt",
+      "live_checks": [
+        "Devis lu : 1400 €"
+      ],
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review"
       }
     }
   ]

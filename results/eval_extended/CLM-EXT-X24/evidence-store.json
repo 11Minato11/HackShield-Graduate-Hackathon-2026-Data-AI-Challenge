@@ -145,15 +145,23 @@
       "evidence_id": "ev-image-x24-damage-left-side-damage",
       "source_type": "image",
       "source_ref": "X24-damage-left-side.svg#full-image",
-      "claim": "La photo X24-damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
-      "confidence": 0.0,
+      "claim": "La photo X24-damage-left-side.svg montre un dommage unknown (type non precise), zone 'unknown'.",
+      "confidence": 0.934,
       "attributes": {
         "file": "X24-damage-left-side.svg",
         "zone": "unknown",
         "severity": "unknown",
-        "damaged": null,
+        "damaged": true,
         "damage_types": [],
-        "status": "svg_render_unavailable"
+        "zone_probs": {
+          "view_front": 0.146,
+          "view_rear": 0.28,
+          "view_side": 0.574,
+          "damaged": 0.934
+        },
+        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_confidence": 0.574,
+        "status": "ok"
       }
     },
     {

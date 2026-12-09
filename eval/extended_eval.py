@@ -28,7 +28,7 @@ from vericlaim.nodes.contract_rag import clause_registry  # noqa: E402
 
 OUT = config.EXTENDED_CASES_DIR
 LEFT = config.SAMPLE_DIR / "damage-left-side.svg"
-FRONT = config.SAMPLE_DIR / "damage-front-bumper.svg"
+GLASS = config.EXTENDED_DIR / "photos" / "photo-pare-brise.svg"   # front view, damaged windscreen
 
 TEXT = {
     "collision": "En me garant sur le parking, j'ai heurte un poteau avec le cote gauche de la voiture. "
@@ -43,7 +43,7 @@ TEXT = {
 ZONE = {"collision": "aile avant gauche et portiere avant gauche", "glass": "pare-brise",
         "theft": "serrure portiere avant gauche, autoradio", "vandalism": "portiere avant droite et aile arriere droite",
         "other": "toit", "mechanical_failure": "moteur - boite de vitesses"}
-PHOTO = {"collision": LEFT, "glass": FRONT, "theft": LEFT, "vandalism": LEFT, "other": FRONT}
+PHOTO = {"collision": LEFT, "glass": GLASS, "theft": LEFT, "vandalism": LEFT, "other": GLASS}
 
 # id, policy, event, claimed, estimate, estimate date, incident, declared, complaint, expected (decision, route,
 # amount, clauses that must be cited), what it shows. Vehicle ages on 2026-11-17: TR-01 4.7 y (10 %),

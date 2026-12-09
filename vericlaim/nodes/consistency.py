@@ -69,7 +69,11 @@ def audit(store: EvidenceStore) -> ConsistencyBlock:
     for img in images:
         if img.attributes.get("damaged") and img.attributes.get("zone") not in (None, "unknown"):
             zones[img.evidence_id] = img.attributes["zone"]
-    if len(set(zones.values())) > 1:
+    # A photo can only say "side" (CLIP cannot tell left from right on a
+    # profile view): "side" is compatible with left and with right.
+    precise = {z for z in zones.values() if z != "side"}
+    coarse = {"side" if z in ("left", "right") else z for z in zones.values()}
+    if len(precise) > 1 or ("side" in zones.values() and len(coarse) > 1):
         issues.append(ConsistencyIssue(
             rule="R5", severity="medium", evidence_ids=sorted(zones),
             explanation="Zones incompatibles entre les pieces : "

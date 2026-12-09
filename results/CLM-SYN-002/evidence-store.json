@@ -94,15 +94,23 @@
       "evidence_id": "ev-image-front-bumper-damage",
       "source_type": "image",
       "source_ref": "damage-front-bumper.svg#full-image",
-      "claim": "La photo damage-front-bumper.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
-      "confidence": 0.0,
+      "claim": "La photo damage-front-bumper.svg ne montre pas de dommage visible (zone 'unknown').",
+      "confidence": 0.635,
       "attributes": {
         "file": "damage-front-bumper.svg",
         "zone": "unknown",
         "severity": "unknown",
-        "damaged": null,
+        "damaged": false,
         "damage_types": [],
-        "status": "svg_render_unavailable"
+        "zone_probs": {
+          "view_front": 0.497,
+          "view_rear": 0.301,
+          "view_side": 0.201,
+          "damaged": 0.365
+        },
+        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_confidence": 0.497,
+        "status": "ok"
       }
     },
     {
@@ -131,9 +139,10 @@
     }
   ],
   "fraud": {
-    "score": 0.15,
+    "score": 0.35,
     "signals": [
-      "Signal de risque 'severity_amount_mismatch' (+0.15) : Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+      "Signal de risque 'severity_amount_mismatch' (+0.15) : Gravite decrite 'minor' peu compatible avec 4200 EUR reclames.",
+      "Signal de risque 'photo_shows_no_damage' (+0.20) : Les photos analysees ne montrent aucun dommage alors qu'un sinistre avec degats est declare."
     ],
     "details": [
       {
@@ -144,13 +153,22 @@
           "ev-form-amount"
         ],
         "explanation": "Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+      },
+      {
+        "name": "photo_shows_no_damage",
+        "weight": 0.2,
+        "evidence_ids": [
+          "ev-image-front-bumper-damage"
+        ],
+        "explanation": "Les photos analysees ne montrent aucun dommage alors qu'un sinistre avec degats est declare."
       }
     ]
   },
   "consistency": {
-    "status": "ambiguous",
+    "status": "inconsistent",
     "issues": [
-      "R6: Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+      "R6: Gravite decrite 'minor' peu compatible avec 4200 EUR reclames.",
+      "R7: Les photos analysees ne montrent aucun dommage alors qu'un sinistre avec degats est declare."
     ],
     "details": [
       {
@@ -161,6 +179,14 @@
           "ev-form-amount"
         ],
         "explanation": "Gravite decrite 'minor' peu compatible avec 4200 EUR reclames."
+      },
+      {
+        "rule": "R7",
+        "severity": "medium",
+        "evidence_ids": [
+          "ev-image-front-bumper-damage"
+        ],
+        "explanation": "Les photos analysees ne montrent aucun dommage alors qu'un sinistre avec degats est declare."
       }
     ]
   }

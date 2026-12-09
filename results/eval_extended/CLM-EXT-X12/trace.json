@@ -1,46 +1,46 @@
 {
   "claim_id": "CLM-EXT-X12",
-  "total_ms": 36.2,
+  "total_ms": 1372.2,
   "nodes": [
     {
       "node": "validate",
-      "ms": 1.4,
+      "ms": 3.3,
       "status": "ok",
       "error": null
     },
     {
       "node": "form_agent",
-      "ms": 0.1,
+      "ms": 0.3,
       "status": "ok",
       "error": null
     },
     {
       "node": "doc_agent",
-      "ms": 0.5,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "vision_agent",
-      "ms": 0.8,
+      "ms": 0.7,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 14.4,
+      "ms": 35.6,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 1286.8,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 15.5,
+      "ms": 1290.2,
       "status": "ok",
       "error": null
     },
     {
       "node": "consistency",
-      "ms": 0.0,
+      "ms": 0.1,
       "status": "ok",
       "error": null
     },
@@ -52,13 +52,13 @@
     },
     {
       "node": "contract_rag",
-      "ms": 18.9,
+      "ms": 45.1,
       "status": "ok",
       "error": null
     },
     {
       "node": "arbiter",
-      "ms": 0.1,
+      "ms": 0.3,
       "status": "ok",
       "error": null
     },

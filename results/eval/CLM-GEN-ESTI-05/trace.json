@@ -1,6 +1,6 @@
 {
   "claim_id": "CLM-GEN-ESTI-05",
-  "total_ms": 34.8,
+  "total_ms": 837.1,
   "nodes": [
     {
       "node": "validate",
@@ -21,26 +21,26 @@
       "error": null
     },
     {
-      "node": "vision_agent",
-      "ms": 0.9,
+      "node": "description_agent",
+      "ms": 22.9,
       "status": "ok",
       "error": null
     },
     {
-      "node": "description_agent",
-      "ms": 14.9,
+      "node": "vision_agent",
+      "ms": 797.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 16.2,
+      "ms": 799.4,
       "status": "ok",
       "error": null
     },
     {
       "node": "consistency",
-      "ms": 0.1,
+      "ms": 0.0,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 17.7,
+      "ms": 16.0,
       "status": "ok",
       "error": null
     },

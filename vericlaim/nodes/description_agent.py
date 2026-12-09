@@ -32,7 +32,8 @@ def get_predictor():
             else:
                 try:
                     from ..description_model import DescriptionPredictor
-                    _predictor = DescriptionPredictor(model_dir, threads=config.TORCH_THREADS)
+                    with config.MODEL_LOAD_LOCK:
+                        _predictor = DescriptionPredictor(model_dir, threads=config.TORCH_THREADS)
                 except Exception as exc:  # noqa: BLE001
                     _load_error = f"model failed to load: {exc}"
         return _predictor

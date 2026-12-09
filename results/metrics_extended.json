@@ -1,5 +1,5 @@
 {
-  "contract": "data/extended/contract-extended.json (24 clauses, 13 with a rule)",
+  "contract": "data/extended/contract-extended.json (24 clauses, 14 with a rule)",
   "policies": "data/extended/policies-extended.json (8 policies)",
   "n_cases": 24,
   "decision_accuracy": 1.0,

@@ -10,7 +10,7 @@
       "confidence": 1.0,
       "attributes": {
         "images": [
-          "X07-damage-front-bumper.svg"
+          "X07-photo-pare-brise.svg"
         ],
         "documents": [
           "X07-devis.txt"
@@ -174,18 +174,26 @@
       }
     },
     {
-      "evidence_id": "ev-image-x07-damage-front-bumper-damage",
+      "evidence_id": "ev-image-x07-photo-pare-brise-damage",
       "source_type": "image",
-      "source_ref": "X07-damage-front-bumper.svg#full-image",
-      "claim": "La photo X07-damage-front-bumper.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
-      "confidence": 0.0,
+      "source_ref": "X07-photo-pare-brise.svg#full-image",
+      "claim": "La photo X07-photo-pare-brise.svg montre un dommage unknown (type non precise), zone 'unknown'.",
+      "confidence": 0.939,
       "attributes": {
-        "file": "X07-damage-front-bumper.svg",
+        "file": "X07-photo-pare-brise.svg",
         "zone": "unknown",
         "severity": "unknown",
-        "damaged": null,
+        "damaged": true,
         "damage_types": [],
-        "status": "svg_render_unavailable"
+        "zone_probs": {
+          "view_front": 0.497,
+          "view_rear": 0.423,
+          "view_side": 0.08,
+          "damaged": 0.939
+        },
+        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_confidence": 0.497,
+        "status": "ok"
       }
     },
     {

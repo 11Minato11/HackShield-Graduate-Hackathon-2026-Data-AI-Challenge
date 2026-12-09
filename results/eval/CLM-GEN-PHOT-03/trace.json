@@ -1,6 +1,6 @@
 {
   "claim_id": "CLM-GEN-PHOT-03",
-  "total_ms": 31.8,
+  "total_ms": 825.5,
   "nodes": [
     {
       "node": "validate",
@@ -16,25 +16,25 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.5,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "vision_agent",
       "ms": 0.7,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 16.1,
+      "ms": 23.7,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 784.6,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 17.3,
+      "ms": 786.7,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 13.9,
+      "ms": 15.9,
       "status": "ok",
       "error": null
     },
@@ -69,19 +69,19 @@
       "error": null
     }
   ],
-  "rag_query": "collision damage covered incident between policy effective dates consistent damage deductible subtracted from eligible repair amount",
+  "rag_query": "collision damage covered incident between policy effective dates consistent damage material contradictions declared date damage description repair estimate fraud review deductible subtracted from eligible repair amount",
   "retrieved_clauses": [
     {
       "clause_id": "C-01",
-      "score": 0.8993
+      "score": 0.8503
+    },
+    {
+      "clause_id": "C-04",
+      "score": 0.821
     },
     {
       "clause_id": "C-05",
-      "score": 0.7849
-    },
-    {
-      "clause_id": "C-02",
-      "score": 0.3801
+      "score": 0.7171
     }
   ],
   "schema_errors": [],

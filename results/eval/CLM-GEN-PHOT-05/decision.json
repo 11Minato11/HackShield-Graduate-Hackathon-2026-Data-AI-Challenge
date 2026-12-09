@@ -1,31 +1,31 @@
 {
   "claim_id": "CLM-GEN-PHOT-05",
-  "decision": "covered",
-  "route": "automatic",
-  "fraud_score": 0.0,
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.2,
   "fraud_risk": "low",
-  "fraud_signals": [],
-  "eligible_amount_eur": 270.0,
+  "fraud_signals": [
+    "Signal de risque 'photo_shows_no_damage' (+0.20) : Les photos analysees ne montrent aucun dommage alors qu'un sinistre avec degats est declare."
+  ],
+  "eligible_amount_eur": null,
   "citations": [
     "ev-form-incident-date",
+    "ev-pdf-estimate-amount",
     "ev-policy-period",
     "ev-policy-coverage",
-    "ev-pdf-estimate-amount",
-    "ev-form-amount",
     "ev-policy-deductible",
-    "C-01",
-    "C-05"
+    "ev-form-incident-type",
+    "C-04"
   ],
   "confidence": 0.998,
-  "needs_human_review": false,
-  "explanation": "Sinistre 'collision' du 2026-07-06 couvert : survenu pendant la periode de la police et coherent avec les pieces (C-01). Montant eligible : 770 EUR moins la franchise de 500 EUR (C-05) = 270 EUR.",
+  "needs_human_review": true,
+  "explanation": "Elements insuffisants pour decider automatiquement : incoherence non concluante : R7: Les photos analysees ne montrent aucun dommage alors qu'un sinistre avec degats est declare.. Le dossier est transmis a un gestionnaire.",
   "decision_path": [
     "Q1 piece manquante ou illisible : non",
     "Q2 exclusion ou garantie absente : non",
     "Q3 hors periode : non",
-    "Q4 risque eleve ou incoherence : non (score 0.00, statut consistent)",
-    "Q5 preuve cle peu fiable : non",
-    "Decision : couvert, 770 - 500 = 270 EUR"
+    "Q4 risque eleve ou incoherence : non (score 0.20, statut ambiguous)",
+    "Q5 preuve cle peu fiable : oui - incoherence non concluante : R7: Les photos analysees ne montrent aucun dommage alors qu'un sinistre avec degats est declare."
   ],
   "clause_checks": [
     {
@@ -65,18 +65,10 @@
       "clause": "C-04",
       "condition": "pas de contradiction importante entre les pieces",
       "result": true,
-      "evidence": [],
-      "detail": "score 0.00, statut consistent",
-      "found_by_search": false
-    },
-    {
-      "clause": "C-05",
-      "condition": "franchise deduite",
-      "result": true,
       "evidence": [
-        "ev-policy-deductible"
+        "ev-image-front-bumper-damage"
       ],
-      "detail": "500 EUR",
+      "detail": "score 0.20, statut ambiguous",
       "found_by_search": true
     }
   ],

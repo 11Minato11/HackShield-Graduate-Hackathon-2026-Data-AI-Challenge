@@ -1,12 +1,18 @@
 """Node 2d - Vision agent (PLAN 7.5).
 
-Done here: image loading (SVG -> PNG when cairosvg is available), blur check
-(variance of the Laplacian, photos only) and the evidence format.
-Models: plugged in from vericlaim/vision_models.py (vision teammate). While
-they are missing, each image yields a "model_unavailable" evidence with
-confidence 0, which the consistency auditor ignores.
+Image loading, blur check (variance of the Laplacian, photos only), model
+calls and the evidence format.
 
-The SVG <desc> tag (which describes the expected answer) is never read.
+SVG illustrations are rendered to pixels after removing every <text>, <title>
+and <desc> element: in the synthetic claims these spell out the answer
+("aucun dommage notable"), and the model must judge the drawing only. The
+renderer is cairosvg when installed, otherwise headless Chromium (Playwright)
+with JavaScript disabled and every network request blocked.
+
+Models come from vericlaim/vision_models.py (CLIP zero-shot for view and
+damaged / intact; the VehiDE CNN is not trained yet). Without a model, each
+image yields a "model_unavailable" evidence with confidence 0, which the
+consistency auditor ignores.
 """
 
 from __future__ import annotations
@@ -39,6 +45,50 @@ def image_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", stem).strip("-") or "image"
 
 
+_STRIP = re.compile(r"<(text|title|desc|script|foreignObject)\b[^>]*?(/>|>.*?</\1\s*>)", re.S | re.I)
+_EVENTS = re.compile(r"\son\w+\s*=\s*(\"[^\"]*\"|'[^']*')", re.I)
+
+
+def clean_svg(svg: str) -> str:
+    """Drop text (it would give the answer away), scripts and event handlers."""
+    return _EVENTS.sub("", _STRIP.sub("", svg))
+
+
+def render_svg(svg: str) -> bytes | None:
+    """SVG -> PNG bytes, or None when no renderer is available."""
+    svg = clean_svg(svg)
+    try:
+        import cairosvg  # optional dependency, see requirements.txt
+        return cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=config.SVG_RENDER_WIDTH)
+    except ImportError:
+        pass
+    except Exception:
+        return None
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    m = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', svg)
+    w, h = (float(m.group(1)), float(m.group(2))) if m else (1200.0, 700.0)
+    width = config.SVG_RENDER_WIDTH
+    height = max(1, round(width * h / w))
+    svg = re.sub(r"<svg\b([^>]*)>", lambda g: "<svg" + re.sub(r'\s(width|height)="[^"]*"', "", g.group(1))
+                 + f' width="{width}" height="{height}">', svg, count=1)
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            try:
+                ctx = browser.new_context(java_script_enabled=False, viewport={"width": width, "height": height})
+                page = ctx.new_page()
+                page.route("**/*", lambda route: route.abort())      # no network at all
+                page.set_content(f'<body style="margin:0">{svg}</body>')
+                return page.screenshot(type="png")
+            finally:
+                browser.close()
+    except Exception:
+        return None
+
+
 def load_rgb(att: Attachment) -> tuple[np.ndarray | None, str]:
     """Return (RGB array or None, status)."""
     import cv2
@@ -46,11 +96,9 @@ def load_rgb(att: Attachment) -> tuple[np.ndarray | None, str]:
     path = Path(att.path)
     data = path.read_bytes()
     if path.suffix.lower() == ".svg":
-        try:
-            import cairosvg  # optional dependency, see requirements.txt
-        except ImportError:
+        data = render_svg(data.decode("utf-8", errors="replace"))
+        if data is None:
             return None, "svg_render_unavailable"
-        data = cairosvg.svg2png(bytestring=data, output_width=512)
     img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         return None, "unreadable"
@@ -85,7 +133,8 @@ def analyse_image(att: Attachment) -> Evidence:
             confs.append(d.confidence)
         if zone_model:
             z = zone_model.predict(rgb)
-            attrs.update(zone=z.zone, damaged=z.damaged, zone_probs=z.probs, zone_model=zone_model.name)
+            attrs.update(zone=z.zone, damaged=z.damaged, zone_probs=z.probs, zone_model=zone_model.name,
+                         zone_confidence=getattr(z, "zone_confidence", z.confidence))
             confs.append(z.confidence)
         confidence = round(min(confs), 3)
         if attrs["damaged"] is False:

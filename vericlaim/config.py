@@ -4,6 +4,7 @@ is tuned on the dev split only and documented in one place."""
 from __future__ import annotations
 
 import os
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,10 +37,18 @@ PHOTO_REQUIRED_FOR = {"collision", "glass", "vandalism", "other"}
 DESCRIPTION_ABSTAIN_THRESHOLD = 0.6     # below: the head answers "unknown" (plan 7.3)
 KEY_EVIDENCE_MIN_CONFIDENCE = 0.7       # Q5: below -> human review
 IMAGE_BLUR_THRESHOLD = 50.0             # variance of the Laplacian; below -> low_quality
+VISION_ENABLED = os.getenv("VERICLAIM_VISION", "1") != "0"
+VISION_CLIP_MODEL = "openai/clip-vit-base-patch32"
+VISION_VIEW_MIN_PROB = 0.6              # below -> zone "unknown" (never creates an inconsistency)
+VISION_DAMAGE_THRESHOLD = 0.5           # max over tiles of P(damaged); chosen on the vision dev set
+SVG_RENDER_WIDTH = 1024
 RAG_TOP_K = 3
 RAG_TOP_K_EXTENDED = 6                          # 24 clauses: a covered claim needs ~6 of them
 RAG_USE_EMBEDDINGS = os.getenv("VERICLAIM_RAG_EMBEDDINGS", "1") != "0"
 RAG_EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# transformers imports its classes lazily and is not safe when two agent
+# threads load models at the same moment: every model load takes this lock.
+MODEL_LOAD_LOCK = threading.RLock()
 TORCH_THREADS = int(os.getenv("VERICLAIM_TORCH_THREADS", "4"))   # keep the laptop responsive
 
 # --------------------------------------------------------------- consistency

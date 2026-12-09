@@ -126,45 +126,69 @@
       "evidence_id": "ev-image-left-side-damage",
       "source_type": "image",
       "source_ref": "damage-left-side.svg#full-image",
-      "claim": "La photo damage-left-side.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
-      "confidence": 0.0,
+      "claim": "La photo damage-left-side.svg montre un dommage unknown (type non precise), zone 'unknown'.",
+      "confidence": 0.934,
       "attributes": {
         "file": "damage-left-side.svg",
         "zone": "unknown",
         "severity": "unknown",
-        "damaged": null,
+        "damaged": true,
         "damage_types": [],
-        "status": "svg_render_unavailable"
+        "zone_probs": {
+          "view_front": 0.146,
+          "view_rear": 0.28,
+          "view_side": 0.574,
+          "damaged": 0.934
+        },
+        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_confidence": 0.574,
+        "status": "ok"
       }
     },
     {
       "evidence_id": "ev-image-front-bumper-damage",
       "source_type": "image",
       "source_ref": "damage-front-bumper.svg#full-image",
-      "claim": "La photo damage-front-bumper.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
-      "confidence": 0.0,
+      "claim": "La photo damage-front-bumper.svg ne montre pas de dommage visible (zone 'unknown').",
+      "confidence": 0.635,
       "attributes": {
         "file": "damage-front-bumper.svg",
         "zone": "unknown",
         "severity": "unknown",
-        "damaged": null,
+        "damaged": false,
         "damage_types": [],
-        "status": "svg_render_unavailable"
+        "zone_probs": {
+          "view_front": 0.497,
+          "view_rear": 0.301,
+          "view_side": 0.201,
+          "damaged": 0.365
+        },
+        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_confidence": 0.497,
+        "status": "ok"
       }
     },
     {
       "evidence_id": "ev-image-rear-view-damage",
       "source_type": "image",
       "source_ref": "damage-rear-view.svg#full-image",
-      "claim": "La photo damage-rear-view.svg n'a pas pu etre analysee automatiquement (svg_render_unavailable).",
-      "confidence": 0.0,
+      "claim": "La photo damage-rear-view.svg ne montre pas de dommage visible (zone 'unknown').",
+      "confidence": 0.824,
       "attributes": {
         "file": "damage-rear-view.svg",
         "zone": "unknown",
         "severity": "unknown",
-        "damaged": null,
+        "damaged": false,
         "damage_types": [],
-        "status": "svg_render_unavailable"
+        "zone_probs": {
+          "view_front": 0.278,
+          "view_rear": 0.462,
+          "view_side": 0.26,
+          "damaged": 0.176
+        },
+        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_confidence": 0.462,
+        "status": "ok"
       }
     },
     {

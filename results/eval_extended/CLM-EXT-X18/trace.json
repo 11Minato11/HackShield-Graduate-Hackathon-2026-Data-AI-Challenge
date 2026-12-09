@@ -1,16 +1,16 @@
 {
   "claim_id": "CLM-EXT-X18",
-  "total_ms": 40.3,
+  "total_ms": 103.8,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.7,
+      "ms": 12.3,
       "status": "ok",
       "error": null
     },
     {
       "node": "form_agent",
-      "ms": 0.1,
+      "ms": 0.2,
       "status": "ok",
       "error": null
     },
@@ -22,19 +22,19 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.9,
+      "ms": 1.6,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 19.0,
+      "ms": 41.1,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 20.0,
+      "ms": 43.0,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 19.5,
+      "ms": 48.5,
       "status": "ok",
       "error": null
     },

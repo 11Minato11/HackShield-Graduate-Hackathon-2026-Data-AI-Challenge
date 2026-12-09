@@ -1,0 +1,571 @@
+{
+  "model": "clip-vit-base-patch32-zero-shot",
+  "note": "labels known by construction; synthetic illustrations, not real photos",
+  "dev": {
+    "n": 12,
+    "view_accuracy": 0.25,
+    "view_abstentions": 9,
+    "damage_accuracy": 1.0,
+    "damage_precision": 1.0,
+    "damage_recall": 1.0,
+    "damage_confusion": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4
+    },
+    "confident_share": 0.917,
+    "confident_damage_accuracy": 1.0,
+    "latency_ms_mean": 806.6,
+    "rows": [
+      {
+        "name": "left_damaged",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.574,
+        "pred_damaged": true,
+        "conf": 0.934,
+        "p_damaged": 0.934
+      },
+      {
+        "name": "left_intact",
+        "view": "side",
+        "damaged": false,
+        "pred_view": "side",
+        "view_conf": 0.645,
+        "pred_damaged": false,
+        "conf": 0.628,
+        "p_damaged": 0.372
+      },
+      {
+        "name": "right_damaged",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.529,
+        "pred_damaged": true,
+        "conf": 0.934,
+        "p_damaged": 0.934
+      },
+      {
+        "name": "right_intact",
+        "view": "side",
+        "damaged": false,
+        "pred_view": "side",
+        "view_conf": 0.647,
+        "pred_damaged": false,
+        "conf": 0.597,
+        "p_damaged": 0.403
+      },
+      {
+        "name": "left_damaged_rear_door",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.555,
+        "pred_damaged": true,
+        "conf": 0.961,
+        "p_damaged": 0.961
+      },
+      {
+        "name": "right_damaged_rear_door",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.583,
+        "pred_damaged": true,
+        "conf": 0.952,
+        "p_damaged": 0.952
+      },
+      {
+        "name": "front_intact",
+        "view": "front",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.497,
+        "pred_damaged": false,
+        "conf": 0.635,
+        "p_damaged": 0.365
+      },
+      {
+        "name": "front_damaged_bumper",
+        "view": "front",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.54,
+        "pred_damaged": true,
+        "conf": 0.967,
+        "p_damaged": 0.967
+      },
+      {
+        "name": "front_damaged_hood",
+        "view": "front",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.464,
+        "pred_damaged": true,
+        "conf": 0.894,
+        "p_damaged": 0.894
+      },
+      {
+        "name": "rear_intact",
+        "view": "rear",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.462,
+        "pred_damaged": false,
+        "conf": 0.824,
+        "p_damaged": 0.176
+      },
+      {
+        "name": "rear_damaged_bumper",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "rear",
+        "view_conf": 0.692,
+        "pred_damaged": true,
+        "conf": 0.723,
+        "p_damaged": 0.723
+      },
+      {
+        "name": "rear_damaged_window",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.549,
+        "pred_damaged": true,
+        "conf": 0.747,
+        "p_damaged": 0.747
+      }
+    ]
+  },
+  "test": {
+    "n": 36,
+    "view_accuracy": 0.333,
+    "view_abstentions": 24,
+    "damage_accuracy": 0.722,
+    "damage_precision": 1.0,
+    "damage_recall": 0.63,
+    "damage_confusion": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 10,
+      "tn": 9
+    },
+    "confident_share": 0.75,
+    "confident_damage_accuracy": 0.778,
+    "latency_ms_mean": 700.9,
+    "rows": [
+      {
+        "name": "front_c0_intact",
+        "view": "front",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.562,
+        "pred_damaged": false,
+        "conf": 0.524,
+        "p_damaged": 0.476
+      },
+      {
+        "name": "front_c0_orange",
+        "view": "front",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.525,
+        "pred_damaged": true,
+        "conf": 0.519,
+        "p_damaged": 0.519
+      },
+      {
+        "name": "front_c0_scratches",
+        "view": "front",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.579,
+        "pred_damaged": true,
+        "conf": 0.965,
+        "p_damaged": 0.965
+      },
+      {
+        "name": "front_c1_intact",
+        "view": "front",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.503,
+        "pred_damaged": false,
+        "conf": 0.811,
+        "p_damaged": 0.189
+      },
+      {
+        "name": "front_c1_scratches",
+        "view": "front",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.557,
+        "pred_damaged": true,
+        "conf": 0.925,
+        "p_damaged": 0.925
+      },
+      {
+        "name": "front_c2_intact",
+        "view": "front",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.557,
+        "pred_damaged": false,
+        "conf": 0.581,
+        "p_damaged": 0.419
+      },
+      {
+        "name": "front_c2_orange",
+        "view": "front",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.536,
+        "pred_damaged": false,
+        "conf": 0.537,
+        "p_damaged": 0.463
+      },
+      {
+        "name": "rear_c0_orange",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.565,
+        "pred_damaged": false,
+        "conf": 0.85,
+        "p_damaged": 0.15
+      },
+      {
+        "name": "rear_c0_scratches",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.485,
+        "pred_damaged": true,
+        "conf": 0.722,
+        "p_damaged": 0.722
+      },
+      {
+        "name": "rear_c1_crumple",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "rear",
+        "view_conf": 0.647,
+        "pred_damaged": false,
+        "conf": 0.697,
+        "p_damaged": 0.303
+      },
+      {
+        "name": "rear_c1_intact",
+        "view": "rear",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.468,
+        "pred_damaged": false,
+        "conf": 0.827,
+        "p_damaged": 0.173
+      },
+      {
+        "name": "rear_c1_orange",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.504,
+        "pred_damaged": false,
+        "conf": 0.797,
+        "p_damaged": 0.203
+      },
+      {
+        "name": "rear_c1_scratches",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.497,
+        "pred_damaged": true,
+        "conf": 0.661,
+        "p_damaged": 0.661
+      },
+      {
+        "name": "rear_c2_crumple",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "rear",
+        "view_conf": 0.699,
+        "pred_damaged": false,
+        "conf": 0.581,
+        "p_damaged": 0.419
+      },
+      {
+        "name": "rear_c2_intact",
+        "view": "rear",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.444,
+        "pred_damaged": false,
+        "conf": 0.833,
+        "p_damaged": 0.167
+      },
+      {
+        "name": "rear_c2_scratches",
+        "view": "rear",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.585,
+        "pred_damaged": false,
+        "conf": 0.594,
+        "p_damaged": 0.406
+      },
+      {
+        "name": "side_c0_intact",
+        "view": "side",
+        "damaged": false,
+        "pred_view": "side",
+        "view_conf": 0.622,
+        "pred_damaged": false,
+        "conf": 0.752,
+        "p_damaged": 0.248
+      },
+      {
+        "name": "side_c0_orange",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "side",
+        "view_conf": 0.691,
+        "pred_damaged": false,
+        "conf": 0.752,
+        "p_damaged": 0.248
+      },
+      {
+        "name": "side_c0_scratches",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "side",
+        "view_conf": 0.643,
+        "pred_damaged": true,
+        "conf": 0.661,
+        "p_damaged": 0.661
+      },
+      {
+        "name": "side_c1_crumple",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "side",
+        "view_conf": 0.676,
+        "pred_damaged": true,
+        "conf": 0.761,
+        "p_damaged": 0.761
+      },
+      {
+        "name": "side_c1_intact",
+        "view": "side",
+        "damaged": false,
+        "pred_view": "side",
+        "view_conf": 0.65,
+        "pred_damaged": false,
+        "conf": 0.772,
+        "p_damaged": 0.228
+      },
+      {
+        "name": "side_c1_orange",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "side",
+        "view_conf": 0.716,
+        "pred_damaged": false,
+        "conf": 0.682,
+        "p_damaged": 0.318
+      },
+      {
+        "name": "side_c1_scratches",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.56,
+        "pred_damaged": true,
+        "conf": 0.687,
+        "p_damaged": 0.687
+      },
+      {
+        "name": "side_c2_crumple",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "side",
+        "view_conf": 0.682,
+        "pred_damaged": true,
+        "conf": 0.877,
+        "p_damaged": 0.877
+      },
+      {
+        "name": "side_c2_intact",
+        "view": "side",
+        "damaged": false,
+        "pred_view": "side",
+        "view_conf": 0.65,
+        "pred_damaged": false,
+        "conf": 0.533,
+        "p_damaged": 0.467
+      },
+      {
+        "name": "side_c2_orange",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "side",
+        "view_conf": 0.643,
+        "pred_damaged": false,
+        "conf": 0.533,
+        "p_damaged": 0.467
+      },
+      {
+        "name": "side_c2_scratches",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.535,
+        "pred_damaged": true,
+        "conf": 0.807,
+        "p_damaged": 0.807
+      },
+      {
+        "name": "side_mirror_c0_crumple",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.519,
+        "pred_damaged": true,
+        "conf": 0.79,
+        "p_damaged": 0.79
+      },
+      {
+        "name": "side_mirror_c0_orange",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.532,
+        "pred_damaged": false,
+        "conf": 0.685,
+        "p_damaged": 0.315
+      },
+      {
+        "name": "side_mirror_c0_scratches",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.588,
+        "pred_damaged": true,
+        "conf": 0.746,
+        "p_damaged": 0.746
+      },
+      {
+        "name": "side_mirror_c1_crumple",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.57,
+        "pred_damaged": true,
+        "conf": 0.899,
+        "p_damaged": 0.899
+      },
+      {
+        "name": "side_mirror_c1_intact",
+        "view": "side",
+        "damaged": false,
+        "pred_view": "side",
+        "view_conf": 0.671,
+        "pred_damaged": false,
+        "conf": 0.748,
+        "p_damaged": 0.252
+      },
+      {
+        "name": "side_mirror_c1_scratches",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.561,
+        "pred_damaged": true,
+        "conf": 0.757,
+        "p_damaged": 0.757
+      },
+      {
+        "name": "side_mirror_c2_crumple",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.512,
+        "pred_damaged": true,
+        "conf": 0.834,
+        "p_damaged": 0.834
+      },
+      {
+        "name": "side_mirror_c2_orange",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.557,
+        "pred_damaged": true,
+        "conf": 0.507,
+        "p_damaged": 0.507
+      },
+      {
+        "name": "side_mirror_c2_scratches",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.571,
+        "pred_damaged": true,
+        "conf": 0.875,
+        "p_damaged": 0.875
+      }
+    ]
+  },
+  "official": {
+    "n": 3,
+    "view_accuracy": 0.0,
+    "view_abstentions": 3,
+    "damage_accuracy": 1.0,
+    "damage_precision": 1.0,
+    "damage_recall": 1.0,
+    "damage_confusion": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2
+    },
+    "confident_share": 1.0,
+    "confident_damage_accuracy": 1.0,
+    "latency_ms_mean": 322.4,
+    "rows": [
+      {
+        "name": "damage-left-side",
+        "view": "side",
+        "damaged": true,
+        "pred_view": "unknown",
+        "view_conf": 0.574,
+        "pred_damaged": true,
+        "conf": 0.934,
+        "p_damaged": 0.934
+      },
+      {
+        "name": "damage-front-bumper",
+        "view": "front",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.497,
+        "pred_damaged": false,
+        "conf": 0.635,
+        "p_damaged": 0.365
+      },
+      {
+        "name": "damage-rear-view",
+        "view": "rear",
+        "damaged": false,
+        "pred_view": "unknown",
+        "view_conf": 0.462,
+        "pred_damaged": false,
+        "conf": 0.824,
+        "p_damaged": 0.176
+      }
+    ]
+  }
+}

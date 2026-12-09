@@ -1,5 +1,5 @@
 {
-  "vision_model_plugged": false,
+  "vision_model_plugged": true,
   "splits": {
     "official": {
       "n": 4,
@@ -49,7 +49,7 @@
           1.0
         ],
         "None": [
-          0.15
+          0.35
         ],
         "1": [
           1.0
@@ -59,7 +59,7 @@
       "errors": []
     },
     "dev": {
-      "n": 30,
+      "n": 33,
       "decision_accuracy": 1.0,
       "route_accuracy": 1.0,
       "decision_and_route_accuracy": 1.0,
@@ -72,7 +72,7 @@
         },
         "human_review": {
           "automatic": 0,
-          "human_review": 9,
+          "human_review": 12,
           "fraud_review": 0
         },
         "fraud_review": {
@@ -83,17 +83,17 @@
       },
       "automatic_precision": 1.0,
       "review_precision": 1.0,
-      "human_review_rate": 0.5,
+      "human_review_rate": 0.545,
       "decisions_without_valid_citation": 0,
       "citation_validity_rate": 1.0,
       "required_clauses_cited_rate": 1.0,
       "rag_recall_at_3": 1.0,
       "fraud": {
-        "n": 24,
+        "n": 27,
         "tp": 6,
         "fp": 0,
         "fn": 0,
-        "tn": 18,
+        "tn": 21,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
@@ -117,6 +117,9 @@
           0.0,
           0.0,
           0.0,
+          0.2,
+          0.2,
+          0.2,
           0.3,
           0.3,
           0.3
@@ -142,10 +145,10 @@
       "errors": []
     },
     "test": {
-      "n": 30,
+      "n": 33,
       "decision_accuracy": 1.0,
-      "route_accuracy": 0.967,
-      "decision_and_route_accuracy": 0.967,
+      "route_accuracy": 0.97,
+      "decision_and_route_accuracy": 0.97,
       "eligible_amount_accuracy": 1.0,
       "route_confusion": {
         "automatic": {
@@ -155,7 +158,7 @@
         },
         "human_review": {
           "automatic": 0,
-          "human_review": 8,
+          "human_review": 11,
           "fraud_review": 1
         },
         "fraud_review": {
@@ -166,17 +169,17 @@
       },
       "automatic_precision": 1.0,
       "review_precision": 1.0,
-      "human_review_rate": 0.5,
+      "human_review_rate": 0.545,
       "decisions_without_valid_citation": 0,
       "citation_validity_rate": 1.0,
       "required_clauses_cited_rate": 1.0,
       "rag_recall_at_3": 1.0,
       "fraud": {
-        "n": 24,
+        "n": 27,
         "tp": 6,
         "fp": 1,
         "fn": 0,
-        "tn": 17,
+        "tn": 20,
         "precision": 0.857,
         "recall": 1.0,
         "f1": 0.923,
@@ -202,6 +205,9 @@
           0.0,
           0.0,
           0.0,
+          0.2,
+          0.2,
+          0.2,
           0.3,
           0.3,
           0.45
@@ -248,10 +254,10 @@
     }
   },
   "all_cases": {
-    "n": 64,
+    "n": 70,
     "decision_accuracy": 1.0,
-    "route_accuracy": 0.984,
-    "decision_and_route_accuracy": 0.984,
+    "route_accuracy": 0.986,
+    "decision_and_route_accuracy": 0.986,
     "eligible_amount_accuracy": 1.0,
     "route_confusion": {
       "automatic": {
@@ -261,7 +267,7 @@
       },
       "human_review": {
         "automatic": 0,
-        "human_review": 18,
+        "human_review": 24,
         "fraud_review": 1
       },
       "fraud_review": {
@@ -272,17 +278,17 @@
     },
     "automatic_precision": 1.0,
     "review_precision": 1.0,
-    "human_review_rate": 0.5,
+    "human_review_rate": 0.543,
     "decisions_without_valid_citation": 0,
     "citation_validity_rate": 1.0,
     "required_clauses_cited_rate": 1.0,
     "rag_recall_at_3": 1.0,
     "fraud": {
-      "n": 51,
+      "n": 57,
       "tp": 13,
       "fp": 1,
       "fn": 0,
-      "tn": 37,
+      "tn": 43,
       "precision": 0.929,
       "recall": 1.0,
       "f1": 0.963,
@@ -324,6 +330,12 @@
         0.0,
         0.0,
         0.0,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
         0.3,
         0.3,
         0.3,
@@ -345,7 +357,7 @@
         0.0,
         0.0,
         0.0,
-        0.15
+        0.35
       ],
       "1": [
         0.5,
@@ -387,15 +399,13 @@
     ]
   },
   "pending_vision_cases": {
-    "n": 6,
+    "n": 0,
     "note": "need the vision model (R7); not counted above",
-    "current_routes": {
-      "automatic": 6
-    }
+    "current_routes": {}
   },
   "threshold_tuning": {
     "f1_by_threshold_on_dev": {
-      "0.20": 0.8,
+      "0.20": 0.667,
       "0.25": 0.8,
       "0.30": 0.8,
       "0.35": 1.0,
@@ -435,9 +445,9 @@
   },
   "operations": {
     "cases": 70,
-    "latency_ms_mean": 41.7,
-    "latency_ms_p95": 58.3,
-    "cold_start_ms": 20260.3,
+    "latency_ms_mean": 663.6,
+    "latency_ms_p95": 836.6,
+    "cold_start_ms": 8614.4,
     "agent_failures": {},
     "agent_failure_rate": {},
     "letter_generator": "template",

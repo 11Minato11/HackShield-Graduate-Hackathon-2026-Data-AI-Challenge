@@ -156,7 +156,8 @@ _lock = threading.Lock()
 def get_retriever(contract: str = "base") -> ContractRetriever:
     with _lock:
         if contract not in _retrievers:
-            _retrievers[contract] = ContractRetriever(clause_registry(contract))
+            with config.MODEL_LOAD_LOCK:
+                _retrievers[contract] = ContractRetriever(clause_registry(contract))
         return _retrievers[contract]
 
 

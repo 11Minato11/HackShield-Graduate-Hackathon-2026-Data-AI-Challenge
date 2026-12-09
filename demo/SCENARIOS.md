@@ -189,7 +189,7 @@ Pourquoi : Les pannes mecaniques sont exclues (clause C-02). Le risque fraude re
 - **Date** : 2026-11-19
 - **Type** : Collision
 - **Montant reclame** : 3100 EUR
-- **Photos** : `photo-avant.svg`
+- **Photos** : `photo-cote-gauche.svg`
 - **Devis** : `devis-panne.txt`
 
 Description :
@@ -253,7 +253,7 @@ Pourquoi : Recit incertain sans zone : le modele s'abstient, un humain verifie.
 - **Date** : 2026-11-17
 - **Type** : Collision
 - **Montant reclame** : 240 EUR
-- **Photos** : `photo-avant.svg`
+- **Photos** : `photo-arriere-rayure.svg`
 - **Devis** : `devis-petit-montant.txt`
 
 Description :

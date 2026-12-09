@@ -1,6 +1,6 @@
 {
   "claim_id": "CLM-GEN-CORR-05",
-  "total_ms": 29.5,
+  "total_ms": 28.5,
   "nodes": [
     {
       "node": "validate",
@@ -28,13 +28,13 @@
     },
     {
       "node": "description_agent",
-      "ms": 12.9,
+      "ms": 12.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 14.1,
+      "ms": 13.6,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 15.6,
+      "ms": 15.0,
       "status": "ok",
       "error": null
     },
