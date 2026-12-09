@@ -27,6 +27,24 @@
       "status": "available",
       "sha256": "d008fd53beaa26ee1fd13746b8ccf62ceea29b2fa6213af10926b31341c26243",
       "size_mb": 0.0
+    },
+    {
+      "name": "base-clip",
+      "description": "CLIP ViT-B/32 pre-entraine, non modifie (OpenAI, MIT) : vision zero-shot et embeddings de la couche photo",
+      "asset": "base-clip.zip",
+      "target": "models/base/clip-vit-base-patch32",
+      "status": "available",
+      "sha256": "683daef87784d790a85d5503c3b793a418c2990436cdf1be8fb2515eb0ed1c0f",
+      "size_mb": 392.7
+    },
+    {
+      "name": "base-minilm-rag",
+      "description": "MiniLM multilingue pre-entraine, non modifie (sentence-transformers, Apache 2.0) : recherche de clauses",
+      "asset": "base-minilm-rag.zip",
+      "target": "models/base/paraphrase-multilingual-MiniLM-L12-v2",
+      "status": "available",
+      "sha256": "72636cd1e58c43e325232d0900d7ed3f19ce95feb7797d4169aa2a2c75f60939",
+      "size_mb": 435.1
     }
   ],
   "huggingface": [

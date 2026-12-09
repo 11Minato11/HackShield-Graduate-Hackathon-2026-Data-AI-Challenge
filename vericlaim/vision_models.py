@@ -102,8 +102,9 @@ class ClipZoneModel:
 
         torch.set_num_threads(config.TORCH_THREADS)
         self.torch = torch
-        self.model = CLIPModel.from_pretrained(model_id).eval()
-        self.proc = CLIPProcessor.from_pretrained(model_id)
+        source = config.local_or_hub(model_id)
+        self.model = CLIPModel.from_pretrained(source).eval()
+        self.proc = CLIPProcessor.from_pretrained(source)
         self.views = self._classes(VIEW_PROMPTS)
         self.damage = self._classes(DAMAGE_PROMPTS)
         # Linear probes for real photos (training/vision/train_clip_probe.py)

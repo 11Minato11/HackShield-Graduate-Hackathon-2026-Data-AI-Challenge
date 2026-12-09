@@ -77,10 +77,13 @@ l'installe dans `models/` :
 | --- | --- | ---: | --- |
 | Description (MiniLM fine-tuné, 4 têtes) | `minilm-description-encoder.zip` | 221 Mo | disponible |
 | Vision (EfficientNet-B0 fine-tuné VehiDE) | `vision-vehide-cnn.zip` | 15 Mo | disponible |
-| Vision (CLIP ViT-B/32 zéro-shot) | Hugging Face | 600 Mo | téléchargé automatiquement |
+| Vision (CLIP ViT-B/32 pré-entraîné, non modifié, MIT) | `base-clip.zip` | 393 Mo | disponible |
 | Vision (couche CLIP « abîmé / intact » pour photos réelles) | `vision-clip-probe.zip` | 2 Ko | disponible |
-| Base RAG (MiniLM multilingue) | Hugging Face | 470 Mo | téléchargé automatiquement |
+| Recherche de clauses (MiniLM multilingue pré-entraîné, non modifié, Apache 2.0) | `base-minilm-rag.zip` | 435 Mo | disponible |
 | Générateur de texte (optionnel) | `ollama pull gemma3:4b` | 3,3 Go | **à installer soi-même** ([Ollama](https://ollama.com/download)), puis `LLM_MODEL=ollama/gemma3:4b` |
+
+Tous les modèles sont dans la Release : l'installation ne dépend pas de Hugging Face. Si un modèle de base
+manque dans `models/base/`, il est pris sur Hugging Face.
 
 **Sans aucun modèle, la chaîne fonctionne quand même** : l'agent concerné répond `unknown` (confiance 0) et les
 autres agents décident. Pour réentraîner le modèle de description au lieu de le télécharger :

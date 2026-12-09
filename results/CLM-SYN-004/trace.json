@@ -1,22 +1,22 @@
 {
   "claim_id": "CLM-SYN-004",
-  "total_ms": 73.3,
+  "total_ms": 67.1,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.5,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "form_agent",
       "ms": 0.2,
       "status": "ok",
       "error": null
     },
     {
+      "node": "form_agent",
+      "ms": 0.3,
+      "status": "ok",
+      "error": null
+    },
+    {
       "node": "doc_agent",
-      "ms": 1.0,
+      "ms": 0.6,
       "status": "ok",
       "error": null
     },
@@ -28,19 +28,19 @@
     },
     {
       "node": "description_agent",
-      "ms": 31.1,
+      "ms": 24.3,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 32.8,
+      "ms": 25.6,
       "status": "ok",
       "error": null
     },
     {
       "node": "consistency",
-      "ms": 0.1,
+      "ms": 0.0,
       "status": "ok",
       "error": null
     },
@@ -52,13 +52,13 @@
     },
     {
       "node": "contract_rag",
-      "ms": 40.3,
+      "ms": 41.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "arbiter",
-      "ms": 0.1,
+      "ms": 0.2,
       "status": "ok",
       "error": null
     },

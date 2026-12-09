@@ -129,7 +129,7 @@ class ContractRetriever:
         if config.RAG_USE_EMBEDDINGS:
             try:
                 from sentence_transformers import SentenceTransformer
-                self.embedder = SentenceTransformer(config.RAG_EMBEDDING_MODEL, device="cpu")
+                self.embedder = SentenceTransformer(config.local_or_hub(config.RAG_EMBEDDING_MODEL), device="cpu")
                 self.doc_vecs = self.embedder.encode(self.texts, normalize_embeddings=True)
                 self.mode = "hybrid"
             except Exception:  # noqa: BLE001 - offline or missing model: BM25 only

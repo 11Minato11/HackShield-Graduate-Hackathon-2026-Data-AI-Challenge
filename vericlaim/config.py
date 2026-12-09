@@ -46,6 +46,15 @@ RAG_TOP_K = 3
 RAG_TOP_K_EXTENDED = 6                          # 24 clauses: a covered claim needs ~6 of them
 RAG_USE_EMBEDDINGS = os.getenv("VERICLAIM_RAG_EMBEDDINGS", "1") != "0"
 RAG_EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# Pre-trained base models (CLIP, RAG MiniLM) are also published in the GitHub
+# Release and installed in models/base/<name> by scripts/download_models.py.
+BASE_MODELS_DIR = ROOT / "models" / "base"
+
+
+def local_or_hub(repo_id: str) -> str:
+    """Local copy in models/base/ if installed, otherwise the Hugging Face id (cache / download)."""
+    path = BASE_MODELS_DIR / repo_id.split("/")[-1]
+    return str(path) if (path / "config.json").exists() else repo_id
 # transformers imports its classes lazily and is not safe when two agent
 # threads load models at the same moment: every model load takes this lock.
 MODEL_LOAD_LOCK = threading.RLock()

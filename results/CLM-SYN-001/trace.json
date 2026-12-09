@@ -1,64 +1,64 @@
 {
   "claim_id": "CLM-SYN-001",
-  "total_ms": 5759.0,
+  "total_ms": 7130.3,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.5,
+      "ms": 1.2,
       "status": "ok",
       "error": null
     },
     {
       "node": "form_agent",
-      "ms": 0.2,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "doc_agent",
-      "ms": 1.9,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "description_agent",
-      "ms": 34.3,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "vision_agent",
-      "ms": 5682.0,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "readers",
-      "ms": 5686.6,
-      "status": "ok",
-      "error": null
-    },
-    {
-      "node": "consistency",
       "ms": 0.1,
       "status": "ok",
       "error": null
     },
     {
+      "node": "doc_agent",
+      "ms": 1.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "description_agent",
+      "ms": 24.2,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "vision_agent",
+      "ms": 7069.2,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "readers",
+      "ms": 7072.3,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "node": "consistency",
+      "ms": 0.0,
+      "status": "ok",
+      "error": null
+    },
+    {
       "node": "fraud",
-      "ms": 0.4,
+      "ms": 0.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "contract_rag",
-      "ms": 38.7,
+      "ms": 34.2,
       "status": "ok",
       "error": null
     },
     {
       "node": "arbiter",
-      "ms": 0.9,
+      "ms": 0.4,
       "status": "ok",
       "error": null
     },

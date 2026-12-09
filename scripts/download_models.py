@@ -90,12 +90,15 @@ def main() -> None:
         failed |= status.startswith(("CHECKSUM", "missing"))
         print(f"  - {entry['name']}: {status}")
 
-    print("2. Hugging Face base models (contract RAG, CLIP)")
+    print("2. Hugging Face base models (fallback if not installed from the Release)")
     if args.skip_huggingface:
         print("  skipped")
     else:
         from huggingface_hub import snapshot_download
         for repo in manifest["huggingface"]:
+            if (ROOT / "models" / "base" / repo.split("/")[-1] / "config.json").exists():
+                print(f"  - {repo}: installed from the Release (models/base), not needed")
+                continue
             snapshot_download(repo)
             print(f"  - {repo}: ok")
 
