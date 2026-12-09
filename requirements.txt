@@ -16,8 +16,9 @@ streamlit>=1.40
 pandas>=2.0
 pytest>=8.0
 
-# Vision (teammate) - optional until the vision model is plugged
+# Vision (CLIP zero-shot + photo probe, VehiDE CNN)
 # cairosvg>=2.7             # SVG -> PNG (needs the Cairo DLL on Windows)
 timm>=0.9                   # VehiDE CNN (EfficientNet-B0)
 playwright>=1.40            # SVG -> PNG without Cairo (then: python -m playwright install chromium)
-kagglehub>=0.3              # VehiDE download (training only)
+kagglehub>=0.3              # VehiDE / car-damage downloads (training only)
+scikit-learn>=1.3           # CLIP photo probe (training only)

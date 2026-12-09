@@ -90,13 +90,14 @@
 
 <!-- ============================================================ 1 TEAM -->
 <h2>1. Équipe et répartition du travail</h2>
+<p>Nom de l'équipe (celui de l'inscription) : <b>Mohammadia Shields</b>. Branche : <code>BRANCH_Mohammadia_Shields</code>.</p>
 <table>
-  <tr><th style="width:22%">Membre</th><th>Responsabilités principales</th></tr>
-  <tr><td><b>Othmane Boudi</b></td><td>Extraction : validation du dossier, agent formulaire, agent devis, encodeur de
+  <tr><th style="width:18%">Membre</th><th style="width:24%">E-mail</th><th>Responsabilités principales</th></tr>
+  <tr><td><b>Othmane Boudi</b></td><td class="email" data-member="othmane"></td><td>Extraction : validation du dossier, agent formulaire, agent devis, encodeur de
     description (jeu de données, fine-tuning, évaluation). Règles de cohérence entre les pièces (R1 à R7).</td></tr>
-  <tr><td><b>Yassine Saidi</b></td><td>Vision : CLIP zéro-shot sur les illustrations, couche apprise pour les photos
+  <tr><td><b>Yassine Saidi</b></td><td class="email" data-member="yassine"></td><td>Vision : CLIP zéro-shot sur les illustrations, couche apprise pour les photos
     réelles, CNN fine-tuné sur VehiDE (types de dégâts et gravité), rendu sécurisé des SVG, évaluation de la vision.</td></tr>
-  <tr><td><b>Ensemble</b></td><td>Architecture générale (agents, carnet de preuves, arbitre aveugle), logique de
+  <tr><td><b>Ensemble</b></td><td></td><td>Architecture générale (agents, carnet de preuves, arbitre aveugle), logique de
     décision et recherche des clauses du contrat.</td></tr>
 </table>
 
@@ -170,7 +171,7 @@ et la chaîne continue avec les preuves disponibles.</p>
   <tr><td>Formulaire</td><td>lecture directe des champs et de la police d'assurance</td><td>date, type, montant, période, garanties, franchise</td></tr>
   <tr><td>Description</td><td>MiniLM multilingue fine-tuné, 4 têtes ; seuil 0,6 sinon « inconnu »</td><td>type d'événement, zone, gravité, récit vague</td></tr>
   <tr><td>Devis</td><td>expressions régulières et dictionnaire de pièces</td><td>montant, date, zone réparée</td></tr>
-  <tr><td>Vision</td><td>voir section 4.2</td><td>abîmé / intact, vue, types de dégâts, gravité, netteté</td></tr>
+  <tr><td>Vision</td><td>voir section 5.2</td><td>abîmé / intact, vue, types de dégâts, gravité, netteté</td></tr>
   <tr><td>Cohérence</td><td>7 règles comparant les preuves deux à deux</td><td>incohérences avec gravité et preuves</td></tr>
   <tr><td>Risque</td><td>somme pondérée de signaux, plafonnée à 1</td><td>score, signaux expliqués</td></tr>
   <tr><td>Clauses</td><td>recherche hybride BM25 + embeddings ; requête construite à partir des preuves</td><td>clauses candidates</td></tr>
@@ -206,9 +207,25 @@ un contrat réaliste.</p>
 compte de cette exposition, et les signaux bruts restent visibles dans la décision.</p>
 
 <!-- ============================================================ 4 AI MODELS -->
-<h2>4. Les modèles d'IA</h2>
+<h2>4. Données utilisées et sources</h2>
+<table>
+  <tr><th style="width:27%">Données</th><th style="width:27%">Source et licence</th><th>Usage</th></tr>
+  <tr><td>4 dossiers synthétiques, polices, contrat de 5 clauses, corrigés</td><td>kit de départ des organisateurs</td><td>dossiers officiels, test final</td></tr>
+  <tr><td>3 illustrations SVG et un devis</td><td>kit de départ (<code>data/sample-claim</code>)</td><td>pièces des dossiers officiels</td></tr>
+  <tr><td>66 dossiers perturbés à réponse connue</td><td>générés par nous (<code>eval/generate_cases.py</code>)</td><td>évaluation dev (33) / test (33)</td></tr>
+  <tr><td>664 descriptions FR / EN + 141 copies sans accents</td><td>écrites et étiquetées par l'équipe</td><td>fine-tuning de l'encodeur de description</td></tr>
+  <tr><td>Contrat étendu (24 clauses) et 8 polices</td><td>écrits par l'équipe, fictifs</td><td>simulation d'un contrat réaliste, 24 dossiers</td></tr>
+  <tr><td>48 dessins dérivés des 3 illustrations</td><td>générés par nous (<code>eval/vision_eval.py</code>)</td><td>réglage (12) et test (36) de CLIP</td></tr>
+  <tr><td>VehiDE : 13 945 photos de dégâts annotées</td><td>Kaggle, licence Apache 2.0</td><td>CNN : 10 447 train / 1 160 dev / 2 322 test</td></tr>
+  <tr><td>Car damage detection : photos abîmées / intactes</td><td>Kaggle <code>anujms/car-damage-detection</code>, licence non indiquée</td><td>couche CLIP photos : 1 830 train / 457 validation</td></tr>
+  <tr><td>Modèles pré-entraînés CLIP ViT-B/32 et MiniLM multilingue</td><td>Hugging Face ; licences MIT et Apache 2.0</td><td>vision, recherche de clauses, base de l'encodeur</td></tr>
+</table>
+<p class="note">Les images des jeux Kaggle ne sont jamais poussées sur GitHub : elles restent sur la machine d'entraînement.
+Aucune donnée personnelle réelle n'est utilisée.</p>
 
-<h3>4.1 Encodeur de description (Othmane Boudi)</h3>
+<h2>5. Modèles, algorithmes et technologies</h2>
+
+<h3>5.1 Encodeur de description (Othmane Boudi)</h3>
 <p>Un seul encodeur multilingue (<code>paraphrase-multilingual-MiniLM-L12-v2</code>, 118 M paramètres) avec quatre
 têtes de classification : type d'événement, zone du véhicule, gravité, récit vague. Il permet de comparer le récit du
 client au type déclaré (R4), à la zone du devis (R5) et au montant (R6).</p>
@@ -227,9 +244,9 @@ client au type déclaré (R4), à la zone du devis (R5) et au montant (R6).</p>
   <tr><td>Récit vague</td><td class="n">0,99</td><td class="n">0,99</td><td class="n">100 %</td></tr>
 </table>
 <p class="note">Latence CPU 20 ms par description. Limite : les phrases d'entraînement et de validation ont le même
-auteur, donc ces scores sont optimistes (voir section 8).</p>
+auteur, donc ces scores sont optimistes (voir section 10).</p>
 
-<h3>4.2 Vision : trois modèles selon le type d'image (Yassine Saidi)</h3>
+<h3>5.2 Vision : trois modèles selon le type d'image (Yassine Saidi)</h3>
 <p>Les photos du kit fourni sont des illustrations SVG ; les clients réels envoient des photos. Un seul modèle ne
 convient pas aux deux : l'agent vision choisit donc le modèle selon le type d'image.</p>
 <table>
@@ -258,15 +275,27 @@ de réentraîner CLIP, nous gardons ses représentations et apprenons une régre
 
 <figure><img src="img/evaluation-vision.png" style="width:82%"><figcaption>Tableau d'évaluation de l'application : les trois modèles de vision.</figcaption></figure>
 
-<h3>4.3 Recherche de clauses</h3>
+<h3>5.3 Recherche de clauses</h3>
 <p>La requête n'est pas le texte du client : elle est construite à partir des preuves (type d'événement, zone,
 signaux). La recherche combine BM25 (mots exacts) et les embeddings MiniLM multilingues (sens). Rappel@3 = 1,00 sur
 le contrat officiel ; rappel@6 = 1,00 sur le contrat étendu de 24 clauses. La recherche propose des clauses ;
 l'arbitre applique celles dont le rôle correspond, et chaque vérification est enregistrée avec l'indication « retrouvée
 aussi par la recherche ».</p>
 
+<h3>5.4 Technologies</h3>
+<table>
+  <tr><th style="width:24%">Domaine</th><th>Outils</th></tr>
+  <tr><td>Langage et schémas</td><td>Python 3.11, Pydantic 2, JSON Schema</td></tr>
+  <tr><td>Modèles</td><td>PyTorch, Hugging Face transformers, sentence-transformers, timm (EfficientNet-B0), scikit-learn (couche CLIP)</td></tr>
+  <tr><td>Lecture des pièces</td><td>OpenCV (images, netteté), pdfplumber (devis), Chromium sans tête via Playwright (rendu des SVG)</td></tr>
+  <tr><td>Recherche de clauses</td><td>BM25 (implémentation maison) + embeddings MiniLM, score hybride 50 / 50</td></tr>
+  <tr><td>Orchestration</td><td>graphe fixe écrit en Python, agents de lecture en parallèle (threads), trace par étape</td></tr>
+  <tr><td>Application</td><td>Streamlit, Altair</td></tr>
+  <tr><td>Tests et matériel</td><td>pytest (84 tests) ; entraînement sur un portable avec RTX 4060 (8 Go) ; inférence sur CPU</td></tr>
+</table>
+
 <!-- ============================================================ 5 CONSISTENCY & FRAUD -->
-<h2>5. Cohérence et score de risque</h2>
+<h2>6. Cohérence et score de risque</h2>
 <p>Les règles ne lisent que le carnet de preuves. Une valeur inconnue ou peu sûre ne crée jamais d'incohérence.</p>
 <table>
   <tr><th style="width:7%">Règle</th><th>Contrôle</th><th style="width:12%">Gravité</th><th>Signal de risque</th><th class="n">Poids</th></tr>
@@ -296,8 +325,21 @@ test n'a pas servi à ce réglage.</p>
 raisonnement de l'arbitre (Q4 déclenchée), explication, signaux de risque pondérés et incohérences entre pièces.</figcaption></figure>
 
 <!-- ============================================================ 6 EVALUATION -->
-<h2>6. Évaluation</h2>
-<h3>6.1 Les quatre dossiers officiels</h3>
+<h2>7. Modifications apportées au projet de départ</h2>
+<ul>
+  <li><b>Ajouté :</b> la chaîne de traitement (<code>vericlaim/</code>), l'application (<code>app/</code>), l'entraînement
+    (<code>training/</code>), l'évaluation (<code>eval/</code>), 84 tests (<code>tests/</code>), les résultats
+    (<code>results/</code>), 14 scénarios de démonstration (<code>demo/</code>), le contrat étendu
+    (<code>data/extended/</code>), l'installateur des modèles (<code>scripts/</code>) et ce rapport (<code>docs/</code>).</li>
+  <li><b>Renommé :</b> le README d'origine devient <code>CHALLENGE.md</code> ; le nouveau README décrit notre solution.</li>
+  <li><b>Complété :</b> <code>.gitignore</code> (modèles, images des jeux Kaggle, saisies du portail) et la checklist
+    <code>SUBMISSION.md</code>, avec le lien vers la preuve de chaque point.</li>
+  <li><b>Non modifié :</b> les données fournies (dossiers, polices, contrat, illustrations, corrigés) et le schéma de
+    l'EvidenceStore, que nous respectons tel quel.</li>
+</ul>
+
+<h2>8. Évaluation</h2>
+<h3>8.1 Exemples de prédictions correctes : les quatre dossiers officiels</h3>
 <table>
   <tr><th>Dossier</th><th>Ce que le système relève</th><th>Décision</th><th>Route</th><th>Risque</th><th class="n">Montant</th><th>Clauses</th></tr>
   <tr><td class="id">CLM-SYN-001</td><td>montants égaux, devis postérieur, dans la période, collision couverte</td><td>couvert</td><td>automatique</td><td>faible (0,00)</td><td class="n">1 550 €</td><td>C-01, C-05</td></tr>
@@ -305,14 +347,18 @@ raisonnement de l'arbitre (Q4 déclenchée), explication, signaux de risque pond
   <tr><td class="id">CLM-SYN-003</td><td>9 800 € réclamés pour 1 850 € au devis ; devis antérieur au sinistre ; récit vague</td><td>indéterminé</td><td>revue fraude</td><td>élevé (1,00)</td><td class="n">—</td><td>C-01, C-04</td></tr>
   <tr><td class="id">CLM-SYN-004</td><td>panne mécanique exclue ; police responsabilité civile seule</td><td>non couvert</td><td>automatique</td><td>faible</td><td class="n">0 €</td><td>C-02</td></tr>
 </table>
-<p>Les quatre décisions sont conformes au corrigé <code>expected-results.json</code>, et toutes les citations existent.</p>
+<p>Les quatre décisions sont conformes au corrigé <code>expected-results.json</code>, et toutes les citations existent.
+Un autre exemple correct, sur le contrat étendu (<code>CLM-EXT-X03</code>, véhicule ancien) :
+<code>min(devis 2900, réclamé 2900) = 2900 ; plafond 2500 (I-02) ; vétusté 30 % −750 (I-03) ; franchise −300 (I-01) = 1450 EUR</code>.</p>
 
-<h3>6.2 Protocole</h3>
+<h3>8.2 Cas de test et protocole</h3>
 <p>Quatre dossiers ne suffisent pas à mesurer un système. Nous avons généré 66 dossiers à réponse connue en
 perturbant les dossiers officiels, une perturbation à la fois : montant gonflé, devis antidaté, sinistre hors
 période, panne mécanique, garantie absente, pièce supprimée, fichier illisible, franchise supérieure au devis, type
 contradictoire, photo sans dégât. Ils sont répartis en <b>dev (33)</b> pour le réglage et <b>test (33)</b> pour la
 mesure. Le corrigé de chaque cas découle de la perturbation et non de la sortie du système.</p>
+
+<h3>8.3 Résultats : exactitude des décisions, taux de revue humaine, détection de fraude</h3>
 
 <table>
   <tr><th>Jeu</th><th class="n">n</th><th class="n">Décision exacte</th><th class="n">Route exacte</th><th class="n">Montant exact</th><th class="n">Revue humaine</th><th class="n">Fraude P / R / F1</th><th class="n">Citations invalides</th></tr>
@@ -343,7 +389,7 @@ mesure. Le corrigé de chaque cas découle de la perturbation et non de la sorti
 </div>
 </div>
 
-<h3>6.3 Analyse des erreurs</h3>
+<h3>8.4 Erreurs et faux positifs</h3>
 <ul>
   <li><b>Faux positif fraude (test), <code>CLM-GEN-TYPE-05</code>.</b> Une collision est déclarée mais le récit décrit
     une panne. Deux signaux se déclenchent : type incohérent (0,30) et gravité / montant (0,15). Le score reste sous
@@ -356,7 +402,7 @@ mesure. Le corrigé de chaque cas découle de la perturbation et non de la sorti
     probabilité de 0,6, sinon elle vaut « inconnue » et ne crée aucune incohérence.</li>
 </ul>
 
-<h3>6.4 Robustesse et exploitation</h3>
+<h3>8.5 Robustesse, temps de traitement et coût</h3>
 <table>
   <tr><th style="width:40%">Situation (dossier CLM-SYN-001)</th><th>Comportement</th></tr>
   <tr><td>Photo retirée</td><td>revue humaine, cite C-03 (pièces obligatoires)</td></tr>
@@ -371,7 +417,7 @@ mesure. Le corrigé de chaque cas découle de la perturbation et non de la sorti
 </table>
 
 <!-- ============================================================ 7 APP -->
-<h2>7. L'application</h2>
+<h2>9. L'application</h2>
 <p>Une application Streamlit montre le système à ses trois publics :</p>
 <ul>
   <li><b>Espace client :</b> déclaration avec vérification en direct (dates, type compris, devis lu, photo) et réponse
@@ -389,7 +435,7 @@ et sans plainte, photo sans dégât…) se chargent en un clic dans le mode dém
 (<code>demo/SCENARIOS.md</code>).</p>
 
 <!-- ============================================================ 8 LIMITS -->
-<h2>8. Limites et risques</h2>
+<h2>10. Limites du système</h2>
 <ul>
   <li><b>Données synthétiques.</b> Les dossiers, contrats et cas d'évaluation sont fictifs et générés par nous : ils
     mesurent le respect des règles, pas la performance sur de vrais dossiers clients. Un test sur des dossiers réels
@@ -410,7 +456,37 @@ et sans plainte, photo sans dégât…) se chargent en un clic dans le mode dém
 </ul>
 
 <!-- ============================================================ 9 REPRO -->
-<h2>9. Reproduire les résultats</h2>
+<h2>11. Défis rencontrés et améliorations futures</h2>
+<h3>Défis</h3>
+<ul>
+  <li><b>Évaluer sans vraie vérité terrain.</b> Quatre dossiers ne mesurent rien. Nous avons construit un générateur de
+    perturbations à réponse connue, avec un jeu de test jamais utilisé pour le réglage.</li>
+  <li><b>Des dessins dans le kit, des photos dans la réalité.</b> CLIP, réglé sur les dessins, se trompait une fois sur
+    deux sur de vraies photos (0,44). Nous avons ajouté une couche apprise pour les photos (0,945) et gardé les
+    prompts pour les dessins.</li>
+  <li><b>Un SVG qui donne la réponse.</b> Le texte caché dans les illustrations (« aucun dommage notable ») aurait permis
+    de « tricher ». Il est supprimé avant l'analyse.</li>
+  <li><b>Des poids de fraude mal calibrés.</b> Au départ, un seul signal fort ne suffisait pas à déclencher la revue. Les
+    poids ont été corrigés sur le jeu dev uniquement (section 6).</li>
+  <li><b>Des bugs d'intégration.</b> Deux agents qui chargeaient leurs modèles en même temps faisaient échouer
+    l'import de CLIP (corrigé par un verrou) ; une version récente d'OpenCV rendait toutes les photos JPG
+    « illisibles » (corrigé, avec un test de non-régression).</li>
+  <li><b>Un seul ordinateur portable.</b> Tous les entraînements ont tenu sur une carte RTX 4060 de 8 Go (11 minutes pour
+    le CNN, moins de 2 minutes pour l'encodeur) et l'inférence tourne sur CPU.</li>
+</ul>
+<h3>Améliorations futures</h3>
+<ul>
+  <li>Mesurer le système sur de vrais dossiers anonymisés, et l'encodeur sur des phrases écrites par d'autres personnes.</li>
+  <li>Apprendre la vue (avant, arrière, côté, gauche / droite) sur des photos réelles étiquetées, pour que la règle R5
+    lise aussi les photos.</li>
+  <li>Calibrer le score de risque sur des fraudes réelles étiquetées plutôt que sur des perturbations.</li>
+  <li>Ajouter la déclaration audio du client (transcription, puis le même encodeur de description).</li>
+  <li>Faire reformuler la lettre par un modèle génératif sous contrôle : on vérifierait que chaque montant, date et
+    clause du modèle de texte se retrouve à l'identique, sinon on garde le modèle de texte.</li>
+  <li>Mettre la chaîne derrière une API, avec une base de données pour l'état des dossiers et un suivi des opérations.</li>
+</ul>
+
+<h2>12. Reproduire les résultats</h2>
 <pre>pip install -r requirements.txt
 python scripts/download_models.py          # modèles de la Release models-v1, empreinte vérifiée
 python -m vericlaim.run --all              # 4 dossiers officiels -> results/&lt;dossier&gt;/

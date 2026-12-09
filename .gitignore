@@ -27,3 +27,5 @@ results/CLM-PORTAL-*/
 
 # Local test kit (python demo/make_test_kit.py)
 demo/kit-test/
+docs/rapport/team.local.json
+docs/rapport/VeriClaim_Rapport_remise.pdf
