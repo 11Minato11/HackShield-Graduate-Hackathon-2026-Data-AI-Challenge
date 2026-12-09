@@ -130,7 +130,8 @@ with r1:
     labels = {"no_image": "Sans photo", "no_document": "Sans devis", "description_model_unavailable": "Sans modèle texte"}
     for k, v in m["robustness_clm_syn_001"].items():
         ui.check("info", f"{labels.get(k, k)} : {ui.DECISION[v['decision']][0]}, {ROUTES[v['route']]}")
-    ui.check("info", f"Cas en attente du modèle vision : {m['pending_vision_cases']['n']}")
+    if m["pending_vision_cases"]["n"]:
+        ui.check("info", f"Cas en attente du modèle vision : {m['pending_vision_cases']['n']}")
 with r2:
     if m.get("description_encoder"):
         st.markdown("##### Encodeur de description (validation)")
@@ -151,6 +152,32 @@ if ext_path.exists():
              (f"{e['clause_search_recall_at_6']:.0%}", "Rappel recherche", "top 6 sur 24 clauses")])
     st.caption("Ces dossiers ont été écrits en même temps que les règles : ils vérifient que chaque clause est "
                "appliquée comme prévu, pas une performance en conditions réelles.")
+
+vis_path, cnn_path = config.RESULTS_DIR / "metrics_vision.json", config.RESULTS_DIR / "metrics_vision_cnn.json"
+if vis_path.exists() or cnn_path.exists():
+    st.markdown("##### Vision : deux modèles")
+    v1, v2 = st.columns(2, gap="large")
+    if vis_path.exists():
+        v = load_json(vis_path)["test"]
+        with v1:
+            st.markdown("**CLIP zéro-shot** · abîmé / intact, sur 36 dessins de test jamais vus au réglage")
+            ui.kpis([(f"{v['damage_accuracy']:.0%}", "Exactitude", None),
+                     (f"{v['damage_precision']:.2f}", "Précision « abîmé »", "aucune fausse alerte"),
+                     (f"{v['damage_recall']:.2f}", "Rappel « abîmé »", "dégâts orange / arrière ratés")])
+            st.caption("Une réponse sûre (≥ 0,6) alimente R7 : photo intacte alors qu'un choc est déclaré "
+                       "→ revue humaine. La vue (avant / arrière / côté) n'est retenue qu'au-delà de 0,6.")
+    if cnn_path.exists():
+        c = load_json(cnn_path)
+        with v2:
+            st.markdown(f"**CNN EfficientNet-B0 fine-tuné sur VehiDE** · {c['n']['test']} photos réelles de test")
+            ui.kpis([(f"{c['test_types']['macro_f1']:.2f}", "F1 macro, 7 types", "multi-label"),
+                     (f"{c['test_severity']['accuracy']:.0%}", "Gravité exacte", f"référence {c['baseline_severity_accuracy']:.0%}"),
+                     (f"{c['train_minutes']:.0f} min", "Entraînement", "RTX 4060")])
+            types = pd.DataFrame([{"Type": ui.DAMAGE_FR.get(k, k), "F1": s["f1"]}
+                                  for k, s in c["test_types"].items() if k != "macro_f1"])
+            st.altair_chart(alt.Chart(types).mark_bar(cornerRadiusEnd=4, color=ui.INDIGO).encode(
+                x=alt.X("F1:Q", scale=alt.Scale(domain=[0, 1])), y=alt.Y("Type:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False, labelLimit=160)))
+                .properties(height=250), use_container_width=True)
 
 st.markdown("##### Limites connues")
 ui.limits()

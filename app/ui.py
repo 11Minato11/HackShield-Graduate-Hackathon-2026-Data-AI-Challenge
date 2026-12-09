@@ -297,7 +297,7 @@ def banner(d: dict) -> None:
 def pipeline(trace: list[dict] | None = None) -> None:
     steps = [("Validation", "rule", "pièces, police"), ("Formulaire", "rule", "lecture directe"),
              ("Description", "ai", "MiniLM 4 têtes"), ("Devis", "rule", "regex"),
-             ("Photos", "ai", "vision (à brancher)"), ("Cohérence", "rule", "R1 à R7"),
+             ("Photos", "ai", "CLIP + CNN VehiDE"), ("Cohérence", "rule", "R1 à R7"),
              ("Risque", "rule", "signaux pondérés"), ("Contrat", "ai", "RAG BM25 + embeddings"),
              ("Arbitre", "rule", "Q1 à Q5, aveugle"), ("Lettre", "rule", "template / SLM")]
     ms = {}
@@ -614,7 +614,7 @@ AGENTS = [  # (prefix, title, subtitle, icon, colour, kind)
     ("ev-form-", "Formulaire", "lecture directe des champs déclarés", "form", INDIGO, "règle"),
     ("ev-policy-", "Police du client", "conditions particulières (policies.json)", "book", "#0E8C87", "règle"),
     ("ev-pdf-", "Lecteur de devis", "extraction montant, date, zone", "doc", "#C27A0E", "règle"),
-    ("ev-image-", "Vision", "photos des dégâts (modèle à brancher)", "camera", "#B83227", "IA"),
+    ("ev-image-", "Vision", "photos des dégâts (CLIP, CNN VehiDE)", "camera", "#B83227", "IA"),
 ]
 
 
@@ -648,9 +648,34 @@ def agent_groups(evidences: list[dict]) -> None:
                     f'</span></div>{rows}</div>', unsafe_allow_html=True)
 
 
+DAMAGE_FR = {"scratch": "rayure", "dent": "bosse", "tear": "déchirure", "missing_part": "pièce manquante",
+             "broken_light": "optique cassée", "puncture": "perforation", "broken_glass": "vitre brisée"}
+
+
+def vision_summary(attrs: dict) -> str:
+    """One line for a photo evidence, in plain French."""
+    if attrs.get("status") != "ok":
+        return {"model_unavailable": "photo reçue, non analysée", "low_quality": "photo floue",
+                "svg_render_unavailable": "illustration non convertie"}.get(attrs.get("status"), "photo illisible")
+    if attrs.get("damaged") is False:
+        return "aucun dégât visible"
+    parts = ["dégât détecté"]
+    if attrs.get("damage_types"):
+        parts.append(", ".join(DAMAGE_FR.get(t, t) for t in attrs["damage_types"]))
+    sev = {"minor": "légère", "moderate": "moyenne", "major": "importante"}.get(attrs.get("severity"))
+    if sev:
+        parts.append(f"gravité {sev}")
+    zone = {"front": "vue avant", "rear": "vue arrière", "side": "vue de côté", "left": "côté gauche",
+            "right": "côté droit"}.get(attrs.get("zone"))
+    if zone:
+        parts.append(zone)
+    return " · ".join(parts)
+
+
 LIMITS = [
-    ("Vision non branchée", "les photos sont contrôlées (présence, lisibilité, flou) mais pas encore analysées : "
-                            "les règles R5 (zone) et R7 (photo intacte) ne s'appliquent pas aux images."),
+    ("Vision sur des dessins", "CLIP juge abîmé / intact (test : précision 1,0, rappel 0,63) mais rate des dégâts "
+                               "orange ou à l'arrière, et répond rarement sur la vue ; le CNN VehiDE (F1 0,76 sur "
+                               "photos réelles) ne s'applique pas aux illustrations SVG, hors de son domaine."),
     ("Données synthétiques", "dossiers, contrats et tests sont fictifs : les chiffres mesurent le respect des règles, "
                              "pas la performance sur de vrais dossiers clients."),
     ("Encodeur évalué par ses auteurs", "les phrases d'entraînement et de validation ont le même auteur : "

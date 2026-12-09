@@ -1,0 +1,155 @@
+{
+  "model": "timm efficientnet_b0 (ImageNet) fine-tuned on VehiDE",
+  "protocol": "weights on train, epoch and thresholds on dev (10 % of VehiDE train), reported on test (official VehiDE validation split)",
+  "n": {
+    "train": 10447,
+    "dev": 1160,
+    "test": 2322
+  },
+  "severity_cuts_area_share": [
+    0.04231,
+    0.18249
+  ],
+  "thresholds": {
+    "scratch": 0.5,
+    "dent": 0.35,
+    "tear": 0.65,
+    "missing_part": 0.75,
+    "broken_light": 0.75,
+    "puncture": 0.65,
+    "broken_glass": 0.8
+  },
+  "test_types": {
+    "scratch": {
+      "f1": 0.773,
+      "precision": 0.786,
+      "recall": 0.761,
+      "support": 1140
+    },
+    "dent": {
+      "f1": 0.717,
+      "precision": 0.631,
+      "recall": 0.832,
+      "support": 749
+    },
+    "tear": {
+      "f1": 0.665,
+      "precision": 0.68,
+      "recall": 0.651,
+      "support": 659
+    },
+    "missing_part": {
+      "f1": 0.811,
+      "precision": 0.858,
+      "recall": 0.769,
+      "support": 402
+    },
+    "broken_light": {
+      "f1": 0.79,
+      "precision": 0.807,
+      "recall": 0.773,
+      "support": 406
+    },
+    "puncture": {
+      "f1": 0.649,
+      "precision": 0.591,
+      "recall": 0.719,
+      "support": 317
+    },
+    "broken_glass": {
+      "f1": 0.91,
+      "precision": 0.929,
+      "recall": 0.892,
+      "support": 379
+    },
+    "macro_f1": 0.759
+  },
+  "test_types_threshold_0_5": 0.753,
+  "test_severity": {
+    "accuracy": 0.702,
+    "macro_f1": 0.703,
+    "per_class_f1": {
+      "minor": 0.732,
+      "moderate": 0.606,
+      "major": 0.772
+    }
+  },
+  "baseline_types_macro_f1": 0.0,
+  "baseline_severity_accuracy": 0.346,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4576,
+      "dev_types_macro_f1": 0.573,
+      "dev_severity_macro_f1": 0.581
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0462,
+      "dev_types_macro_f1": 0.675,
+      "dev_severity_macro_f1": 0.621
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.885,
+      "dev_types_macro_f1": 0.665,
+      "dev_severity_macro_f1": 0.68
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7825,
+      "dev_types_macro_f1": 0.694,
+      "dev_severity_macro_f1": 0.66
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6862,
+      "dev_types_macro_f1": 0.694,
+      "dev_severity_macro_f1": 0.67
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5481,
+      "dev_types_macro_f1": 0.709,
+      "dev_severity_macro_f1": 0.672
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4384,
+      "dev_types_macro_f1": 0.724,
+      "dev_severity_macro_f1": 0.698
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.334,
+      "dev_types_macro_f1": 0.741,
+      "dev_severity_macro_f1": 0.695
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2333,
+      "dev_types_macro_f1": 0.752,
+      "dev_severity_macro_f1": 0.715
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1781,
+      "dev_types_macro_f1": 0.753,
+      "dev_severity_macro_f1": 0.708
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1532,
+      "dev_types_macro_f1": 0.754,
+      "dev_severity_macro_f1": 0.705
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.1389,
+      "dev_types_macro_f1": 0.757,
+      "dev_severity_macro_f1": 0.699
+    }
+  ],
+  "train_minutes": 11.0,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

@@ -13,9 +13,10 @@ Two interfaces are used by the vision agent (vericlaim/nodes/vision_agent.py):
    Prompts and thresholds were chosen on the vision dev set only
    (eval/vision_eval.py); accuracy is reported on a separate test set.
 
-2. DamageModel - CNN fine-tuned on VehiDE (damage types + severity).
-   Not trained yet: load_damage_model() returns None and the pipeline runs
-   without damage types / photo severity.
+2. DamageModel - EfficientNet-B0 fine-tuned on VehiDE (7 damage types,
+   multi-label + severity minor / moderate / major). Trained on real photos
+   (training/vision/train_vehide_cnn.py); weights in models/vision/vehide_cnn/
+   (not in Git). Without them the pipeline runs without damage types.
 
 Both receive an RGB numpy array (H, W, 3), uint8, and run on CPU.
 """
@@ -151,9 +152,90 @@ _zone_error: str | None = None
 _lock = threading.Lock()
 
 
+class VehideCnn:
+    """EfficientNet-B0 fine-tuned on VehiDE (training/vision/train_vehide_cnn.py).
+
+    Trained on real photos of damaged cars only: it names the damage types and
+    the severity of a damaged area, it does not decide damaged / intact (CLIP
+    does, VehiDE has no intact car).
+    """
+
+    name = "efficientnet-b0-vehide"
+
+    def __init__(self, folder):
+        import json
+
+        import torch
+        from torch import nn
+        import timm
+
+        meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+        self.torch, self.meta = torch, meta
+        self.classes, self.severities, self.thresholds = meta["classes"], meta["severities"], meta["thresholds"]
+
+        class Net(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.backbone = timm.create_model(meta["arch"], pretrained=False, num_classes=0)
+                self.drop = nn.Dropout(0.3)
+                self.types = nn.Linear(self.backbone.num_features, len(meta["classes"]))
+                self.severity = nn.Linear(self.backbone.num_features, len(meta["severities"]))
+
+            def forward(self, x):
+                f = self.backbone(x)
+                return self.types(f), self.severity(f)
+
+        torch.set_num_threads(config.TORCH_THREADS)
+        self.model = Net()
+        self.model.load_state_dict(torch.load(folder / "model.pt", map_location="cpu"))
+        self.model.eval()
+
+    def predict(self, image_rgb: np.ndarray) -> DamagePrediction:
+        from PIL import Image
+
+        img = Image.fromarray(image_rgb)
+        size = self.meta["img"]
+        w, h = img.size
+        s = size / min(w, h)
+        img = img.resize((max(size, round(w * s)), max(size, round(h * s))))
+        w, h = img.size
+        left, top = (w - size) // 2, (h - size) // 2
+        x = np.asarray(img.crop((left, top, left + size, top + size)), dtype=np.float32) / 255.0
+        x = (x - np.array(self.meta["mean"], dtype=np.float32)) / np.array(self.meta["std"], dtype=np.float32)
+        x = self.torch.from_numpy(x.transpose(2, 0, 1)).unsqueeze(0)
+        with self.torch.no_grad():
+            t, sv = self.model(x)
+        p = self.torch.sigmoid(t)[0].numpy()
+        sp = sv.softmax(-1)[0].numpy()
+        types = [c for c, pi, th in zip(self.classes, p, self.thresholds) if pi >= th]
+        k = int(sp.argmax())
+        probs = {c: round(float(pi), 3) for c, pi in zip(self.classes, p)}
+        probs.update({f"severity_{n}": round(float(v), 3) for n, v in zip(self.severities, sp)})
+        return DamagePrediction(damage_types=types, severity=self.severities[k], confidence=round(float(sp[k]), 3),
+                                probs=probs)
+
+
+_damage_model: DamageModel | None = None
+_damage_error: str | None = None
+
+
 def load_damage_model() -> DamageModel | None:
-    """VehiDE CNN: not trained yet (training/vision/README.md)."""
-    return None
+    """VehiDE CNN from models/vision/vehide_cnn/ (python scripts/download_models.py). None if absent."""
+    global _damage_model, _damage_error
+    if not config.VISION_ENABLED:
+        return None
+    folder = config.ROOT / "models" / "vision" / "vehide_cnn"
+    with _lock:
+        if _damage_model is None and _damage_error is None:
+            if not (folder / "model.pt").exists():
+                _damage_error = f"model not found in {folder}"
+            else:
+                try:
+                    with config.MODEL_LOAD_LOCK:
+                        _damage_model = VehideCnn(folder)
+                except Exception as exc:
+                    _damage_error = f"{type(exc).__name__}: {exc}"
+        return _damage_model
 
 
 def load_zone_model() -> ZoneModel | None:

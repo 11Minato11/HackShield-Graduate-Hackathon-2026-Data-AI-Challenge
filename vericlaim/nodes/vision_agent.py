@@ -125,18 +125,27 @@ def analyse_image(att: Attachment) -> Evidence:
     damage_model, zone_model = get_models()
     confidence, sentence = 0.0, None
     if status == "ok" and (damage_model or zone_model):
-        confs = []
-        if damage_model:
-            d = damage_model.predict(rgb)
-            attrs.update(damage_types=d.damage_types, severity=d.severity, damage_probs=d.probs,
-                         damage_model=damage_model.name)
-            confs.append(d.confidence)
+        # The rules read "damaged" (CLIP): the evidence confidence is the
+        # confidence of that answer. The CNN only describes a damaged area
+        # (VehiDE has no intact car), so its output is kept only then.
         if zone_model:
             z = zone_model.predict(rgb)
             attrs.update(zone=z.zone, damaged=z.damaged, zone_probs=z.probs, zone_model=zone_model.name,
                          zone_confidence=getattr(z, "zone_confidence", z.confidence))
-            confs.append(z.confidence)
-        confidence = round(min(confs), 3)
+            confidence = z.confidence
+        illustration = Path(att.path).suffix.lower() == ".svg"
+        if damage_model and illustration:
+            # trained on real photos: a vector drawing is out of its domain
+            attrs["damage_model_skipped"] = "illustration vectorielle, hors du domaine VehiDE (photos reelles)"
+        if damage_model and not illustration and attrs["damaged"] is not False:
+            d = damage_model.predict(rgb)
+            attrs.update(damage_types=d.damage_types, severity=d.severity, severity_confidence=d.confidence,
+                         damage_probs=d.probs, damage_model=damage_model.name)
+            if not zone_model:
+                confidence = d.confidence
+        elif attrs["damaged"] is False:
+            attrs["severity"] = "none"
+        confidence = round(confidence, 3)
         if attrs["damaged"] is False:
             sentence = f"La photo {att.name} ne montre pas de dommage visible (zone '{attrs['zone']}')."
         else:

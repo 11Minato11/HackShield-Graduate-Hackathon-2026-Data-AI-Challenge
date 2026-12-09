@@ -142,6 +142,7 @@
         },
         "zone_model": "clip-vit-base-patch32-zero-shot",
         "zone_confidence": 0.574,
+        "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
         "status": "ok"
       }
     },
@@ -154,7 +155,7 @@
       "attributes": {
         "file": "damage-front-bumper.svg",
         "zone": "unknown",
-        "severity": "unknown",
+        "severity": "none",
         "damaged": false,
         "damage_types": [],
         "zone_probs": {
@@ -165,6 +166,7 @@
         },
         "zone_model": "clip-vit-base-patch32-zero-shot",
         "zone_confidence": 0.497,
+        "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
         "status": "ok"
       }
     },
@@ -177,7 +179,7 @@
       "attributes": {
         "file": "damage-rear-view.svg",
         "zone": "unknown",
-        "severity": "unknown",
+        "severity": "none",
         "damaged": false,
         "damage_types": [],
         "zone_probs": {
@@ -188,6 +190,7 @@
         },
         "zone_model": "clip-vit-base-patch32-zero-shot",
         "zone_confidence": 0.462,
+        "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
         "status": "ok"
       }
     },

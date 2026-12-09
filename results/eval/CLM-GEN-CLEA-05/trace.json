@@ -1,10 +1,10 @@
 {
   "claim_id": "CLM-GEN-CLEA-05",
-  "total_ms": 802.1,
+  "total_ms": 900.9,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.5,
+      "ms": 13.1,
       "status": "ok",
       "error": null
     },
@@ -16,31 +16,31 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.9,
+      "ms": 1.1,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 26.0,
+      "ms": 23.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "vision_agent",
-      "ms": 759.4,
+      "ms": 846.7,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 761.9,
+      "ms": 849.6,
       "status": "ok",
       "error": null
     },
     {
       "node": "consistency",
-      "ms": 0.0,
+      "ms": 0.1,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 15.1,
+      "ms": 16.2,
       "status": "ok",
       "error": null
     },

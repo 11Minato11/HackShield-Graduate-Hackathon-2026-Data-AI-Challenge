@@ -33,8 +33,9 @@ Il ne voit jamais de score de fraude : un dossier en revue fraude lui est prése
    la route exacte (Automatique, Revue humaine, Revue fraude) se lit dans l'Espace gestionnaire.
 7. Le dossier apparait aussi dans **Espace gestionnaire**, avec les preuves citees et la trace.
 
-> Le modele de vision n'est pas encore branche : les photos sont seulement controlees (lisibles, floues).
-> Les messages du type "degat detecte, zone ..." apparaitront quand il le sera.
+> Vision : CLIP dit si la photo montre un dégât (« dégât détecté » / « aucun dégât visible »). Une photo sans
+> dégât alors qu'un choc est déclaré envoie le dossier en revue humaine (R7, scénario S14). Le CNN VehiDE
+> (types de dégâts, gravité) ne s'applique qu'aux vraies photos (jpg, png), pas aux illustrations SVG.
 
 ## Resume
 
@@ -53,6 +54,7 @@ Il ne voit jamais de score de fraude : un dossier en revue fraude lui est prése
 | S11 | Contrat étendu : vétusté et franchise | Couvert | Automatique | 1365 EUR |
 | S12 | Contrat étendu : vol sans plainte | Indetermine | Revue humaine | - |
 | S13 | Contrat étendu : vol avec plainte | Couvert | Automatique | 1100 EUR |
+| S14 | Photo sans dégât (vision) | Indetermine | Revue humaine | - |
 
 ## S01 - Dossier propre
 
@@ -322,3 +324,20 @@ python -m pytest -q tests/test_demo_scenarios.py tests/test_app.py
 - `tests/test_app.py` charge les 4 pages, clique sur le bouton de l'accueil, verifie les messages en direct de l'espace client et l'envoi d'un dossier incomplet.
 - Le depot de fichiers ne peut pas etre simule par l'outil de test de Streamlit : il est couvert par le premier fichier et par ce guide.
 - Si un scenario change de resultat, mettre a jour `demo/scenarios.json` : ce guide est genere a partir de lui.
+
+## S14 - Photo sans dégât (vision)
+
+- **Contrat** : POL-SYN-AUTO-001
+- **Date** : 2026-11-22
+- **Type** : Collision
+- **Montant reclame** : 1400 EUR
+- **Photos** : `photo-avant.svg` (vue avant, aucun dégât)
+- **Devis** : `devis-avant.txt`
+
+Description :
+
+> En sortant du parking j'ai percute un plot en beton avec l'avant. Le pare-chocs avant est enfonce et fissure.
+
+Attendu : la vérification en direct affiche « aucun dégât visible sur cette photo ». Résultat : **Indéterminé,
+revue humaine** ; dans l'espace gestionnaire, la règle R7 cite la preuve photo (« Les photos analysées ne
+montrent aucun dommage alors qu'un sinistre avec dégâts est déclaré »).

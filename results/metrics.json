@@ -445,9 +445,9 @@
   },
   "operations": {
     "cases": 70,
-    "latency_ms_mean": 663.6,
-    "latency_ms_p95": 836.6,
-    "cold_start_ms": 8614.4,
+    "latency_ms_mean": 739.3,
+    "latency_ms_p95": 968.2,
+    "cold_start_ms": 48407.9,
     "agent_failures": {},
     "agent_failure_rate": {},
     "letter_generator": "template",

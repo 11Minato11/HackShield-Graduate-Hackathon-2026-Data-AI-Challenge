@@ -1,10 +1,10 @@
 {
   "claim_id": "CLM-GEN-INFL-05",
-  "total_ms": 810.2,
+  "total_ms": 853.4,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.5,
+      "ms": 12.3,
       "status": "ok",
       "error": null
     },
@@ -16,31 +16,31 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.8,
+      "ms": 2.2,
       "status": "ok",
       "error": null
     },
     {
       "node": "description_agent",
-      "ms": 23.4,
+      "ms": 26.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "vision_agent",
-      "ms": 768.0,
+      "ms": 790.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 770.5,
+      "ms": 792.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "consistency",
-      "ms": 0.0,
+      "ms": 0.1,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 17.3,
+      "ms": 22.6,
       "status": "ok",
       "error": null
     },

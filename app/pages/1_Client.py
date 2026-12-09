@@ -226,7 +226,7 @@ with live_col:
             elif state in ("model_unavailable", "svg_render_unavailable"):
                 ui.check("ok", f"{name} : photo reçue.")
             else:
-                ui.check("ok", f"{name} : dégât détecté, zone {ZONES.get(ev.attributes['zone'], '?')}.")
+                ui.check("ok", f"{name} : {ui.vision_summary(ev.attributes)}.")
             good_photos += 1
         photo_needed = event in config.PHOTO_REQUIRED_FOR
         if photo_needed and not good_photos:

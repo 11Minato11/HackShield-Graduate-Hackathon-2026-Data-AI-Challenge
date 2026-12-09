@@ -1,4 +1,19 @@
-# Vision - à réaliser (coéquipier vision)
+# Vision - état
+
+**Fait** :
+- CLIP zéro-shot (`openai/clip-vit-base-patch32`) : abîmé / intact (max sur 9 tuiles) et vue avant / arrière / côté,
+  dans [vericlaim/vision_models.py](../../vericlaim/vision_models.py) ; évalué par [eval/vision_eval.py](../../eval/vision_eval.py).
+- CNN EfficientNet-B0 fine-tuné sur VehiDE : [prepare_vehide.py](prepare_vehide.py) puis
+  [train_vehide_cnn.py](train_vehide_cnn.py) (11 min sur RTX 4060). Test VehiDE : F1 macro 0,76, gravité 70 %.
+- Rendu des SVG sans cairosvg : Chromium headless (Playwright), texte retiré, JavaScript et réseau bloqués.
+
+**Reste** : photos de voitures intactes pour apprendre « aucun dégât » au CNN ; étiqueter de vraies photos pour
+mesurer CLIP hors dessins ; publier `vision-vehide-cnn.zip` dans la Release (étapes en bas de page).
+
+---
+
+Plan d'origine (conservé pour mémoire) :
+
 
 Le reste de la chaîne est terminé et testé. Tant que la vision n'est pas branchée, chaque photo produit une preuve
 `ev-image-<fichier>-damage` avec `status: model_unavailable` et une confiance 0 : la chaîne tourne, mais les règles

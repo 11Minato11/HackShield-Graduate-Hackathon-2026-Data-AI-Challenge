@@ -1,10 +1,10 @@
 {
   "claim_id": "CLM-GEN-CORR-00",
-  "total_ms": 886.3,
+  "total_ms": 978.0,
   "nodes": [
     {
       "node": "validate",
-      "ms": 84.0,
+      "ms": 133.9,
       "status": "ok",
       "error": null
     },
@@ -22,19 +22,19 @@
     },
     {
       "node": "description_agent",
-      "ms": 24.2,
+      "ms": 19.5,
       "status": "ok",
       "error": null
     },
     {
       "node": "vision_agent",
-      "ms": 762.3,
+      "ms": 807.6,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 764.0,
+      "ms": 809.2,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 15.6,
+      "ms": 16.8,
       "status": "ok",
       "error": null
     },

@@ -114,7 +114,10 @@ def show_source(ev: dict) -> None:
                         unsafe_allow_html=True)
         else:
             st.image(str(path), width=420)
-        st.caption("Encadrement de la zone : disponible quand le modele vision sera branche.")
+        a = ev.get("attributes", {})
+        st.caption(f"Vision : {ui.vision_summary(a)} · confiance {ev.get('confidence', 0):.2f}"
+                   + (f" · P(abîmé) {a['zone_probs']['damaged']:.2f}" if a.get("zone_probs") else "")
+                   + (" · CNN non appliqué (illustration)" if a.get("damage_model_skipped") else ""))
 
 
 with tab_cl:

@@ -12,7 +12,7 @@
     },
     {
       "name": "vision-vehide-cnn",
-      "description": "CNN fine-tune sur VehiDE (types de degats + gravite) - a realiser par le coequipier vision",
+      "description": "EfficientNet-B0 fine-tune sur VehiDE (7 types de degats + gravite), training/vision/train_vehide_cnn.py",
       "asset": "vision-vehide-cnn.zip",
       "target": "models/vision/vehide_cnn",
       "status": "pending",
@@ -21,7 +21,8 @@
     }
   ],
   "huggingface": [
-    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "openai/clip-vit-base-patch32"
   ],
   "ollama": {
     "model": "gemma3:4b",

@@ -18,4 +18,6 @@ pytest>=8.0
 
 # Vision (teammate) - optional until the vision model is plugged
 # cairosvg>=2.7             # SVG -> PNG (needs the Cairo DLL on Windows)
-# timm>=0.9                 # VehiDE CNN
+timm>=0.9                   # VehiDE CNN (EfficientNet-B0)
+playwright>=1.40            # SVG -> PNG without Cairo (then: python -m playwright install chromium)
+kagglehub>=0.3              # VehiDE download (training only)

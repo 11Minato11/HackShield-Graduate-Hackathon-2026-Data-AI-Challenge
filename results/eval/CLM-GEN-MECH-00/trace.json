@@ -1,10 +1,10 @@
 {
   "claim_id": "CLM-GEN-MECH-00",
-  "total_ms": 27.6,
+  "total_ms": 54.0,
   "nodes": [
     {
       "node": "validate",
-      "ms": 0.3,
+      "ms": 15.3,
       "status": "ok",
       "error": null
     },
@@ -16,7 +16,7 @@
     },
     {
       "node": "doc_agent",
-      "ms": 0.9,
+      "ms": 0.4,
       "status": "ok",
       "error": null
     },
@@ -28,13 +28,13 @@
     },
     {
       "node": "description_agent",
-      "ms": 12.4,
+      "ms": 18.0,
       "status": "ok",
       "error": null
     },
     {
       "node": "readers",
-      "ms": 13.5,
+      "ms": 19.1,
       "status": "ok",
       "error": null
     },
@@ -52,7 +52,7 @@
     },
     {
       "node": "contract_rag",
-      "ms": 13.8,
+      "ms": 20.1,
       "status": "ok",
       "error": null
     },

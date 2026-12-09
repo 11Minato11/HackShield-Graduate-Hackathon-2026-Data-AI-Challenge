@@ -30,7 +30,8 @@ l'installe dans `models/` :
 | Modèle | Fichier | Taille | État |
 | --- | --- | ---: | --- |
 | Description (MiniLM fine-tuné, 4 têtes) | `minilm-description-encoder.zip` | 221 Mo | disponible |
-| Vision (CNN VehiDE) | `vision-vehide-cnn.zip` | – | à venir (la chaîne tourne sans) |
+| Vision (EfficientNet-B0 fine-tuné VehiDE) | `vision-vehide-cnn.zip` | 16 Mo | entraîné localement, à publier (sinon : `python training/vision/train_vehide_cnn.py`) |
+| Vision (CLIP ViT-B/32 zéro-shot) | Hugging Face | 600 Mo | téléchargé automatiquement |
 | Base RAG (MiniLM multilingue) | Hugging Face | 470 Mo | téléchargé automatiquement |
 | Générateur de texte (optionnel) | `ollama pull gemma3:4b` | 3,3 Go | **à installer soi-même** ([Ollama](https://ollama.com/download)), puis `LLM_MODEL=ollama/gemma3:4b` |
 
@@ -54,10 +55,13 @@ python -m vericlaim.run --file chemin/claim.json
 
 streamlit run app/Accueil.py               # application : client / gestionnaire / évaluation
 
-pytest -q                                  # 82 tests
+pytest -q                                  # 83 tests
 
 python eval/generate_cases.py              # 66 dossiers perturbés à réponse connue (dev/test)
 python eval/evaluate.py                    # -> results/metrics.json, results/eval_cases.csv
+python eval/vision_eval.py                 # -> results/metrics_vision.json (CLIP, dessins dev / test)
+python training/vision/prepare_vehide.py   # VehiDE (Kaggle) -> data/vehide/cache
+python training/vision/train_vehide_cnn.py # CNN -> models/vision/vehide_cnn, results/metrics_vision_cnn.json
 python eval/extended_eval.py                # contrat étendu : 24 dossiers -> results/metrics_extended.json
 ```
 
@@ -103,13 +107,24 @@ test 50 %**. Les poids et seuils se règlent sur dev uniquement.
   dev (F1 0,29), les autres étant rattrapés par la règle « contradiction forte ». Les deux signaux forts ont été
   portés à 0,50 : le score seul atteint désormais F1 = 1,00 sur dev, et le seuil de 0,5 est le meilleur du balayage
   (0,35 à 0,50 équivalents). Le jeu de test n'a pas été utilisé pour ce réglage et ses résultats sont inchangés.
-- **Exploitation** : latence moyenne **42 ms**, p95 **58 ms** par dossier (CPU), démarrage à froid ~16 s
-  (chargement des modèles), aucun agent en échec, **0 € par dossier** (tout est local, aucun appel d'API).
+- **Exploitation** : latence moyenne **0,74 s**, p95 **0,97 s** par dossier (CPU ; 42 ms avant la vision : le
+  rendu des SVG par Chromium et CLIP sur 10 découpes dominent), démarrage à froid ~48 s (chargement des modèles), aucun agent en échec, **0 € par dossier** (tout est local, aucun appel d'API).
 - **Comportement dégradé** (CLM-SYN-001) : sans photo ou sans devis → revue humaine (C-03) ; sans modèle de
   description → décision inchangée (le type déclaré fait foi, seul le contrôle croisé est perdu).
 - **Encodeur de description** (validation, 164 ex.) : F1 event_type 0,96, zone 0,99, gravité 0,85, vague 0,99
   ([comparaison MiniLM / XLM-R](results/description_encoder/comparison.md)).
-- 6 cas `photo_no_damage` attendent le modèle vision et sont rapportés à part.
+- Les 6 cas `photo_no_damage` sont désormais comptés (vision branchée) : tous routés en revue humaine par R7.
+
+### Vision ([results/metrics_vision.json](results/metrics_vision.json), [results/metrics_vision_cnn.json](results/metrics_vision_cnn.json))
+
+| Modèle | Rôle | Jeu de test | Résultat |
+| --- | --- | --- | --- |
+| CLIP ViT-B/32 zéro-shot | abîmé / intact (alimente R7), vue avant / arrière / côté | 36 dessins jamais vus au réglage (autres couleurs, autres styles de dégât) | exactitude 0,72, précision « abîmé » 1,00, rappel 0,63 |
+| EfficientNet-B0 fine-tuné | 7 types de dégâts (multi-label) + gravité | 2 322 photos réelles (split officiel VehiDE) | F1 macro 0,76 (vitre brisée 0,91 … perforation 0,65), gravité 70 % (classe majoritaire : 35 %) |
+
+Les prompts, le découpage en 9 tuiles et les seuils de CLIP ont été choisis sur 12 dessins de **dev** ; le CNN a
+choisi son époque et ses seuils sur 10 % du train VehiDE. Le texte des SVG (qui donne la réponse) est retiré avant
+le rendu. 11 minutes d'entraînement sur une RTX 4060.
 
 ### Contrat étendu : simulation réaliste ([results/metrics_extended.json](results/metrics_extended.json))
 
@@ -145,7 +160,7 @@ Dossier ─► Validation ─► ┌ Agent formulaire (lecture directe) ──�
 | Formulaire + police | [form_agent.py](vericlaim/nodes/form_agent.py) | lecture par clé | non |
 | Description | [description_agent.py](vericlaim/nodes/description_agent.py) | MiniLM multilingue fine-tuné, 4 têtes, seuil 0,6 → `unknown` | oui |
 | Devis | [doc_agent.py](vericlaim/nodes/doc_agent.py) | regex, `pdfplumber` | non |
-| Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) | **à brancher** (voir [training/vision/README.md](training/vision/README.md)) | oui |
+| Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) | CLIP zéro-shot (abîmé / intact, vue) + EfficientNet-B0 fine-tuné sur VehiDE (7 types, gravité) ; SVG rendus sans leur texte | oui |
 | Cohérence | [consistency.py](vericlaim/nodes/consistency.py) | règles R1–R7 | non |
 | Risque | [fraud.py](vericlaim/nodes/fraud.py) | signaux pondérés explicables | non |
 | Recherche de clauses | [contract_rag.py](vericlaim/nodes/contract_rag.py) | BM25 + MiniLM ; requête construite à partir des preuves | oui (pré-entraîné) |
@@ -162,7 +177,7 @@ condition vérifiée est enregistrée dans `decision.clause_checks` (clause, con
 recherche de clauses l'avait aussi retrouvée) et affichée dans l'onglet **Contrat appliqué** de l'espace gestionnaire.
 
 **Déterministe** : validation, regex, comparaisons, score, décision, montant, vérification des citations.
-**Probabiliste** : encodeur de description, embeddings du RAG, vision (à venir), SLM optionnel.
+**Probabiliste** : encodeur de description, embeddings du RAG, vision (CLIP, CNN VehiDE), SLM optionnel.
 
 ## 6. Données
 
@@ -172,8 +187,9 @@ recherche de clauses l'avait aussi retrouvée) et affichée dans l'onglet **Cont
 | `training/descriptions/*.psv` | rédigées par l'équipe (664 phrases FR/EN, étiquettes fixées) + 141 copies sans accents | fine-tuning de l'encodeur |
 | `data/generated/cases/` | `eval/generate_cases.py` (perturbations à réponse connue) | évaluation dev / test |
 | `data/extended/` | rédigé par l'équipe (fictif) : 24 clauses, 8 polices | simulation d'un contrat réaliste |
-| `demo/` | rédigé par l'équipe : 13 scénarios et leurs fichiers | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
-| VehiDE (Kaggle, Apache 2.0) | téléchargement local, **jamais poussé** | vision (à venir) |
+| `demo/` | rédigé par l'équipe : 14 scénarios et leurs fichiers | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
+| VehiDE (Kaggle, Apache 2.0) | téléchargement local, **jamais poussé** | fine-tuning du CNN : 10 447 train / 1 160 dev / 2 322 test |
+| `data/generated/vision/` | `eval/vision_eval.py` : dessins dérivés des 3 illustrations officielles | évaluation de CLIP (12 dev, 36 test) |
 
 Aucune donnée personnelle réelle. Les descriptions officielles ne sont jamais utilisées pour l'entraînement
 (vérification automatique anti-fuite dans `build_descriptions.py`).
@@ -186,7 +202,10 @@ VehiDE, saisies du portail). Données fournies non modifiées.
 
 ## 8. Limites connues
 
-- Vision non branchée : R5 (zone photo) et R7 (photo intacte) ne s'appliquent pas encore aux images.
+- Vision : CLIP ne trouve que 63 % des dégâts sur les dessins de test (aucune fausse alerte) et rate surtout les
+  dégâts orange ou à l'arrière ; un dégât rouge à l'avant lui fait croire à une vue arrière (feux) ; la vue n'est
+  retenue qu'au-delà de 0,6, donc rarement. Le CNN VehiDE (photos réelles) n'est pas appliqué aux illustrations SVG
+  (hors domaine) : sur les dessins, il répondait au hasard. Aucune photo de voiture intacte dans VehiDE.
 - Les données d'entraînement et de validation de l'encodeur ont le même auteur : les scores de validation sont
   optimistes ; un test écrit indépendamment reste à faire. Gravité = tête la plus faible (F1 0,85).
 - Contrat synthétique de 5 clauses : le vol, le bris de glace et le vandalisme n'y sont pas décrits, ces dossiers
