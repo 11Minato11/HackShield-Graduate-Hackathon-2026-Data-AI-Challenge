@@ -30,6 +30,18 @@ class ValidationResult:
     errors: list[str] = field(default_factory=list)
 
 
+def _quiet_opencv(cv2) -> None:
+    """Silence OpenCV decode warnings; the function moved between versions (absent in 4.13)."""
+    for setter in (getattr(cv2, "setLogLevel", None),
+                   getattr(getattr(getattr(cv2, "utils", None), "logging", None), "setLogLevel", None)):
+        if setter is not None:
+            try:
+                setter(0)
+                return
+            except Exception:  # noqa: BLE001
+                pass
+
+
 def is_readable(att: Attachment) -> bool:
     """Can the file be opened at all? (Content quality is the agents' job.)"""
     path = Path(att.path)
@@ -46,7 +58,7 @@ def is_readable(att: Attachment) -> bool:
         elif ext in (".png", ".jpg", ".jpeg"):
             import cv2
             import numpy as np
-            cv2.setLogLevel(0)  # corrupted files are expected here; we report them ourselves
+            _quiet_opencv(cv2)  # corrupted files are expected here; we report them ourselves
             return cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR) is not None
         elif ext == ".pdf":
             import pdfplumber

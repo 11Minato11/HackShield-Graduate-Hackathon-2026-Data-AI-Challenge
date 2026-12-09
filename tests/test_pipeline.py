@@ -188,3 +188,17 @@ def test_amount_parsing(raw, value):
                                        ("portiere", "unknown"), ("cote droit", "right")])
 def test_zone_mapping(text, zone):
     assert map_zone(text) == zone
+
+
+def test_real_jpeg_and_png_are_readable(tmp_path):
+    """Regression: a valid photo (JPG / PNG) must never be reported unreadable."""
+    import cv2
+    import numpy as np
+    from vericlaim.nodes.validate import is_readable
+    from vericlaim.schemas import Attachment
+
+    img = (np.random.default_rng(0).random((120, 160, 3)) * 255).astype(np.uint8)
+    for ext in (".jpg", ".png"):
+        path = tmp_path / f"photo{ext}"
+        cv2.imwrite(str(path), img)
+        assert is_readable(Attachment(path=str(path), name=path.name, kind="image"))
