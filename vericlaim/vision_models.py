@@ -58,7 +58,7 @@ class DamageModel(Protocol):
 class ZoneModel(Protocol):
     name: str
 
-    def predict(self, image_rgb: np.ndarray) -> ZonePrediction: ...
+    def predict(self, image_rgb: np.ndarray, photo: bool = False) -> ZonePrediction: ...
 
 
 # Prompts chosen on the dev set (eval/vision_eval.py). The synthetic claim
@@ -89,7 +89,9 @@ def tiles(img, grid: int = 3) -> list:
 class ClipZoneModel:
     name = "clip-vit-base-patch32-zero-shot"
 
-    def __init__(self, model_id: str = config.VISION_CLIP_MODEL):
+    def __init__(self, model_id: str = config.VISION_CLIP_MODEL, probe: bool = True):
+        import json
+
         import torch
         from transformers import CLIPModel, CLIPProcessor
 
@@ -99,6 +101,12 @@ class ClipZoneModel:
         self.proc = CLIPProcessor.from_pretrained(model_id)
         self.views = self._classes(VIEW_PROMPTS)
         self.damage = self._classes(DAMAGE_PROMPTS)
+        # Linear probes for real photos (training/vision/train_clip_probe.py)
+        self.probe = None
+        f = config.ROOT / "models" / "vision" / "clip_probe" / "probe.json"
+        if probe and f.exists():
+            self.probe = json.loads(f.read_text(encoding="utf-8"))
+            self.name = "clip-vit-base-patch32 + probe photos"
 
     @staticmethod
     def _feat(out):
@@ -126,10 +134,37 @@ class ClipZoneModel:
         names, embs = classes
         return (100 * f @ embs.T).softmax(-1), names
 
-    def predict(self, image_rgb: np.ndarray) -> ZonePrediction:
+    def _probe(self, task: str, f) -> dict[str, float]:
+        head = self.probe[task]
+        logits = np.asarray(head["coef"]) @ f + np.asarray(head["intercept"])
+        if len(head["classes"]) == 2:                          # sklearn binary: one logit for classes[1]
+            p1 = 1 / (1 + np.exp(-logits[0]))
+            return {head["classes"][0]: 1 - p1, head["classes"][1]: p1}
+        e = np.exp(logits - logits.max())
+        return dict(zip(head["classes"], e / e.sum()))
+
+    def predict_photo(self, img) -> ZonePrediction:
+        f = self._images([img])[0].numpy()
+        if "view" in self.probe:
+            view = self._probe("view", f)
+            zone, zone_conf = max(view.items(), key=lambda kv: kv[1])
+            zone = zone if zone_conf >= config.VISION_VIEW_MIN_PROB else "unknown"
+        else:                                                   # no labelled views: no view on photos
+            view, zone, zone_conf = {}, "unknown", 0.0
+        p_damaged = float(self._probe("damage", f)["damaged"])
+        damaged = p_damaged > config.VISION_DAMAGE_THRESHOLD
+        probs = {f"view_{n}": round(float(v), 3) for n, v in view.items()}
+        probs["damaged"] = round(p_damaged, 3)
+        return ZonePrediction(zone=zone, damaged=damaged,
+                              confidence=round(p_damaged if damaged else 1 - p_damaged, 3), probs=probs,
+                              zone_confidence=round(float(zone_conf), 3))
+
+    def predict(self, image_rgb: np.ndarray, photo: bool = False) -> ZonePrediction:
         from PIL import Image
 
         img = Image.fromarray(image_rgb)
+        if photo and self.probe:
+            return self.predict_photo(img)
         feats = self._images([img] + tiles(img))
         view_p, view_names = self._softmax(feats[:1], self.views)
         view_p = view_p[0]

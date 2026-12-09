@@ -10,7 +10,8 @@ renderer is cairosvg when installed, otherwise headless Chromium (Playwright)
 with JavaScript disabled and every network request blocked.
 
 Models come from vericlaim/vision_models.py (CLIP zero-shot for view and
-damaged / intact; the VehiDE CNN is not trained yet). Without a model, each
+damaged / intact on drawings; on real photos a linear probe trained on
+labelled photos decides damaged / intact; the VehiDE CNN names the damage). Without a model, each
 image yields a "model_unavailable" evidence with confidence 0, which the
 consistency auditor ignores.
 """
@@ -128,13 +129,14 @@ def analyse_image(att: Attachment) -> Evidence:
         # The rules read "damaged" (CLIP): the evidence confidence is the
         # confidence of that answer. The CNN only describes a damaged area
         # (VehiDE has no intact car), so its output is kept only then.
+        illustration = Path(att.path).suffix.lower() == ".svg"
+        photo_probe = bool(getattr(zone_model, "probe", None)) and not illustration
         if zone_model:
-            z = zone_model.predict(rgb)
+            z = zone_model.predict(rgb, photo=not illustration)
             attrs.update(zone=z.zone, damaged=z.damaged, zone_probs=z.probs, zone_model=zone_model.name,
                          zone_confidence=getattr(z, "zone_confidence", z.confidence))
             confidence = z.confidence
-        illustration = Path(att.path).suffix.lower() == ".svg"
-        if zone_model and not illustration and attrs["damaged"] is False:
+        if zone_model and not illustration and not photo_probe and attrs["damaged"] is False:
             # CLIP's prompts were chosen on drawings; on real photos its
             # "intact" answer is not validated (VehiDE has no intact car and
             # missed 4 of 7 damaged test photos): undecided, never triggers R7.

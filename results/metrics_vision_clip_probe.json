@@ -1,0 +1,51 @@
+{
+  "damage": {
+    "n_train": 1830,
+    "n_val": 457,
+    "C": 0.1,
+    "cv_accuracy": 0.931,
+    "probe_val": {
+      "accuracy": 0.945,
+      "macro_f1": 0.945,
+      "classes": [
+        "damaged",
+        "intact"
+      ],
+      "confusion": [
+        [
+          213,
+          15
+        ],
+        [
+          10,
+          219
+        ]
+      ]
+    },
+    "zero_shot_val": {
+      "accuracy": 0.438,
+      "macro_f1": 0.437,
+      "classes": [
+        "damaged",
+        "intact"
+      ],
+      "confusion": [
+        [
+          93,
+          135
+        ],
+        [
+          122,
+          107
+        ]
+      ]
+    },
+    "vehide_test_recall": {
+      "n": 300,
+      "recall": 0.91
+    }
+  },
+  "view": "skipped: no labelled photos",
+  "dataset": "kaggle anujms/car-damage-detection (authors' train/validation split)",
+  "seconds": 273.9
+}

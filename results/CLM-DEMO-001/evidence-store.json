@@ -140,7 +140,7 @@
           "view_side": 0.574,
           "damaged": 0.934
         },
-        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_model": "clip-vit-base-patch32 + probe photos",
         "zone_confidence": 0.574,
         "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
         "status": "ok"
@@ -164,7 +164,7 @@
           "view_side": 0.201,
           "damaged": 0.365
         },
-        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_model": "clip-vit-base-patch32 + probe photos",
         "zone_confidence": 0.497,
         "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
         "status": "ok"
@@ -188,7 +188,7 @@
           "view_side": 0.26,
           "damaged": 0.176
         },
-        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_model": "clip-vit-base-patch32 + probe photos",
         "zone_confidence": 0.462,
         "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
         "status": "ok"

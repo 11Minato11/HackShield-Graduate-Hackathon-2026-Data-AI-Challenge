@@ -115,16 +115,21 @@ test 50 %**. Les poids et seuils se règlent sur dev uniquement.
   ([comparaison MiniLM / XLM-R](results/description_encoder/comparison.md)).
 - Les 6 cas `photo_no_damage` sont désormais comptés (vision branchée) : tous routés en revue humaine par R7.
 
-### Vision ([results/metrics_vision.json](results/metrics_vision.json), [results/metrics_vision_cnn.json](results/metrics_vision_cnn.json))
+### Vision ([results/metrics_vision.json](results/metrics_vision.json), [results/metrics_vision_cnn.json](results/metrics_vision_cnn.json), [results/metrics_vision_clip_probe.json](results/metrics_vision_clip_probe.json))
 
 | Modèle | Rôle | Jeu de test | Résultat |
 | --- | --- | --- | --- |
 | CLIP ViT-B/32 zéro-shot | abîmé / intact (alimente R7), vue avant / arrière / côté | 36 dessins jamais vus au réglage (autres couleurs, autres styles de dégât) | exactitude 0,72, précision « abîmé » 1,00, rappel 0,63 |
+| CLIP + couche linéaire apprise (photos réelles) | abîmé / intact sur les vraies photos (alimente R7) | 457 photos réelles de validation (split des auteurs, Kaggle car-damage-detection) + 300 photos de test VehiDE | exactitude 0,945 (CLIP zéro-shot sur les mêmes photos : 0,438) ; rappel 0,91 sur VehiDE |
 | EfficientNet-B0 fine-tuné | 7 types de dégâts (multi-label) + gravité | 2 322 photos réelles (split officiel VehiDE) | F1 macro 0,76 (vitre brisée 0,91 … perforation 0,65), gravité 70 % (classe majoritaire : 35 %) |
 
 Les prompts, le découpage en 9 tuiles et les seuils de CLIP ont été choisis sur 12 dessins de **dev** ; le CNN a
 choisi son époque et ses seuils sur 10 % du train VehiDE. Le texte des SVG (qui donne la réponse) est retiré avant
 le rendu. 11 minutes d'entraînement sur une RTX 4060.
+
+Sur les **vraies photos**, CLIP reste figé : une régression logistique apprend « abîmé / intact » sur ses
+embeddings d'image (1 830 photos d'entraînement, C choisi par validation croisée 5 plis sur le train seul).
+`python training/vision/train_clip_probe.py --download` (~2 min). Sur les dessins, les prompts zéro-shot sont gardés.
 
 ### Contrat étendu : simulation réaliste ([results/metrics_extended.json](results/metrics_extended.json))
 
@@ -189,6 +194,7 @@ recherche de clauses l'avait aussi retrouvée) et affichée dans l'onglet **Cont
 | `data/extended/` | rédigé par l'équipe (fictif) : 24 clauses, 8 polices | simulation d'un contrat réaliste |
 | `demo/` | rédigé par l'équipe : 14 scénarios et leurs fichiers, kit de test local : `python demo/make_test_kit.py <dossier>` | test manuel de l'application ([demo/SCENARIOS.md](demo/SCENARIOS.md)) |
 | VehiDE (Kaggle, Apache 2.0) | téléchargement local, **jamais poussé** | fine-tuning du CNN : 10 447 train / 1 160 dev / 2 322 test |
+| Kaggle `anujms/car-damage-detection` (licence non renseignée) | téléchargement local, **jamais poussé** | couche « abîmé / intact » de CLIP : 1 830 train / 457 validation |
 | `data/generated/vision/` | `eval/vision_eval.py` : dessins dérivés des 3 illustrations officielles | évaluation de CLIP (12 dev, 36 test) |
 
 Aucune donnée personnelle réelle. Les descriptions officielles ne sont jamais utilisées pour l'entraînement
@@ -206,8 +212,10 @@ VehiDE, saisies du portail). Données fournies non modifiées.
   dégâts orange ou à l'arrière ; un dégât rouge à l'avant lui fait croire à une vue arrière (feux) ; la vue n'est
   retenue qu'au-delà de 0,6, donc rarement. Le CNN VehiDE (photos réelles) n'est pas appliqué aux illustrations SVG
   (hors domaine) : sur les dessins, il répondait au hasard. Aucune photo de voiture intacte dans VehiDE.
-  Inversement, les prompts de CLIP ont été choisis sur des dessins : sur de vraies photos abîmées, il répondait
-  « intact » 4 fois sur 7 ; ce verdict est donc ignoré sur photo réelle (jamais de R7 sur une photo réelle).
+  Sur photo réelle, CLIP zéro-shot se trompait une fois sur deux (0,44) : une couche apprise le remplace
+  (0,945, 25 erreurs sur 457). La vue (avant / arrière / côté) n'est pas apprise sur photo faute de données
+  étiquetées : sur photo réelle elle n'est pas utilisée par R5. Le jeu Kaggle n'indique pas de licence : il sert
+  seulement à l'entraînement local et n'est pas redistribué.
 - Les données d'entraînement et de validation de l'encodeur ont le même auteur : les scores de validation sont
   optimistes ; un test écrit indépendamment reste à faire. Gravité = tête la plus faible (F1 0,85).
 - Contrat synthétique de 5 clauses : le vol, le bris de glace et le vandalisme n'y sont pas décrits, ces dossiers

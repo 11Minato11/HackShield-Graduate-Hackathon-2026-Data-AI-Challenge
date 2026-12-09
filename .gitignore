@@ -16,6 +16,7 @@ models/
 # VehiDE images must never be pushed
 data/vehide/*
 !data/vehide/README.md
+data/cardamage/
 # Claims typed in the Streamlit customer portal (local demo data)
 data/generated/portal/
 # Model zips built for the GitHub Release (scripts/package_models.py)

@@ -138,7 +138,7 @@
           "view_side": 0.574,
           "damaged": 0.934
         },
-        "zone_model": "clip-vit-base-patch32-zero-shot",
+        "zone_model": "clip-vit-base-patch32 + probe photos",
         "zone_confidence": 0.574,
         "damage_model_skipped": "illustration vectorielle, hors du domaine VehiDE (photos reelles)",
         "status": "ok"

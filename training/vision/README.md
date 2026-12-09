@@ -5,10 +5,12 @@
   dans [vericlaim/vision_models.py](../../vericlaim/vision_models.py) ; évalué par [eval/vision_eval.py](../../eval/vision_eval.py).
 - CNN EfficientNet-B0 fine-tuné sur VehiDE : [prepare_vehide.py](prepare_vehide.py) puis
   [train_vehide_cnn.py](train_vehide_cnn.py) (11 min sur RTX 4060). Test VehiDE : F1 macro 0,76, gravité 70 %.
+- CLIP sur photos réelles : couche linéaire « abîmé / intact » sur les embeddings CLIP,
+  [train_clip_probe.py](train_clip_probe.py) (Kaggle car-damage-detection, 1 830 train / 457 validation) :
+  exactitude 0,945 contre 0,438 en zéro-shot ; rappel 0,91 sur 300 photos de test VehiDE.
 - Rendu des SVG sans cairosvg : Chromium headless (Playwright), texte retiré, JavaScript et réseau bloqués.
 
-**Reste** : photos de voitures intactes pour apprendre « aucun dégât » au CNN ; étiqueter de vraies photos pour
-mesurer CLIP hors dessins ; publier `vision-vehide-cnn.zip` dans la Release (étapes en bas de page).
+**Reste** : photos réelles étiquetées avant / arrière / côté pour apprendre la vue sur photo ; publier `vision-vehide-cnn.zip` dans la Release (étapes en bas de page).
 
 ---
 
