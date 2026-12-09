@@ -697,5 +697,5 @@ def limits() -> None:
 
 def footer() -> None:
     st.markdown('<div class="vc-foot"><span>VeriClaim · prototype HackShield Graduate Hackathon 2026 · équipe '
-                'Mohammadia Shields</span><span>Données 100 % synthétiques · aucun appel d\'API · 0 € par dossier'
+                'MOHAMMADIA SHIELD</span><span>Données 100 % synthétiques · aucun appel d\'API · 0 € par dossier'
                 '</span></div>', unsafe_allow_html=True)

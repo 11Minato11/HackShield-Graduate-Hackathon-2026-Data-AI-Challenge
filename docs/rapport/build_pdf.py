@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 FOOTER = ('<div style="width:100%;font-size:7.5pt;color:#5b6478;padding:0 17mm;display:flex;justify-content:space-between;'
-          'font-family:Segoe UI,Arial,sans-serif"><span>VeriClaim · équipe Mohammadia Shields · HackShield 2026</span>'
+          'font-family:Segoe UI,Arial,sans-serif"><span>VeriClaim · équipe MOHAMMADIA SHIELD · HackShield 2026</span>'
           '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
 FILL = """emails => document.querySelectorAll('td.email').forEach(td => {
   td.textContent = emails[td.dataset.member] || 'communiqué dans la version remise'; })"""
