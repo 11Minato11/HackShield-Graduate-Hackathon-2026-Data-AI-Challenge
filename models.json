@@ -15,18 +15,18 @@
       "description": "EfficientNet-B0 fine-tune sur VehiDE (7 types de degats + gravite), training/vision/train_vehide_cnn.py",
       "asset": "vision-vehide-cnn.zip",
       "target": "models/vision/vehide_cnn",
-      "status": "pending",
-      "sha256": null,
-      "size_mb": null
+      "status": "available",
+      "sha256": "896a569f1c0f8b058adde98b81d3efe2a666a412cadb4ede59735c7150adde0e",
+      "size_mb": 15.1
     },
     {
       "name": "vision-clip-probe",
       "description": "Couche lineaire abime / intact sur les embeddings CLIP pour photos reelles, training/vision/train_clip_probe.py",
       "asset": "vision-clip-probe.zip",
       "target": "models/vision/clip_probe",
-      "status": "pending",
-      "sha256": null,
-      "size_mb": null
+      "status": "available",
+      "sha256": "d008fd53beaa26ee1fd13746b8ccf62ceea29b2fa6213af10926b31341c26243",
+      "size_mb": 0.0
     }
   ],
   "huggingface": [

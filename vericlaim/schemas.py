@@ -1,6 +1,6 @@
 """Data contracts shared by every VeriClaim module.
 
-* Enums: the shared vocabulary (PLAN_HACKATHON.md, section 6). Description,
+* Enums: the shared vocabulary (docs/PLAN_HACKATHON.md, section 6). Description,
   estimate and image extractors must all emit exactly these values, otherwise
   the consistency auditor cannot compare them.
 * Claim / Policy: the normalised input (both claim formats map to `Claim`).

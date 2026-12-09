@@ -1,5 +1,5 @@
 """Fine-tune a multilingual encoder with 4 classification heads on the claim
-description dataset (PLAN_HACKATHON.md, sections 5.1, 7.3 and 10.1).
+description dataset (docs/PLAN_HACKATHON.md, sections 5.1, 7.3 and 10.1).
 
     shared encoder -> mean pooling -> 4 linear heads
     loss = sum of the 4 cross-entropies

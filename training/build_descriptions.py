@@ -1,5 +1,5 @@
 """Build the description dataset from the hand-authored files in
-training/descriptions/*.psv (PLAN_HACKATHON.md, section 10.1).
+training/descriptions/*.psv (docs/PLAN_HACKATHON.md, section 10.1).
 
 Each .psv file holds one event_type; each line is
     lang|zone|severity|vague(0/1)|text

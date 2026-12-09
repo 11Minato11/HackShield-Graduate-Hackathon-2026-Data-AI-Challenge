@@ -90,7 +90,7 @@ def main() -> None:
         failed |= status.startswith(("CHECKSUM", "missing"))
         print(f"  - {entry['name']}: {status}")
 
-    print("2. Hugging Face base model (contract RAG)")
+    print("2. Hugging Face base models (contract RAG, CLIP)")
     if args.skip_huggingface:
         print("  skipped")
     else:

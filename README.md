@@ -9,7 +9,53 @@ décide : **couvert**, **non couvert** ou **revue humaine / revue fraude**, en c
 > L'arbitre ne voit que le carnet de preuves (EvidenceStore), jamais les pièces brutes, et toute citation est
 > vérifiée automatiquement.
 
-Énoncé d'origine du kit de départ : [CHALLENGE.md](CHALLENGE.md). Plan détaillé de l'équipe : [PLAN_HACKATHON.md](PLAN_HACKATHON.md).
+Énoncé d'origine du kit de départ : [CHALLENGE.md](CHALLENGE.md). Document de conception de l'équipe (écrit
+avant le développement) : [docs/PLAN_HACKATHON.md](docs/PLAN_HACKATHON.md).
+
+## Pour le jury : évaluer en 10 minutes
+
+Ce parcours suit le [guide de notation](EVALUATOR_GUIDE.md), dans l'ordre.
+
+| Étape du guide | Commande ou fichier | Ce qu'on doit voir |
+| --- | --- | --- |
+| Installer | `pip install -r requirements.txt` puis `python scripts/download_models.py` | les modèles sont installés dans `models/` |
+| Les 4 cas officiels | `python -m vericlaim.run --all` | 001 couvert / automatique (C-01, C-05) ; 002 revue humaine (C-03) ; 003 revue fraude (C-04) ; 004 non couvert (C-02) ; [tableau en section 3](#3-résultats-sur-les-dossiers-synthétiques-fournis) |
+| Une décision en détail | `python -m vericlaim.run --claim CLM-SYN-003` | décision, score de risque et ses signaux, preuves citées |
+| Cas perturbés | `pytest -q tests/test_pipeline.py -k "missing or outside or unreadable"` | pièce manquante, date hors période, fichier illisible : revue humaine expliquée, aucun plantage |
+| Traçabilité | [results/CLM-SYN-003/](results/CLM-SYN-003/) : `decision.json`, `evidence-store.json` | chaque `evidence_id` cité existe dans le carnet ; les clauses citées existent dans le contrat |
+| Arbitre aveugle | `pytest -q -k "blind or signature or fake_citation or invalid_citation"` | l'arbitre ne reçoit que le carnet de preuves ; une citation inventée est rejetée |
+| Évaluation chiffrée | [results/metrics.json](results/metrics.json), [section 4](#4-évaluation-resultsmetricsjson) | split dev / test séparé, perturbations, erreurs analysées |
+| Application | `streamlit run app/Accueil.py` puis [demo/SCENARIOS.md](demo/SCENARIOS.md) | 14 scénarios prêts à charger (mode démonstration) |
+| Tous les tests | `pytest -q` | 84 tests réussis (~1 min 30, modèles compris) |
+
+Réponses courtes aux questions de soutenance :
+
+- **Déterministe / probabiliste** : les règles, le score, la décision et le montant sont déterministes ; seules
+  les lectures (description, photos, recherche de clauses) sont faites par des modèles ([section 5](#5-architecture)).
+- **Arbitre sans pièce brute** : `arbitrate(store, clauses)` ne prend que le carnet de preuves et les clauses
+  ([arbiter.py](vericlaim/nodes/arbiter.py)) ; un test vérifie que la décision est identique sans les fichiers.
+- **Citation inventée** : `validate_citations` vérifie chaque identifiant avant d'émettre la décision ; sinon la
+  décision est refusée et le dossier part en revue humaine.
+- **Cas transmis à un humain** : pièce manquante ou illisible, contradiction entre pièces, récit vague, photo
+  intacte alors qu'un choc est déclaré, clause absente du contrat ; risque élevé → revue fraude.
+- **Erreurs non mesurées** : voir [section 8](#8-limites-connues).
+
+## Plan du dépôt
+
+| Dossier | Contenu |
+| --- | --- |
+| [vericlaim/](vericlaim/) | la chaîne de traitement : un fichier par étape dans [vericlaim/nodes/](vericlaim/nodes/) |
+| [app/](app/) | application Streamlit : espace client, espace gestionnaire, tableau d'évaluation |
+| [results/](results/) | sorties des 4 dossiers officiels + démo, métriques (`metrics*.json`), détail de chaque cas évalué (`eval/`, `eval_extended/`) |
+| [eval/](eval/) | génération des cas perturbés et scripts d'évaluation |
+| [training/](training/) | entraînement de l'encodeur de description et des modèles de vision ([training/vision/](training/vision/README.md)) |
+| [tests/](tests/) | 84 tests automatiques |
+| [demo/](demo/) | 14 scénarios de test manuel et leurs fichiers |
+| [data/](data/) | kit fourni (non modifié), cas générés (`generated/`), contrat étendu fictif (`extended/`) |
+| [contracts/](contracts/) | schéma JSON de l'EvidenceStore |
+| [scripts/](scripts/) | installation et publication des modèles |
+| [docs/](docs/) | document de conception de l'équipe |
+| fichiers `*.md` à la racine | documents des organisateurs (énoncé, guide de notation, rendu), sauf ce README |
 
 ---
 
@@ -30,9 +76,9 @@ l'installe dans `models/` :
 | Modèle | Fichier | Taille | État |
 | --- | --- | ---: | --- |
 | Description (MiniLM fine-tuné, 4 têtes) | `minilm-description-encoder.zip` | 221 Mo | disponible |
-| Vision (EfficientNet-B0 fine-tuné VehiDE) | `vision-vehide-cnn.zip` | 16 Mo | entraîné localement, à publier (sinon : `python training/vision/train_vehide_cnn.py`) |
+| Vision (EfficientNet-B0 fine-tuné VehiDE) | `vision-vehide-cnn.zip` | 15 Mo | disponible |
 | Vision (CLIP ViT-B/32 zéro-shot) | Hugging Face | 600 Mo | téléchargé automatiquement |
-| Vision (couche CLIP « abîmé / intact » pour photos réelles) | `vision-clip-probe.zip` | 5 Ko | entraînée localement, à publier (sinon : `python training/vision/train_clip_probe.py --download`, ~2 min) |
+| Vision (couche CLIP « abîmé / intact » pour photos réelles) | `vision-clip-probe.zip` | 2 Ko | disponible |
 | Base RAG (MiniLM multilingue) | Hugging Face | 470 Mo | téléchargé automatiquement |
 | Générateur de texte (optionnel) | `ollama pull gemma3:4b` | 3,3 Go | **à installer soi-même** ([Ollama](https://ollama.com/download)), puis `LLM_MODEL=ollama/gemma3:4b` |
 
@@ -56,13 +102,14 @@ python -m vericlaim.run --file chemin/claim.json
 
 streamlit run app/Accueil.py               # application : client / gestionnaire / évaluation
 
-pytest -q                                  # 83 tests
+pytest -q                                  # 84 tests
 
 python eval/generate_cases.py              # 66 dossiers perturbés à réponse connue (dev/test)
 python eval/evaluate.py                    # -> results/metrics.json, results/eval_cases.csv
 python eval/vision_eval.py                 # -> results/metrics_vision.json (CLIP, dessins dev / test)
 python training/vision/prepare_vehide.py   # VehiDE (Kaggle) -> data/vehide/cache
 python training/vision/train_vehide_cnn.py # CNN -> models/vision/vehide_cnn, results/metrics_vision_cnn.json
+python training/vision/train_clip_probe.py --download  # couche CLIP photos -> results/metrics_vision_clip_probe.json
 python eval/extended_eval.py                # contrat étendu : 24 dossiers -> results/metrics_extended.json
 ```
 
@@ -176,7 +223,7 @@ Image ─► chargement (+ netteté) ─┬─ dessin SVG (texte retiré) ─►
 | Formulaire + police | [form_agent.py](vericlaim/nodes/form_agent.py) | lecture par clé | non |
 | Description | [description_agent.py](vericlaim/nodes/description_agent.py) | MiniLM multilingue fine-tuné, 4 têtes, seuil 0,6 → `unknown` | oui |
 | Devis | [doc_agent.py](vericlaim/nodes/doc_agent.py) | regex, `pdfplumber` | non |
-| Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) dessins : CLIP zéro-shot (abîmé / intact, vue) ; photos réelles : CLIP + couche linéaire apprise (abîmé / intact) puis EfficientNet-B0 fine-tuné sur VehiDE (7 types, gravité) ; SVG rendus sans leur texte | oui |
+| Vision | [vision_agent.py](vericlaim/nodes/vision_agent.py), [vision_models.py](vericlaim/vision_models.py) | dessins : CLIP zéro-shot (abîmé / intact, vue) ; photos réelles : CLIP + couche linéaire apprise (abîmé / intact) puis EfficientNet-B0 fine-tuné sur VehiDE (7 types, gravité) ; SVG rendus sans leur texte | oui |
 | Cohérence | [consistency.py](vericlaim/nodes/consistency.py) | règles R1–R7 | non |
 | Risque | [fraud.py](vericlaim/nodes/fraud.py) | signaux pondérés explicables | non |
 | Recherche de clauses | [contract_rag.py](vericlaim/nodes/contract_rag.py) | BM25 + MiniLM ; requête construite à partir des preuves | oui (pré-entraîné) |
@@ -214,7 +261,7 @@ Aucune donnée personnelle réelle. Les descriptions officielles ne sont jamais 
 ## 7. Modifications apportées au kit de départ
 
 Ajouts : `vericlaim/` (pipeline), `app/`, `training/`, `eval/`, `tests/`, `results/`, `demo/`, `data/extended/`, `requirements.txt`,
-`PLAN_HACKATHON.md`. `README.md` d'origine renommé en `CHALLENGE.md`. `.gitignore` complété (`models/`, images
+`docs/PLAN_HACKATHON.md`. `README.md` d'origine renommé en `CHALLENGE.md`. `.gitignore` complété (`models/`, images
 VehiDE, saisies du portail). Données fournies non modifiées.
 
 ## 8. Limites connues

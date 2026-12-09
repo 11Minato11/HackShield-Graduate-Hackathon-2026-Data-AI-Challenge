@@ -205,16 +205,16 @@
         "model": "minilm-multihead",
         "status": "ok",
         "event_type": "collision",
-        "event_type_prob": 0.8555,
+        "event_type_prob": 0.8556,
         "event_type_raw": "collision",
         "zone": "left",
-        "zone_prob": 0.9179,
+        "zone_prob": 0.9178,
         "zone_raw": "left",
         "severity": "moderate",
-        "severity_prob": 0.8691,
+        "severity_prob": 0.8693,
         "severity_raw": "moderate",
         "vague": false,
-        "vague_prob": 0.9528,
+        "vague_prob": 0.9527,
         "vague_raw": "false"
       }
     }

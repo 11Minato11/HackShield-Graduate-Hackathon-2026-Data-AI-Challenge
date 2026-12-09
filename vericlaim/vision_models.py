@@ -2,8 +2,13 @@
 
 Two interfaces are used by the vision agent (vericlaim/nodes/vision_agent.py):
 
-1. ZoneModel  - CLIP zero-shot (openai/clip-vit-base-patch32), no training.
-   predict(rgb) -> ZonePrediction(zone, damaged, confidence, probs)
+1. ZoneModel  - CLIP (openai/clip-vit-base-patch32).
+   predict(rgb, photo) -> ZonePrediction(zone, damaged, confidence, probs)
+   * drawings (photo=False): zero-shot prompts, no training (below).
+   * real photos (photo=True): CLIP stays frozen; a linear probe trained on
+     labelled real photos (training/vision/train_clip_probe.py, weights in
+     models/vision/clip_probe/probe.json) decides damaged / intact. No view is
+     learned on photos (no labelled data): zone="unknown".
    * view: front | rear | side. CLIP cannot tell left from right on a profile
      view (mirror effect), so a side view returns zone="side", which the
      consistency auditor treats as compatible with "left" and "right".
@@ -18,7 +23,7 @@ Two interfaces are used by the vision agent (vericlaim/nodes/vision_agent.py):
    (training/vision/train_vehide_cnn.py); weights in models/vision/vehide_cnn/
    (not in Git). Without them the pipeline runs without damage types.
 
-Both receive an RGB numpy array (H, W, 3), uint8, and run on CPU.
+All receive an RGB numpy array (H, W, 3), uint8, and run on CPU.
 """
 
 from __future__ import annotations

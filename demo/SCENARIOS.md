@@ -33,9 +33,10 @@ Il ne voit jamais de score de fraude : un dossier en revue fraude lui est prése
    la route exacte (Automatique, Revue humaine, Revue fraude) se lit dans l'Espace gestionnaire.
 7. Le dossier apparait aussi dans **Espace gestionnaire**, avec les preuves citees et la trace.
 
-> Vision : CLIP dit si la photo montre un dégât (« dégât détecté » / « aucun dégât visible »). Une photo sans
-> dégât alors qu'un choc est déclaré envoie le dossier en revue humaine (R7, scénario S14). Le CNN VehiDE
-> (types de dégâts, gravité) ne s'applique qu'aux vraies photos (jpg, png), pas aux illustrations SVG.
+> Vision : CLIP dit si la photo montre un dégât (« dégât détecté » / « aucun dégât visible ») ; sur une vraie
+> photo (jpg, png), il est complété par une couche apprise sur des photos réelles. Une photo sans dégât alors
+> qu'un choc est déclaré envoie le dossier en revue humaine (R7, scénario S14). Le CNN VehiDE (types de dégâts,
+> gravité) ne s'applique qu'aux vraies photos, pas aux illustrations SVG.
 
 ## Resume
 

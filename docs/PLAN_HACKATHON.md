@@ -1,7 +1,8 @@
 # VeriClaim — Plan de l'équipe (HackShield Graduate Hackathon 2026, challenge Data & AI)
 
-> Document de référence de l'équipe. À lire en entier avant de coder.
-> Il explique **ce que le système doit faire**, **comment on va le construire**, **qui fait quoi** et **ce qu'on doit rendre**.
+> **Document de travail, écrit avant le développement.** Il garde la trace de nos choix de conception.
+> Le système livré, ses résultats et ses limites sont décrits dans le [README](../README.md), qui fait foi
+> en cas de différence (par exemple, la vision a finalement trois modèles : voir README, section 5).
 
 ---
 
